@@ -35,7 +35,8 @@ See [`AURA-V2/README.md`](AURA-V2/README.md) for details and results.
 
 - **API keys** — `.env` files are excluded; use `.env.example`.
 - **Demo / evaluation videos** — third-party clips with unknown licences, some larger than GitHub's 100 MB limit.
-  `eval/clips/labels.csv` and `AURA-V2/docs/clip_sources.json` record what each clip was. Place clips in
-  `AURA-V2/eval/clips/<category>/` to run the demo or the evaluation.
+  They are stored on Google Drive: **[AURA-V demo videos](https://drive.google.com/drive/folders/1X20bPVja8KE1jKrw0ugkQgA13Sed_4Jz?usp=sharing)**.
+  `eval/clips/labels.csv` and `AURA-V2/docs/clip_sources.json` record what each clip was. Download them into
+  `AURA-V2/eval/clips/<category>/` (same folder names as in `labels.csv`) to run the demo or the evaluation.
 - **Generated data** — local database, evidence frames, captions and logs (recreated when the system runs).
 - **Training data and the Kaggle training notebook** — not part of this repository (see the report's "Gaps" section).
