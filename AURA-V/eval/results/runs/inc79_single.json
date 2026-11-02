@@ -1,0 +1,73 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Monitor smoke persistence and density"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Monitor smoke persistence and density"
+    ],
+    "alert_text": "Incident 79: Smoke detected from smoke_1.webm. Smoke plume visible across multiple frames (frame 5 to 3005, track 852). Peak confidence 0.831. No people detected. Smoke persists for over 10 seconds. Risk policy: default severity medium, escalate if smoke persists > 10 s.",
+    "report_markdown": "### Summary\nIncident 79 involves a smoke detection event from video source smoke_1.webm. Smoke was first observed at frame 5 and persisted until frame 3005, with a total duration of 2985 frames. The smoke was tracked under track_id 852 across 601 detections. Peak confidence was 0.831.\n\n### Evidence\n- Smoke detections span frames 5 to 3005 (event IDs 14792 to 15392).\n- Track 852 consistently detected smoke throughout the event.\n- Peak confidence 0.831 at an unspecified frame within the range.\n- Evidence frames captured at frames 20, 25, 30, 40, 45, 50 show smoke plume.\n- Persistence analysis shows smoke present in last 10 checked frames (2960-3005) with ratio 1.0.\n- No people detected in any frame (people_max: 0).\n- VLM description confirms thick column of dark smoke rising from behind buildings, indicating significant fire in distance.\n\n### Assessment\nThe smoke event is confirmed based on sustained detection across thousands of frames with consistent track identity. The absence of people and the persistent nature of the smoke plume suggest a contained fire source. Peak confidence of 0.831 supports the detection reliability. The smoke has persisted well beyond the 10-second escalation threshold defined in the risk policy.\n\n### Actions taken\n- Smoke detection confirmed with medium severity based on persistence and policy defaults.\n- Alert level set to medium reflecting confirmed smoke without immediate people danger.\n- Recommended sending a guard to check the source.\n- Prepared fire extinguisher as precaution.\n- Continued monitoring of smoke density and persistence for any escalation signs.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident 79 involves a smoke detection event from video source smoke_1.webm. Smoke was first observed at frame 5 and persisted until frame 3005, with a total duration of 2985 frames. The smoke was tracked under track_id 852 across 601 detections. Peak confidence was 0.831.\n\n### Evidence\n- Smoke detections span frames 5 to 3005 (event IDs 14792 to 15392).\n- Track 852 consistently detected smoke throughout the event.\n- Peak confidence 0.831 at an unspecified frame within the range.\n- Evidence frames captured at frames 20, 25, 30, 40, 45, 50 show smoke plume.\n- Persistence analysis shows smoke present in last 10 checked frames (2960-3005) with ratio 1.0.\n- No people detected in any frame (people_max: 0).\n- VLM description confirms thick column of dark smoke rising from behind buildings, indicating significant fire in distance.\n\n### Assessment\nThe smoke event is confirmed based on sustained detection across thousands of frames with consistent track identity. The absence of people and the persistent nature of the smoke plume suggest a contained fire source. Peak confidence of 0.831 supports the detection reliability. The smoke has persisted well beyond the 10-second escalation threshold defined in the risk policy.\n\n### Actions taken\n- Smoke detection confirmed with medium severity based on persistence and policy defaults.\n- Alert level set to medium reflecting confirmed smoke without immediate people danger.\n- Recommended sending a guard to check the source.\n- Prepared fire extinguisher as precaution.\n- Continued monitoring of smoke density and persistence for any escalation signs.",
+  "incident_id": 79,
+  "incident_type": "smoke",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 31.7,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 9549,
+    "completion_tokens": 1349,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #79: smoke on smoke_1.webm (peak conf 0.83)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / medium / alert: medium"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Incident 79: Smoke detected from smoke_1.webm. Smoke plume visible across multiple frames (frame 5 to 3005, track 852). Peak confidence 0.831. No people detected. Smoke persists for over 10 seconds. Risk policy: default severity medium, escalate if smoke persists > 10 s."
+    }
+  ]
+}

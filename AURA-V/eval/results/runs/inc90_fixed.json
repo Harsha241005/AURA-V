@@ -1,0 +1,297 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "uncertain",
+  "final_severity": "medium",
+  "alert_level": "needs_human_review",
+  "actions": [
+    "Request visual verification of smoke source before escalating",
+    "Monitor smoke persistence for further changes"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "needs_human_review",
+    "channel": "fire-safety",
+    "actions": [
+      "Request visual verification of smoke source before escalating",
+      "Monitor smoke persistence for further changes"
+    ],
+    "alert_text": "Smoke detected persisting 37.7 min; source uncertain - requires human review",
+    "rationale": "Verification returned uncertain verdict (confidence 0.45) due to lack of visual context and inability to distinguish fire from benign smoke sources. Smoke persists 2260 frames (37.7 min) exceeding 10s escalation threshold, but no fire class detected and people_max=0. Final severity medium based on policy default, but alert_level needs_human_review per uncertainty rule.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A smoke detection track (track_id 1035) begins at frame 5 and persists through frame 2280, expanding from a small area at the top of the frame to cover the lower portion, suggesting a growing smoke plume. No other classes, people, or collision-related events are detected across the 2260-frame duration.",
+      "timeline": [
+        "frame 5: Smoke track 1035 first appears at the top of the frame (bbox [11.8, 0.0, 2123.5, 2950.9]).",
+        "frame 100: Track 1035 still present, bbox shifts slightly lower ( [20.5, 0.0, 2124.1, 2943.7] ).",
+        "frame 195: Track 1035 expands downward, bbox includes y=1.3 ( [14.2, 1.3, 2149.0, 3088.9] ).",
+        "frame 290: Track 1035 spans the full width, bbox [0.0, 0.0, 2160.0, 3455.7].",
+        "frame 385: Track 1035 covers lower third of frame, bbox [0.0, 30.2, 2160.0, 3828.2].",
+        "frame 480: Smoke plume extends across width, bbox [41.5, 147.6, 2118.8, 3823.3].",
+        "frame 575: Smoke continues downward, bbox [0.0, 9.6, 2144.0, 3825.7].",
+        "frame 670: bbox [48.3, 0.0, 2092.8, 3428.9].",
+        "frame 765: bbox [28.7, 0.0, 2111.7, 3386.0].",
+        "frame 860: bbox [95.9, 304.9, 1981.2, 2927.5] indicates smoke lowering and spreading horizontally.",
+        "frame 955: bbox [42.0, 283.0, 2095.6, 2946.9].",
+        "frame 1050: bbox [9.6, 289.5, 2060.9, 2955.9].",
+        "frame 1145: bbox [36.2, 243.8, 2010.0, 2932.0].",
+        "frame 1235: bbox [65.2, 403.0, 2065.3, 2943.6].",
+        "frame 1330: bbox [25.5, 370.6, 2110.1, 2954.7].",
+        "frame 1425: bbox [49.5, 508.2, 2071.1, 2938.2].",
+        "frame 1520: bbox [38.3, 524.3, 2091.7, 2946.2].",
+        "frame 1615: bbox [34.7, 516.8, 2094.9, 2938.3].",
+        "frame 1710: bbox [34.9, 534.4, 2093.3, 2935.0].",
+        "frame 1805: bbox [27.1, 549.9, 2100.8, 2960.6].",
+        "frame 1900: bbox [32.0, 595.1, 2088.4, 2972.6].",
+        "frame 1995: bbox [38.4, 605.6, 2102.4, 2953.9].",
+        "frame 2090: bbox [0.0, 606.4, 2017.6, 2927.6] shows smoke covering lower portion of frame.",
+        "frame 2185: bbox [50.3, 424.4, 1942.4, 2778.5].",
+        "frame 2280: Final detection at bbox [25.0, 337.9, 1981.4, 2762.0]."
+      ],
+      "findings": [
+        {
+          "claim": "A single smoke detection track persists from frame 5 to frame 2280, with the bounding box expanding downward and across the frame over time.",
+          "evidence": [
+            "event 16771 (frame 5)",
+            "event 17226 (frame 2280)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "No people, crowds, or other object classes (e.g., fire, gun, accident) are detected in any event record.",
+          "evidence": [
+            "events 16771\u201317226 all cls=smoke",
+            "crowd people_max=0"
+          ],
+          "confidence": 0.98
+        },
+        {
+          "claim": "The smoke track expands from a small upper-area detection to cover the lower portion of the frame by frame 2090.",
+          "evidence": [
+            "event 16771 (frame 5) bbox y-max=2950.9",
+            "event 17188 (frame 2090) bbox y-max=2927.6, y-min=0.0"
+          ],
+          "confidence": 0.92
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "strong",
+      "persistence": "smoke in 10 of last 10 frames (window 2235-2280)",
+      "best_frames": [
+        "event 16774",
+        "event 16775",
+        "event 16776",
+        "event 16778",
+        "event 16777",
+        "event 16779"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected throughout the incident duration (first frame 20 to last frame 2280).",
+          "evidence": [
+            "event 16771 (frame 5)",
+            "event 16774 (frame 20)",
+            "event 16775 (frame 25)",
+            "event 16776 (frame 30)",
+            "event 16778 (frame 40)",
+            "event 16777 (frame 35)",
+            "event 16779 (frame 45)"
+          ],
+          "confidence": 0.92
+        },
+        {
+          "claim": "Single persistent smoke track (track_id 1035) spanning all 456 detected frames.",
+          "evidence": [
+            "events 16771 through 17226, consistent track_id 1035 across all frames"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "High average confidence (mean ~0.85) across all smoke detections.",
+          "evidence": [
+            "max_conf 0.88, min_conf in events 16981 (0.759), 17214 (0.828)"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "gaps": [
+        "No visible flame or fire classes detected; only smoke class observed.",
+        "Object (track 1035) appears to move vertically across the frame; spatial extent changes over time (bbox width/height vary from ~2123x2951 to ~1947x2843), which may indicate camera perspective or object deformation rather than a stationary fire source.",
+        "Peak confidence 0.88 is high, but 12 events have confidence < 0.80 (down to 0.759)."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.9,
+      "factors": [
+        "default severity is medium",
+        "smoke detected for 2260 frames (37.7 minutes) well above 10s escalation threshold",
+        "peak confidence 0.88 indicates consistent detection",
+        "no people detected (people_max: 0, trend: no people detected)",
+        "no fire detected in same scene",
+        "smoke density not reported as increasing"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke incident lasting 37.7 minutes",
+          "evidence": [
+            "event 90: first_frame 20, last_frame 2280, frames_open 2260"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No people detected in the scene",
+          "evidence": [
+            "crowd: people_max 0, people_start 0, people_end 0, trend no people detected"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Peak confidence 0.88 for smoke detection",
+          "evidence": [
+            "event 90: peak_conf 0.88, detections_by_class max_conf 0.88"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "uncertain",
+    "confidence": 0.45,
+    "reasons": [
+      "Only 4 frames with smoke detections provided out of 8 claimed evidence frames",
+      "Smoke detections have moderate confidence (0.851-0.855) but no visual context provided",
+      "VLM description tool failed, preventing assessment of whether smoke is from a harmless source",
+      "Persistence shows smoke present across 10 consecutive frames at window end, but source unknown",
+      "Cannot determine if smoke is from fire, cigarette, cooking, or other source without visual evidence"
+    ],
+    "alternative_explanation": "Smoke could be from a cigarette, incense, cooking, or other benign source rather than a fire incident",
+    "evidence": [
+      "event 16774 frame 20",
+      "event 16775 frame 25",
+      "event 16776 frame 30",
+      "event 16778 frame 40"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": null
+    }
+  },
+  "report": "### Summary\nA smoke detection track persisted for 2260 frames (37.7 minutes) on smoke_4.webm, expanding from the upper to lower portion of the frame. Despite the long duration and consistent detection, the verification agent rated the incident as uncertain due to lack of visual context, resulting in a final severity of medium with an alert level requiring human review to determine the smoke source.\n\n### Timeline\n- frame 5: Smoke track 1035 first appears at the top of the frame (bbox [11.8, 0.0, 2123.5, 2950.9]).\n- frame 20: First evidence frame (event 16774) confirms smoke detection.\n- frame 25\u201345: Smoke detected across multiple early frames (events 16775\u201316779).\n- frame 2280: Final detection at bbox [25.0, 337.9, 1981.4, 2762.0].\n- window 2235\u20132280: Smoke present in 10 of last 10 frames, confirming persistence.\n\n### Evidence\n- Smoke detected throughout the incident duration (first frame 20 to last frame 2280) with events 16771 through 17226 all classified as smoke (confidence 0.95).\n- Single persistent smoke track (track_id 1035) spanning all 456 detected frames, consistent across all events (confidence 0.95).\n- High average confidence (mean ~0.85) across all smoke detections; max_conf 0.88, with 12 events below 0.80 (down to 0.759).\n- Smoke in 10 of last 10 frames (window 2235\u20132280), demonstrating persistence (evidence strength: strong).\n- No people, crowds, or other object classes (fire, gun, accident) detected; people_max=0 across all events.\n- Gaps: No visible flame or fire classes detected; object appears to move vertically across the frame, bbox width/height vary, which may indicate camera perspective or object deformation rather than a stationary fire source.\n\n### Assessment\n- **Severity**: medium\n- **Confidence**: 0.9\n- **Main uncertainty**: Inability to distinguish whether the smoke originates from a fire, cigarette, incense, cooking, or other benign source without visual evidence. The verification agent returned an uncertain verdict (confidence 0.45) due to lack of visual context.\n\n### Actions taken\n- Alert raised: [needs_human_review] Smoke detected persisting 37.7 min; source uncertain - requires human review\n- Recommended actions: Request visual verification of smoke source before escalating; monitor smoke persistence for further changes\n- Channel: fire-safety\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification.\n- **Disagreement**: The verification agent concluded the incident was uncertain (confidence 0.45) due to missing visual context, while analysis and risk teams emphasized the long persistence and consistent detection. The orchestrator resolved the disagreement by adopting the verification verdict, setting the final severity to medium and the alert level to needs_human_review per the uncertainty rule.",
+  "incident_id": 90,
+  "incident_type": "smoke",
+  "mode": "fixed",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 436.7,
+    "llm_calls": 8,
+    "vlm_calls": 0,
+    "prompt_tokens": 17926,
+    "completion_tokens": 3791,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 14,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #90: smoke on smoke_4.webm (peak conf 0.88)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.88). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.9): default severity is medium; smoke detected for 2260 frames (37.7 minutes) well above 10s escalation threshold"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke in 10 of last 10 frames (window 2235-2280)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "UNCERTAIN (confidence 0.45): Only 4 frames with smoke detections provided out of 8 claimed evidence frames; Smoke detections have moderate confidence (0.851-0.855) but no visual context provided"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A smoke detection track (track_id 1035) begins at frame 5 and persists through frame 2280, expanding from a small area at the top of the frame to cover the lower portion, suggesting a growing smoke pl"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: needs_human_review - Smoke detected persisting 37.7 min; source uncertain - requires human review"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[needs_human_review] Smoke detected persisting 37.7 min; source uncertain - requires human review"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

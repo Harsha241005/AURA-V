@@ -1,0 +1,72 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "Accident confirmed on road. Vehicle visible on carriageway. Immediate emergency response required.",
+    "report_markdown": "### Summary\nIncident ID 36: Vehicle accident detected on road.\n\n### Evidence\n- Accident class detected across 21 frames (event IDs 7016\u20137056) in video 2ES6_car_crash.webm.\n- Person class also present in same frames (track_id 5), indicating possible occupant(s).\n- Peak confidence 0.84 (event 7032, frame 492).\n- Evidence frames: 482, 496, 502, 520, 526, 532, 548.\n- Persistence: accident present in 10/10 checked windows (ratio 1.0).\n- VLM description pending; no answer provided.\n\n### Assessment\nThe accident is confirmed with high persistence and sustained detection across the clip. A person track is visible, suggesting possible injury or occupant. Confidence in detection is high (peak 0.84). No signs of fire or overt overturn visible in available frames, but vehicle is on the roadway.\n\n### Actions taken\n- Classify as high severity per policy default.\n- Escalate: call ambulance (108) and traffic police (103).\n- Warn approaching traffic via available channels.\n- Check for fire/fuel leak (visual inspection of evidence frames recommended).\n- Flag for verification if gun/fire with people nearby criteria are later met."
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 36: Vehicle accident detected on road.\n\n### Evidence\n- Accident class detected across 21 frames (event IDs 7016\u20137056) in video 2ES6_car_crash.webm.\n- Person class also present in same frames (track_id 5), indicating possible occupant(s).\n- Peak confidence 0.84 (event 7032, frame 492).\n- Evidence frames: 482, 496, 502, 520, 526, 532, 548.\n- Persistence: accident present in 10/10 checked windows (ratio 1.0).\n- VLM description pending; no answer provided.\n\n### Assessment\nThe accident is confirmed with high persistence and sustained detection across the clip. A person track is visible, suggesting possible injury or occupant. Confidence in detection is high (peak 0.84). No signs of fire or overt overturn visible in available frames, but vehicle is on the roadway.\n\n### Actions taken\n- Classify as high severity per policy default.\n- Escalate: call ambulance (108) and traffic police (103).\n- Warn approaching traffic via available channels.\n- Check for fire/fuel leak (visual inspection of evidence frames recommended).\n- Flag for verification if gun/fire with people nearby criteria are later met.",
+  "incident_id": 36,
+  "incident_type": "accident",
+  "mode": "single",
+  "backend": "direct+repaired",
+  "metrics": {
+    "wall_s": 36.6,
+    "llm_calls": 2,
+    "vlm_calls": 1,
+    "prompt_tokens": 11472,
+    "completion_tokens": 1641,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #36: accident on 2ES6_car_crash.webm (peak conf 0.84)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Accident confirmed on road. Vehicle visible on carriageway. Immediate emergency response required."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "Accident confirmed: vehicle rollover with people gathered. Severity high due to overturned vehicle and presence of persons on road. Immediate emergency response required.",
+    "report_markdown": "### Summary\nIncident ID 55: Accident confirmed in video source accident_2.webm (frames 582\u20131978). A vehicle rollover event detected across 572/572 processed frames with consistent track_id 100. Peak confidence 0.911.\n\n### Evidence\n- **Event IDs**: 8222 (frame 574, conf 0.512) through 9090 (frame 1978, conf 0.403), all cls=accident, track_id=100.\n- **Persistence**: 572/572 frames classified as accident; best\u2011window 10/10 (frames 574\u2011594), last\u2011window 10/10 (frames 1952\u20111978).\n- **Frames**: evidence.frames 8225\u20118246 show decreasing box area but continuous detection.\n- **VLM description**: overturned vehicle with people gathered around; danger of rollover accident.\n- **Detections by class**: accident n=572, person n=258.\n\n### Assessment\nThe accident is confirmed and persistent throughout the clip. The vehicle is overturned, and multiple persons are present in the scene. Policy default severity is \"high\" and escalation triggers (vehicle overturned, persons on road) are met.\n\n### Actions taken\n- Classified severity as **high**.\n- Set alert level to **high**.\n- Planned emergency response: call ambulance (108) and traffic police (103), warn approaching traffic, check for fire/fuel leak.\n- No further verification needed; evidence is comprehensive.\n"
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 55: Accident confirmed in video source accident_2.webm (frames 582\u20131978). A vehicle rollover event detected across 572/572 processed frames with consistent track_id 100. Peak confidence 0.911.\n\n### Evidence\n- **Event IDs**: 8222 (frame 574, conf 0.512) through 9090 (frame 1978, conf 0.403), all cls=accident, track_id=100.\n- **Persistence**: 572/572 frames classified as accident; best\u2011window 10/10 (frames 574\u2011594), last\u2011window 10/10 (frames 1952\u20111978).\n- **Frames**: evidence.frames 8225\u20118246 show decreasing box area but continuous detection.\n- **VLM description**: overturned vehicle with people gathered around; danger of rollover accident.\n- **Detections by class**: accident n=572, person n=258.\n\n### Assessment\nThe accident is confirmed and persistent throughout the clip. The vehicle is overturned, and multiple persons are present in the scene. Policy default severity is \"high\" and escalation triggers (vehicle overturned, persons on road) are met.\n\n### Actions taken\n- Classified severity as **high**.\n- Set alert level to **high**.\n- Planned emergency response: call ambulance (108) and traffic police (103), warn approaching traffic, check for fire/fuel leak.\n- No further verification needed; evidence is comprehensive.\n\n\n### Reality check\n10 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **single_agent** (citation): \"frames 8225\" - frame 8225 is outside the incident (frames 582-1978)",
+  "incident_id": 55,
+  "incident_type": "accident",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 21.3,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 13426,
+    "completion_tokens": 1743,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 10,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #55: accident on accident_2.webm (peak conf 0.91)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "10 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Accident confirmed: vehicle rollover with people gathered. Severity high due to overturned vehicle and presence of persons on road. Immediate emergency response required."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# ---- secrets: API keys live only in .env (use .env.example as the template)
+.env
+
+# ---- Python
+.venv/
+__pycache__/
+*.pyc
+
+# ---- generated at run time (recreated automatically)
+**/data/aura.db*
+**/data/evidence/
+**/data/captions/
+**/data/*.log
+**/data/langflow_all.json
+
+# ---- third-party demo videos: licences unknown and some exceed GitHub's 100 MB limit
+#      (labels.csv and docs/clip_sources.json record what each clip was)
+**/eval/clips/**/*.mp4
+**/eval/clips/**/*.webm
+**/eval/clips/**/*.ogv
+
+# ---- not part of the project upload
+/aura_v_y11s_800_e100_best.pt
+/Chat-Claude-code-aura-v.txt
+/test_clips/
+/test_clips.zip

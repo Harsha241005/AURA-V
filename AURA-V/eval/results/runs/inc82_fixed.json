@@ -1,0 +1,309 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "fire-safety",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire confirmed in industrial setting with smoke; high severity confirmed by verification",
+    "rationale": "Verification confirmed fire with 0.92 confidence, showing bright orange flames and thick smoke persisting across 74 frames. Fire track 892 detected from frame 12 to 46, smoke track 890 persists to frame 82. Peak confidence 0.788 exceeds 0.60 threshold. Policy default severity is high for fire incidents with sustained detection.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A fire incident unfolds in an industrial setting, beginning with smoke detection and progressing to visible flames engulfing a metal structure near storage tanks. The fire grows over time with multiple smoke and fire tracks persisting across frames.",
+      "timeline": [
+        "frame 2: Smoke track 889 detected at bbox [255.2, 0.6, 404.2, 396.5]",
+        "frame 4: Smoke track 891 detected at bbox [273.7, 273.2, 405.2, 398.0]; smoke track 889 continues",
+        "frame 6: Smoke track 891 continues, bbox shifts to [272.6, 272.4, 408.0, 401.5]",
+        "frame 8: Smoke track 891 continues, bbox [270.1, 270.1, 408.0, 401.6]; smoke track 889 continues",
+        "frame 10: Smoke track 890 detected at bbox [179.3, 0.5, 408.0, 395.2]",
+        "frame 12: Fire track 892 detected at bbox [285.7, 383.2, 406.8, 609.3]",
+        "frame 14: Fire track 892 continues, bbox [285.8, 385.0, 407.2, 611.7]",
+        "frame 16: Smoke track 890 continues, bbox [166.0, 0.6, 398.5, 391.4]",
+        "frame 22: Smoke track 889 bbox [272.6, 1.3, 408.0, 387.8]",
+        "frame 30: Fire track 892 bbox [283.1, 374.3, 407.6, 610.1]",
+        "frame 32: Fire track 892 max conf 0.785, bbox [283.2, 371.8, 407.5, 608.0]",
+        "frame 40: Fire track 892 bbox [282.8, 373.1, 407.5, 612.7]; smoke track 890 bbox [162.1, 0.0, 389.9, 374.8]",
+        "frame 82: Smoke track 890 final bbox [87.8, 0.2, 323.9, 306.7] with peak conf 0.788"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke first detected at frame 2 with track 889",
+          "evidence": [
+            "event 16475",
+            "event 16478"
+          ],
+          "confidence": 0.562
+        },
+        {
+          "claim": "Multiple smoke tracks (889, 890, 891) persist across early frames",
+          "evidence": [
+            "event 16475",
+            "event 16480",
+            "event 16483",
+            "event 16486",
+            "event 16488"
+          ],
+          "confidence": 0.538
+        },
+        {
+          "claim": "Fire first detected at frame 12 with track 892",
+          "evidence": [
+            "event 16491"
+          ],
+          "confidence": 0.582
+        },
+        {
+          "claim": "Fire track 892 grows and persists from frame 12 through frame 40",
+          "evidence": [
+            "event 16491",
+            "event 16515",
+            "event 16518",
+            "event 16520",
+            "event 16526"
+          ],
+          "confidence": 0.785
+        },
+        {
+          "claim": "Smoke track 890 present from frame 10 through frame 82, with final peak confidence 0.788",
+          "evidence": [
+            "event 16488",
+            "event 16539"
+          ],
+          "confidence": 0.788
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fire in 18 of last 20 frames (90%)",
+      "best_frames": [
+        "event 16518",
+        "event 16524",
+        "event 16511"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected across a sustained track from frame 12 to frame 46",
+          "evidence": [
+            "event 16491 (frame 12, conf 0.582)",
+            "event 16518 (frame 32, conf 0.785)",
+            "event 16524 (frame 38, conf 0.773)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Smoke present throughout the incident, with 47 total detections",
+          "evidence": [
+            "event 16501 (frame 20, conf 0.643)",
+            "event 16535 (frame 44, conf 0.618)",
+            "event 16539 (frame 82, conf 0.788)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Fire track 892 moved horizontally leftward, avg speed 1.0 px/frame",
+          "evidence": [
+            "track points frame 12 cx=346 to frame 46 cx=345",
+            "conf decreasing after frame 38"
+          ],
+          "confidence": 0.65
+        }
+      ],
+      "gaps": [
+        "no detections between frame 46 and frame 82 for fire class (gap of 36 frames)",
+        "confidence of fire detections drops below 0.5 in frames 18 (0.375) and 46 (0.494)",
+        "no person or object movement outside the fire track observed"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity for fire incidents is high",
+        "Fire detected with smoke (classes_seen: [fire, smoke])",
+        "Peak confidence 0.788 exceeds the 0.60 threshold for fire detection",
+        "Fire persists across 74 frames (frames_open: 74)",
+        "Evidence of fire area growth implied by sustained detection over 74 frames"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected in smoke_3.webm",
+          "evidence": [
+            "event 82",
+            "frame 8 to frame 82",
+            "peak_conf 0.788"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Smoke detected alongside fire",
+          "evidence": [
+            "event 82",
+            "detections_by_class: smoke n=47, max_conf 0.788"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Fire has persisted for 74 frames",
+          "evidence": [
+            "event 82",
+            "frames_open: 74"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.92,
+    "reasons": [
+      "Frames 32, 38, and 26 show bright orange flames and thick black smoke from an industrial structure.",
+      "Frame 82 shows thick smoke consistent with a fire event.",
+      "Persistence: fire class present in 8 out of 10 checked frames (ratio 0.8).",
+      "VLM explicitly states: 'This is not a contained flame like a fireplace, candle, or stove.'",
+      "Classes seen: fire and smoke, with 18 fire detections and 47 smoke detections."
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 16518 frame 32",
+      "event 16524 frame 38",
+      "event 16511 frame 26",
+      "event 16539 frame 82"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fire incident was confirmed in the industrial video `smoke_3.webm`, beginning with smoke detection at frame 2 and progressing to visible flames engulfing a metal structure near storage tanks. The fire persisted across 74 frames with a peak confidence of 0.788, and verification confirmed the presence of bright orange flames and thick smoke. The final decision set severity to high, triggering a fire alarm, notification of fire services, evacuation, and continued camera monitoring.\n\n### Timeline\n- frame 2: Smoke track 889 detected at bbox [255.2, 0.6, 404.2, 396.5]\n- frame 4: Smoke track 891 detected; smoke track 889 continues\n- frame 6: Smoke track 891 continues, bbox shifts\n- frame 8: Smoke track 891 continues; smoke track 889 continues\n- frame 10: Smoke track 890 detected at bbox [179.3, 0.5, 408.0, 395.2]\n- frame 12: Fire track 892 detected at bbox [285.7, 383.2, 406.8, 609.3]\n- frame 14: Fire track 892 continues\n- frame 16: Smoke track 890 continues\n- frame 22: Smoke track 889 bbox update\n- frame 30: Fire track 892 bbox update\n- frame 32: Fire track 892 max conf 0.785, bbox [283.2, 371.8, 407.5, 608.0]\n- frame 40: Fire track 892 bbox update; smoke track 890 bbox update\n- frame 82: Smoke track 890 final bbox [87.8, 0.2, 323.9, 306.7] with peak conf 0.788\n\n### Evidence\n- Fire class detected across a sustained track from frame 12 to frame 46 (event 16491 to event 16524), with 18 fire detections and peak confidence 0.785 (event 16518).\n- Smoke present throughout the incident with 47 total detections; smoke track 890 persists to frame 82 with peak confidence 0.788 (event 16539).\n- Verification verdict: confirmed (confidence 0.92); frames 32, 38, and 26 show bright orange flames and thick black smoke from an industrial structure; frame 82 shows thick smoke consistent with a fire event.\n- Fire persistence: fire class present in 8 out of 10 checked frames (ratio 0.8); frames_open: 74.\n- Classes seen: fire and smoke; detection persistence confirmed for both classes across the incident duration.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.92 (verification confirmed)\n- **Main uncertainty**: The gap of 36 frames with no fire detections between frame 46 and frame 82, and confidence dropping below 0.5 in frames 18 (0.375) and 46 (0.494); this could indicate the fire was extinguishing or moving out of frame, potentially affecting the sustained-detection assessment.\n\n### Actions taken\n- Alert raised: high severity, channel fire-safety.\n- Recommended actions: Trigger fire alarm for the zone, Notify fire services (101), Start evacuation of nearby people, Keep camera on the area for spread.\n\n### Team\n- Agents involved: analysis, evidence, risk, verification.\n- Analysis described the fire unfolding in an industrial setting with smoke progressing to flames.\n- Evidence reported moderate strength with fire in 18 of last 20 frames (90%) and sustained smoke detections.\n- Risk assigned high severity based on policy default for fire, classes seen [fire, smoke], peak confidence 0.788, and 74-frame persistence.\n- Verification confirmed the incident with 0.92 confidence, citing bright orange flames and thick smoke.\n- No disagreement was recorded; all team outputs converged on a confirmed high-severity fire incident.",
+  "incident_id": 82,
+  "incident_type": "fire",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 35.1,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 18417,
+    "completion_tokens": 5627,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 14,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #82: fire on smoke_3.webm (peak conf 0.79)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.79). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity for fire incidents is high; Fire detected with smoke (classes_seen: [fire, smoke])"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 18 of last 20 frames (90%)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.92): Frames 32, 38, and 26 show bright orange flames and thick black smoke from an industrial structure.; Frame 82 shows thick smoke consistent with a fire event."
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A fire incident unfolds in an industrial setting, beginning with smoke detection and progressing to visible flames engulfing a metal structure near storage tanks. The fire grows over time with multipl"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Fire confirmed in industrial setting with smoke; high severity confirmed by verification"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire confirmed in industrial setting with smoke; high severity confirmed by verification"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

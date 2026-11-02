@@ -1,0 +1,72 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Monitor smoke density progression"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Monitor smoke density progression"
+    ],
+    "alert_text": "Incident #81: Smoke detected in smoke_2.mp4 from frame 8 to 798. Smoke persists across 790 frames with peak confidence 0.843. No people detected. Risk policy classifies as medium severity due to persistent smoke without confirmed fire.",
+    "report_markdown": "### Summary\nIncident #81 reported as a smoke event from video source smoke_2.mp4. The event spans frames 8 to 798 (790 frames duration). Smoke is the only class detected with a peak confidence of 0.843.\n\n### Evidence\n- Tool analysis.events: 540 smoke detections tracked under track_id 882 across the duration. Notable confidences: frame 2 (0.723), frame 44 (0.451), frame 82 (0.536), frame 160 (0.501), frame 798 (0.796).\n- Evidence.frames: 6 evidence frames captured (frames 8, 14, 20, 26, 32, 38) with confidences 0.79\u20130.753.\n- Evidence.persistence: Smoke present in last 10 checked frames (780\u2013798) with ratio 1.0, confirming sustained smoke.\n- VLM description: Thick white smoke/steam billowing from industrial cooling tower top, person on rim, potential fire/mechanical malfunction hazard.\n- No people detected in any frame (people_max: 0, trend: no people detected).\n- Track 882 maintains continuity from frame 2 to 798; secondary tracks (884, 888) appear intermittently.\n\n### Assessment\nThe smoke is persistent and long-duration (790 frames \u2248 26+ seconds at 30fps). No fire confirmed, no people present. Per risk.policy default_severity is \"medium\" for persistent smoke. Escalation triggers (smoke >10s, increasing density) are met.\n\n### Actions taken\n- Assign guard to investigate source at cooling tower.\n- Prepare fire extinguisher as precaution.\n- Continue monitoring smoke density and track progression.\n- No immediate evacuation needed (no people in frame)."
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident #81 reported as a smoke event from video source smoke_2.mp4. The event spans frames 8 to 798 (790 frames duration). Smoke is the only class detected with a peak confidence of 0.843.\n\n### Evidence\n- Tool analysis.events: 540 smoke detections tracked under track_id 882 across the duration. Notable confidences: frame 2 (0.723), frame 44 (0.451), frame 82 (0.536), frame 160 (0.501), frame 798 (0.796).\n- Evidence.frames: 6 evidence frames captured (frames 8, 14, 20, 26, 32, 38) with confidences 0.79\u20130.753.\n- Evidence.persistence: Smoke present in last 10 checked frames (780\u2013798) with ratio 1.0, confirming sustained smoke.\n- VLM description: Thick white smoke/steam billowing from industrial cooling tower top, person on rim, potential fire/mechanical malfunction hazard.\n- No people detected in any frame (people_max: 0, trend: no people detected).\n- Track 882 maintains continuity from frame 2 to 798; secondary tracks (884, 888) appear intermittently.\n\n### Assessment\nThe smoke is persistent and long-duration (790 frames \u2248 26+ seconds at 30fps). No fire confirmed, no people present. Per risk.policy default_severity is \"medium\" for persistent smoke. Escalation triggers (smoke >10s, increasing density) are met.\n\n### Actions taken\n- Assign guard to investigate source at cooling tower.\n- Prepare fire extinguisher as precaution.\n- Continue monitoring smoke density and track progression.\n- No immediate evacuation needed (no people in frame).",
+  "incident_id": 81,
+  "incident_type": "smoke",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 35.5,
+    "llm_calls": 2,
+    "vlm_calls": 4,
+    "prompt_tokens": 22572,
+    "completion_tokens": 3258,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #81: smoke on smoke_2.mp4 (peak conf 0.84)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / medium / alert: medium"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Incident #81: Smoke detected in smoke_2.mp4 from frame 8 to 798. Smoke persists across 790 frames with peak confidence 0.843. No people detected. Risk policy classifies as medium severity due to persistent smoke without confirmed fire."
+    }
+  ]
+}

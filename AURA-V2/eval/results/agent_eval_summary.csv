@@ -1,0 +1,4 @@
+mode,runs,accuracy,grounding,citations,llm_calls,vlm_calls,total_tokens,a2a_calls,wall_s,rc_issues,rc_corrections,errors,acc_real,acc_false_alarm
+single,18,0.72,0.98,7.28,1.06,1.06,12743.78,0.0,20.74,0.33,3,0,1.0,0.0
+fixed,18,0.78,0.98,23.39,7.39,3.0,39388.39,1.0,54.17,1.39,0,0,0.77,0.8
+dynamic,18,0.78,0.97,20.33,8.33,2.33,30791.67,1.17,41.06,1.5,0,0,0.77,0.8

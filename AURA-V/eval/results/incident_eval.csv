@@ -1,0 +1,19 @@
+clip,expected,is_real,incidents,detected_expected,detection_delay_s,wrong_incidents,processing_fps
+commons/ABOedit2015-Video-Fire.webm,fire,0,#35 fire@0.2s,1,0.2,0,11.6
+commons/2ES6_car_crash.webm,accident,1,#36 accident@19.28s,1,13.78,0,14.5
+Armed robbery – Guns/gun_1.webm,gun,1,"#37 smoke@14.88s, #38 fall@18.22s, #39 fall@23.02s, #40 smoke@28.36s, #41 fall@52.05s",0,,5,17.7
+Armed robbery – Guns/gun_2.webm,gun,1,"#42 accident@3.93s, #43 accident@11.93s, #44 gun@14.27s, #45 accident@17.6s, #46 accident@23.0s, #47 accident@31.2s, #48 accident@34.6s",1,14.27,6,17.6
+Armed robbery – Knives/knife_1.mp4,knife,1,"#49 fall@0.8s, #50 knife@1.52s, #51 gun@3.12s",1,1.52,2,13.2
+Armed robbery – Knives/knife_2.mp4,knife,0,"#52 fall@1.17s, #53 knife@3.0s",1,3.0,1,14.1
+Car accidents/accident_1.webm,accident,1,#54 accident@16.13s,1,16.13,0,13.7
+Car accidents/accident_2.webm,accident,1,"#55 accident@19.42s, #56 smoke@48.92s, #57 smoke@57.46s, #58 fall@63.8s",1,19.42,3,6.8
+Fire/fire_1.webm,fire,1,#59 fire@0.56s,1,0.56,0,6.1
+Fire/fire_2.webm,fire,1,"#60 fire@1.44s, #61 smoke@13.12s, #62 accident@18.64s, #63 fire@20.48s, #64 accident@26.16s, #65 smoke@40.08s, #66 accident@54.96s, #67 accident@70.24s, #68 knife@87.12s",1,1.44,5,8.6
+Fire/fire_3.webm,fire,1,#69 fire@0.32s,1,0.32,0,7.2
+People Falling/fall_1.mp4,fall,1,"#70 fall@10.17s, #71 accident@13.25s, #72 accident@16.75s",1,10.17,2,5.0
+People Falling/fall_2.mp4,fall,0,"#73 fall@0.73s, #74 knife@2.34s, #75 knife@9.01s, #76 fall@31.43s, #77 smoke@34.17s, #78 smoke@39.24s",1,0.73,4,5.3
+Smoke/smoke_1.webm,smoke,1,"#79 smoke@0.33s, #80 smoke@52.05s",1,0.33,0,6.5
+Smoke/smoke_2.mp4,smoke,0,#81 smoke@0.33s,1,0.33,0,4.9
+Smoke/smoke_3.webm,smoke,1,"#82 fire@0.27s, #83 fire@18.4s, #84 smoke@24.93s, #85 fire@27.93s, #86 smoke@37.93s, #87 fire@41.67s, #88 fire@48.6s, #89 fire@53.6s",1,0.27,0,9.0
+Smoke/smoke_4.webm,smoke,1,#90 smoke@0.33s,1,0.33,0,3.9
+Smoke/smoke_5.webm,smoke,1,"#91 smoke@0.33s, #92 fire@9.76s, #93 gun@29.11s, #94 gun@32.95s, #95 smoke@43.88s, #96 fire@68.4s",1,0.33,2,7.3

@@ -1,0 +1,72 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "Accident confirmed across 8 frames (478\u2013498). Vehicle visible on road with potential hazard. Severity high per policy default. Immediate emergency services and traffic warning required.",
+    "report_markdown": "### Summary\nIncident ID 54: Accident confirmed in CCTV footage from source accident_1.webm.\n\n### Evidence\n- 8 detection events (event IDs 8214\u20138221) spanning frames 478 to 498.\n- Track ID 91 consistently present; bounding boxes progress from [15.5, 334.4, 323.0, 586.9] at frame 478 to [231.8, 343.9, 430.3, 496.1] at frame 498.\n- Peak confidence 0.707 at frame 486 (event 8218).\n- VLM description frames 8219, 8221, 8217 partially available.\n- No people detected (crowd analysis: people_max 0).\n- Evidence frames: 484, 490, 498 saved.\n\n### Assessment\nThe accident signal is confirmed with high temporal consistency (8/14 frames in window, ratio 1.0). The vehicle moves across the road; no pedestrian involvement observed. Policy default severity is high for accidents. Peak confidence 0.707 exceeds typical alert threshold.\n\n### Actions taken\n- Escalated to high alert level.\n- Planned: Call ambulance (108) and traffic police (103).\n- Planned: Warn approaching traffic.\n- Planned: Check for fire or fuel leak (no fire signs observed in available frames)."
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 54: Accident confirmed in CCTV footage from source accident_1.webm.\n\n### Evidence\n- 8 detection events (event IDs 8214\u20138221) spanning frames 478 to 498.\n- Track ID 91 consistently present; bounding boxes progress from [15.5, 334.4, 323.0, 586.9] at frame 478 to [231.8, 343.9, 430.3, 496.1] at frame 498.\n- Peak confidence 0.707 at frame 486 (event 8218).\n- VLM description frames 8219, 8221, 8217 partially available.\n- No people detected (crowd analysis: people_max 0).\n- Evidence frames: 484, 490, 498 saved.\n\n### Assessment\nThe accident signal is confirmed with high temporal consistency (8/14 frames in window, ratio 1.0). The vehicle moves across the road; no pedestrian involvement observed. Policy default severity is high for accidents. Peak confidence 0.707 exceeds typical alert threshold.\n\n### Actions taken\n- Escalated to high alert level.\n- Planned: Call ambulance (108) and traffic police (103).\n- Planned: Warn approaching traffic.\n- Planned: Check for fire or fuel leak (no fire signs observed in available frames).",
+  "incident_id": 54,
+  "incident_type": "accident",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 31.4,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 5252,
+    "completion_tokens": 1269,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #54: accident on accident_1.webm (peak conf 0.71)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Accident confirmed across 8 frames (478\u2013498). Vehicle visible on road with potential hazard. Severity high per policy default. Immediate emergency services and traffic warning required."
+    }
+  ]
+}

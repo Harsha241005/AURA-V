@@ -1,0 +1,83 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire confirmed at Hotel de Ville. Active flames and smoke observed spreading across the roof. Immediate fire service response required.",
+    "report_markdown": "### Summary\nIncident ID 59: Fire confirmed at Hotel de Ville building. Video evidence from fire_1.webm shows persistent fire and smoke from frame 14 to frame 2150. The fire involves structural elements of the roof and is accompanied by significant smoke plumes.\n\n### Evidence\n- **Fire detections**: 2488 fire detections with max confidence 0.854 (event 9241, frame 154).\n- **Smoke detections**: 1051 smoke detections with peak confidence 0.901 (event 9984, frame 594).\n- **Persistence**: Fire present in 953/1068 processed frames (overall ratio 0.89). Best 10-frame window: frames 84-102 with 10/10 fire detections.\n- **Key events**: Smoke at frame 8 (event 9092), fire at frame 154 (event 9241), large smoke plume at frame 594 (event 9984), final smoke at frame 2150 (event 12658).\n- **Crowd**: Maximum 1 person present, stable trend, not near the fire.\n\n### Assessment\nThe fire is confirmed with high severity due to persistent detection across the majority of frames, high confidence smoke plumes, and structural involvement. The fire has been ongoing for the full video duration (2136 frames) with consistent fire and smoke activity. No people are in immediate proximity to the fire.\n\n### Actions taken\n- Triggered fire alarm for the zone\n- Notified fire services (101)\n- Started evacuation of nearby people (none detected near fire)\n- Camera kept on the area for spread monitoring"
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 59: Fire confirmed at Hotel de Ville building. Video evidence from fire_1.webm shows persistent fire and smoke from frame 14 to frame 2150. The fire involves structural elements of the roof and is accompanied by significant smoke plumes.\n\n### Evidence\n- **Fire detections**: 2488 fire detections with max confidence 0.854 (event 9241, frame 154).\n- **Smoke detections**: 1051 smoke detections with peak confidence 0.901 (event 9984, frame 594).\n- **Persistence**: Fire present in 953/1068 processed frames (overall ratio 0.89). Best 10-frame window: frames 84-102 with 10/10 fire detections.\n- **Key events**: Smoke at frame 8 (event 9092), fire at frame 154 (event 9241), large smoke plume at frame 594 (event 9984), final smoke at frame 2150 (event 12658).\n- **Crowd**: Maximum 1 person present, stable trend, not near the fire.\n\n### Assessment\nThe fire is confirmed with high severity due to persistent detection across the majority of frames, high confidence smoke plumes, and structural involvement. The fire has been ongoing for the full video duration (2136 frames) with consistent fire and smoke activity. No people are in immediate proximity to the fire.\n\n### Actions taken\n- Triggered fire alarm for the zone\n- Notified fire services (101)\n- Started evacuation of nearby people (none detected near fire)\n- Camera kept on the area for spread monitoring\n\n### Reality check\n22 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **single_agent** (number): \"10 fire detections\" - database has 2488 fire detections",
+  "incident_id": 59,
+  "incident_type": "fire",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 21.8,
+    "llm_calls": 2,
+    "vlm_calls": 2,
+    "prompt_tokens": 21394,
+    "completion_tokens": 2631,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 22,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #59: fire on fire_1.webm (peak conf 0.90)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "22 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire confirmed at Hotel de Ville. Active flames and smoke observed spreading across the roof. Immediate fire service response required."
+    }
+  ]
+}

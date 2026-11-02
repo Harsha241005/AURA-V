@@ -1,0 +1,227 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Monitor smoke density for increase"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Monitor smoke density for increase"
+    ],
+    "alert_text": "Medium severity smoke event confirmed at source smoke_5.webm",
+    "rationale": "Verification confirmed real smoke from a fire with persistent detection across all 32 processed frames and 68-frame duration. No people detected, but smoke persists >10s and meets medium severity threshold.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "smoke in 32 of 32 processed frames (1.0 ratio); best 10-frame window 10/10 (frames 2-20); smoke tracked continuously across entire event",
+      "best_frames": [
+        "event 17242 (frame 34, conf 0.502)",
+        "event 17227 (frame 2, conf 0.563)",
+        "event 17257 (frame 70, conf 0.383)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke was detected in every processed frame of the 68-frame clip, with a persistent track (track_id 1036) spanning frames 2 to 76.",
+          "evidence": [
+            "event 17227 (frame 2, conf 0.563)",
+            "event 17258 (frame 76, conf 0.377)"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "The smoke track covers the full horizontal width of the frame (box_area_pct ~66-70%) and moves slightly downward and rightward over time, consistent with fire spread.",
+          "evidence": [
+            "event 17242 (frame 34, box_area_pct 70.56, conf 0.502)",
+            "event 17258 (frame 76, box_area_pct not given but h=887.5, conf 0.377)"
+          ],
+          "confidence": 0.75
+        },
+        {
+          "claim": "Confidence values are variable; 12 of 32 smoke detections have conf < 0.5, and the peak confidence is only 0.632.",
+          "evidence": [
+            "event 17244 (frame 38, conf 0.39)",
+            "event 17254 (frame 64, conf 0.39)"
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "gaps": [
+        "No visible flame or heat signatures reported; only smoke class detected. Cannot confirm fire vs. smoke from other sources (e.g., steam, dust).",
+        "Confidence drops below 0.5 for many frames; peak confidence 0.632 is modest, leaving room for a low-intensity or smoldering source."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.8,
+      "factors": [
+        "default policy severity is medium",
+        "smoke detected for 68 frames (persists > 10s)",
+        "no people detected in crowd data",
+        "peak confidence 0.632 is above the 0.5 threshold for smoke detection",
+        "past incident 91 had same source and medium severity"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detection meets threshold for alert activation",
+          "evidence": [
+            "event 91",
+            "frame 8 to frame 76",
+            "peak_conf 0.632"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "No crowd present to escalate severity",
+          "evidence": [
+            "crowd: people_max 0, people_start 0, people_end 0, trend no people detected"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Smoke detected in 32 out of 32 processed frames (overall ratio 1.0)",
+      "Best persistence window of 10/10 frames (frames 2-20)",
+      "Last window also shows consistent detection of 10/10 frames (frames 52-76)",
+      "Vision-language model confirms real smoke from a fire, noting flames clearly visible burning along forest floor",
+      "Evidence frames show large smoke boxes covering ~67-70% of 1920x1080 frames",
+      "Peak confidence 0.632 indicates significant detection strength"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 17249 frame 52",
+      "event 17230 frame 8",
+      "event 17233 frame 14",
+      "event 17242 frame 34"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA smoke detection event on source `smoke_5.webm` persisted across 68 frames with consistent tracking, and independent verification confirmed it as real smoke from a fire. The team assigned medium severity based on persistent detection exceeding the 10-second threshold and the absence of a crowd, resulting in a medium alert level for fire-safety monitoring.\n\n### Timeline\n- **Frame 8**: Smoke first detected in `smoke_5.webm`.\n- **Frame 34**: Smoke tracked continuously; box area ~70.56% of frame.\n- **Frame 52\u201376**: Final detection window shows consistent 10/10 frame persistence.\n- **Frame 76**: Last frame of the 68-frame event clip.\n\n### Evidence\n- Smoke detected in **32 out of 32 processed frames** (overall ratio **1.0**), with persistent tracking via `track_id 1036` spanning frames 2 to 76 ([event 17227 frame 2, event 17258 frame 76]).\n- Best 10-frame detection window: **10/10 frames (frames 2\u201320)** ([evidence team finding]).\n- Second persistence window: **10/10 frames (frames 52\u201376)** ([verification response]).\n- Smoke boxes cover **~67\u201370%** of the 1920\u00d71080 frame, consistent with fire spread ([verification evidence]).\n- Peak confidence **0.632**; 12 of 32 smoke detections have confidence **< 0.5** ([evidence team finding]).\n- Verification verdict: **confirmed** (confidence **0.95**) \u2014 vision-language model confirms real smoke from a fire with flames visible burning along the forest floor ([verification reasons]).\n- No people detected in crowd data: `people_max 0, people_start 0, people_end 0` ([risk finding]).\n\n### Assessment\n- **Severity**: medium\n- **Confidence**: 0.95 (verification confirmed)\n- **Main uncertainty**: Only smoke was detected; no visible flame or heat signatures were reported. The source could not be confirmed as fire vs. other origins (e.g., steam, dust), though the VLM assessment attributes the smoke to real fire.\n\n### Actions taken\n- Alert raised at **medium** alert level on channel `fire-safety`.\n- Recommended actions: Send a guard to check the source, prepare a fire extinguisher, and monitor smoke density for increase.\n- Alert text: *\"Medium severity smoke event confirmed at source smoke_5.webm\"*.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement/resolution**: The evidence team emphasized variable confidence and the possibility of a low-intensity/smoldering source; the risk team applied default policy severity (medium) based on persistence >10s and no crowd; the verification team independently confirmed the event as real smoke from a fire. The orchestrator synthesized these findings, and the response team resolved any ambiguity by adopting the verified confirmation and medium severity decision.\n\n### Reality check\n42 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 91\" - event 91 is not evidence of incident #91",
+  "incident_id": 91,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 23.6,
+    "llm_calls": 6,
+    "vlm_calls": 1,
+    "prompt_tokens": 18056,
+    "completion_tokens": 2374,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0,
+    "rc_checks": 42,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #91: smoke on smoke_5.webm (peak conf 0.63)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. The incident involves smoke detection with moderate confidence (0.632) over 68 frames. The low confidence and potential for false alarms (e.g., fireplace vs. building fire) warrant evidence collection to assess persistence, risk estimation to gauge severity against safety policy, and independent verification to confirm the threat type before alerting."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistently was smoke detected across frames, and are there any object tracks that could distinguish a real fire from a false positive?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Does the smoke detection severity meet the threshold for alert activation based on safety policy, crowd size, and past incidents in source smoke_5.webm?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.63). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.8): default policy severity is medium; smoke detected for 68 frames (persists > 10s)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke in 32 of 32 processed frames (1.0 ratio); best 10-frame window 10/10 (frames 2-20); smoke tracked continuously across entire event"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Smoke detected in 32 out of 32 processed frames (overall ratio 1.0); Best persistence window of 10/10 frames (frames 2-20)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Medium severity smoke event confirmed at source smoke_5.webm"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "41 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Medium severity smoke event confirmed at source smoke_5.webm"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

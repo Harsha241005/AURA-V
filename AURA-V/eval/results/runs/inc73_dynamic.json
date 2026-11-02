@@ -1,0 +1,194 @@
+{
+  "team": [
+    "evidence",
+    "risk"
+  ],
+  "verdict": "not_verified",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send nearest staff to the person",
+    "Call medical help (108) if the person does not get up",
+    "Do not move the person if a head or spine injury is suspected"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "medical",
+    "actions": [
+      "Send nearest staff to the person",
+      "Call medical help (108) if the person does not get up",
+      "Do not move the person if a head or spine injury is suspected"
+    ],
+    "alert_text": "Fall detected in fall_2.mp4 - person down, no pose_down after frame 52, requires staff check",
+    "rationale": "Team evidence shows a fall was detected (event 73) with person present 275 times but pose_down only 6 times in early frames. No pose_down seen in late window (frames 562-580). Person may have stood up or left view. Policy default severity is medium; 558-frame duration exceeds 10s escalation threshold. Verification not run, so alert_level set to medium per policy.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "weak",
+      "persistence": "pose_down seen in 6 of first 52 frames, then absent for remainder of 558-frame window",
+      "best_frames": [
+        "event 14006",
+        "event 14012",
+        "event 14018",
+        "event 14024",
+        "event 14030",
+        "event 14036"
+      ],
+      "findings": [
+        {
+          "claim": "pose_down detections occurred only in early frames",
+          "evidence": [
+            "event 14006 (frame 22, conf 0.0)",
+            "event 14012 (frame 28, conf 0.0)",
+            "event 14018 (frame 34, conf 0.0)",
+            "event 14024 (frame 40, conf 0.0)",
+            "event 14030 (frame 46, conf 0.0)",
+            "event 14036 (frame 52, conf 0.0)"
+          ],
+          "confidence": 0.3
+        },
+        {
+          "claim": "no pose_down detected after frame 52",
+          "evidence": [
+            "persistence window 10 checked from frame 562 to 580, all absent"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "person class seen 275 times but pose_down only 6 times",
+          "evidence": [
+            "detections_by_class: person n=275, pose_down n=6"
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "gaps": [
+        "pose_down confidence always 0.0, making detection validity unclear",
+        "no pose_down seen in late window (frames 562-580) despite person class presence",
+        "person may have stood up or left view after frame 52"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.6,
+      "factors": [
+        "Policy default severity is medium",
+        "558-frame duration exceeds 10s threshold for escalation",
+        "No nearby people (crowd trend: stable, max 1 person)",
+        "Peak confidence 0.0 indicates pose detection uncertainty"
+      ],
+      "findings": [
+        {
+          "claim": "Fall detected in fall_2.mp4",
+          "evidence": [
+            "event 73",
+            "frames 22-580"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Person stayed down for extended duration",
+          "evidence": [
+            "event 73",
+            "max_down_frames: 45"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "No crowd escalation - only 1 person present throughout",
+          "evidence": [
+            "event 73",
+            "crowd: people_max 1, stable trend"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": null,
+  "report": "### Summary\nA fall was detected in fall_2.mp4 (event 73) spanning 558 frames (frames 22\u2013580). The person was consistently detected but 'pose_down' only appeared in 6 of the first 52 frames with zero confidence; it was absent in the later window (frames 562\u2013580). The team decided on medium severity, recommending staff check and medical assistance if the person remains down.\n\n### Timeline\n- Frame 22: First detection of person and pose_down (event 14006, conf 0.0).\n- Frames 28\u201352: pose_down detected in events 14012, 14018, 14024, 14030, 14036 (all conf 0.0).\n- Frame 562\u2013580: pose_down absent throughout the persistence check window (event verification).\n- Frame 580: Last frame of the 558-frame window.\n\n### Evidence\n- Fall detection event 73 spans frames 22\u2013580 in fall_2.mp4 (team_outputs.risk.findings[0]).\n- pose_down seen in 6 of the first 52 frames: event 14006 (frame 22), 14012 (frame 28), 14018 (frame 34), 14024 (frame 40), 14030 (frame 46), 14036 (frame 52), all with confidence 0.0 (team_outputs.evidence.findings[0]).\n- No pose_down detected after frame 52; persistence window 10 checked from frame 562 to 580, all absent (team_outputs.evidence.findings[1]).\n- person class present 275 times; pose_down only 6 times (team_outputs.evidence.findings[2]).\n- Peak confidence 0.0 indicates pose detection uncertainty; gaps include unclear detection validity and person may have stood up or left view after frame 52 (team_outputs.evidence.gaps).\n\n### Assessment\n- **Severity:** medium\n- **Confidence:** 0.6\n- **Main uncertainty:** The zero-confidence pose_down detections and the absence of pose_down in the late window make it unclear whether a genuine fall occurred or if the person stood up/left the view; verification was not run.\n\n### Actions taken\n- Alert raised: [medium] Fall detected in fall_2.mp4 - person down, no pose_down after frame 52, requires staff check\n- Recommended actions: Send nearest staff to the person; Call medical help (108) if the person does not get up; Do not move the person if a head or spine injury is suspected.\n\n### Team\n- Investigated by agents: evidence and risk.\n- Disagreement: risk assigned medium severity based on policy default and duration; evidence highlighted the weak persistence and zero-confidence pose_down detections.\n- Resolution: The team concluded medium severity, noting the detection artifact risk but adhering to policy defaults and the extended duration exceeding the 10s escalation threshold.",
+  "incident_id": 73,
+  "incident_type": "fall",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 36.9,
+    "llm_calls": 5,
+    "vlm_calls": 0,
+    "prompt_tokens": 5914,
+    "completion_tokens": 1702,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 9,
+    "a2a_calls": 0,
+    "messages": 10,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #73: fall on fall_2.mp4 (peak conf 0.00)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident is a fall detection spanning 558 frames with consistent person detections but zero confidence scores. The evidence agent should verify the quality and persistence of the 'pose_down' detections and collect key frames. The risk agent should assess severity given the long duration and the absence of confidence data, determining if this is a genuine fall or a detection artifact."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames contain the strongest 'pose_down' detections, and how persistently was the person detected in a prone position across the 558-frame window?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given the 558-frame duration and peak_conf of 0.0, what is the estimated severity and should an alert be triggered?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.6): Policy default severity is medium; 558-frame duration exceeds 10s threshold for escalation"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "pose_down seen in 6 of first 52 frames, then absent for remainder of 558-frame window"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Fall detected in fall_2.mp4 - person down, no pose_down after frame 52, requires staff check"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Fall detected in fall_2.mp4 - person down, no pose_down after frame 52, requires staff check"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Log the incident for review and update detector training data"
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "security",
+    "actions": [
+      "Log the incident for review and update detector training data"
+    ],
+    "alert_text": "Gun detection refuted as mobile phone; no emergency alert raised",
+    "rationale": "Verification agent refuted the gun detection with high confidence (0.95), identifying the object as a mobile phone. The detector's peak confidence of 0.69 and 4-frame persistence are insufficient to override the VLM's specific object identification. No weapon visible in more than one frame after refutation. 11 people present but not proximate to the refuted gun track.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "gun in 4 of last 4 frames (window 422-428)",
+      "best_frames": [
+        "event 7336",
+        "event 7339",
+        "event 7343",
+        "event 7347"
+      ],
+      "findings": [
+        {
+          "claim": "Gun detected across 4 consecutive frames",
+          "evidence": [
+            "event 7336 (frame 422, conf 0.638)",
+            "event 7339 (frame 424, conf 0.651)",
+            "event 7343 (frame 426, conf 0.654)",
+            "event 7347 (frame 428, conf 0.69)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Gun track maintained with consistent bounding box",
+          "evidence": [
+            "track 58 present in all 4 frames",
+            "bbox stable: [255.0, 139.3, 300.9, 173.7] across frames 422-426",
+            "bbox [254.9, 138.9, 300.7, 173.3] at frame 428"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "No person detected in proximity to gun track",
+          "evidence": [
+            "person class seen 11 times overall but not in these 4 frames",
+            "track 58 shows no overlapping person detections"
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "gaps": [
+        "Person not seen near gun track in frames 422-428; overall person presence may be unrelated",
+        "Only 4 frames of gun evidence out of potentially longer incident duration"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "low",
+      "confidence": 0.3,
+      "factors": [
+        "Policy default severity is critical",
+        "Verification agent refuted the gun detection, identifying the object as a mobile phone",
+        "Peak confidence 0.69 is below typical gun detection threshold",
+        "Object identified as phone by VLM analysis (event 7347, frame 428)",
+        "Only 1 frame of gun detection (event 44)"
+      ],
+      "findings": [
+        {
+          "claim": "Gun detected in video source gun_2.webm at frame 428",
+          "evidence": [
+            "event 44",
+            "frame 428"
+          ],
+          "confidence": 0.69
+        },
+        {
+          "claim": "Verification agent refuted gun detection, identifying object as mobile phone",
+          "evidence": [
+            "event 7347, frame 428"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "11 people present in the scene",
+          "evidence": [
+            "detections_by_class person n=11"
+          ],
+          "confidence": 0.915
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "reasons": [
+      "The VLM analysis explicitly identifies the red bounding box labeled \"gun 0.69\" around the hands of the person sitting down on the right as a small, dark rectangular object most likely a mobile phone, not a real firearm.",
+      "The detector's peak_conf of 0.69 and the presence of 11 people do not override the visual evidence that the object is a phone.",
+      "The persistence data shows the gun class was present in 4 frames within a 4-frame window, but the VLM's object identification is more specific and reliable for determining the nature of the object."
+    ],
+    "alternative_explanation": "A person is sitting down and holding a mobile phone, which the detector's gun classifier mistakenly flagged.",
+    "evidence": [
+      "event 7347, frame 428"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA gun detection on source gun_2.webm (frame 428, peak confidence 0.69) was refuted by the verification agent, who identified the object as a mobile phone held by a person. The final decision is low severity with no alert raised, and the incident is logged for detector training data review.\n\n### Timeline\n- Frame 428: Initial gun detection (event 44, peak conf 0.69).\n- Frames 422-428: Gun class persisted across 4 consecutive frames (events 7336, 7339, 7343, 7347).\n- Verification analysis (event 7347): VLM identified the object as a mobile phone, refuting the gun detection.\n- Decision: Severity revised from high to low; no alert raised.\n\n### Evidence\n- Gun detected in 4 of the last 4 frames (window 422-428): events 7336 (frame 422, conf 0.638), 7339 (frame 424, conf 0.651), 7343 (frame 426, conf 0.654), 7347 (frame 428, conf 0.69) [evidence evidence strength \"moderate\", persistence \"gun in 4 of last 4 frames\"].\n- Track 58 maintained consistent bounding box [255.0, 139.3, 300.9, 173.7] across frames 422-426, with [254.9, 138.9, 300.7, 173.3] at frame 428 [evidence claim \"Gun track maintained with consistent bounding box\", confidence 0.8].\n- Verification verdict: refuted with confidence 0.95. VLM analysis (event 7347, frame 428) explicitly identifies the red bounding box labeled \"gun 0.69\" around the hands of the person sitting down on the right as a small, dark rectangular object most likely a mobile phone, not a real firearm [verification verdict \"refuted\", confidence 0.95, reasons \"The VLM analysis explicitly identifies...\"].\n- 11 people present in the scene overall, but not in proximity to the gun track in frames 422-428 [evidence claim \"No person detected in proximity to gun track\", confidence 0.6; risk finding \"11 people present in the scene\", confidence 0.915].\n- Peak confidence 0.69 is below typical gun detection threshold [risk factors \"Peak confidence 0.69 is below typical gun detection threshold\"].\n\n### Assessment\n- **Severity**: low\n- **Confidence**: moderate (verification refutation confidence 0.95; evidence persistence confidence 0.7\u20130.8)\n- **Main uncertainty**: Whether the detector's gun classifier could be retrained to reduce false positives on mobile phones held by seated persons; the single-frame persistence (4 of last 4 frames out of potentially longer incident duration) leaves open the possibility of a different object in frames outside the 422-428 window.\n\n### Actions taken\n- Alert raised: \"Gun detection refuted as mobile phone; no emergency alert raised\"\n- Recommended actions: Log the incident for review and update detector training data.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: Risk agent initially assigned severity high, citing policy default critical and the 'weapon visible in more than one frame' escalation rule (4 frames detected). Verification agent refuted the gun detection with high confidence (0.95), identifying the object as a mobile phone. Evidence agent confirmed 4-frame persistence of the gun class.\n- **Resolution**: After verification's refutation, risk revised severity from high to low. The team consensus was that the VLM's specific object identification overrides the detector's peak confidence and frame persistence, resulting in a low severity decision and no emergency alert.",
+  "incident_id": 44,
+  "incident_type": "gun",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 51.6,
+    "llm_calls": 11,
+    "vlm_calls": 4,
+    "prompt_tokens": 13072,
+    "completion_tokens": 6439,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 2,
+    "messages": 15,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #44: gun on gun_2.webm (peak conf 0.69)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. A gun incident with 11 people present and moderate confidence (0.69) requires investigation of object persistence, severity assessment, and independent frame verification to rule out false positives."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistently was the gun detected across frames, and which frames contain the best evidence?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given 11 people present and a peak confidence of 0.69, what severity level does the safety policy assign to this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a gun incident (peak confidence 0.69). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.7): Policy default severity is critical; Escalation rule 'weapon visible in more than one frame' applies (4 frames detected)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "gun in 4 of last 4 frames (window 422-428)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): The detector's gun class is triggered by a black rectangular device held in both hands, which the VLM identifies as a cell phone or small digital camera, not a real firearm.; The object is held downwards towards the person's lap/hands and is not pointed at anyone, which is inconsistent with a gun threat."
+    },
+    {
+      "sender": "risk",
+      "receiver": "verification",
+      "kind": "ask",
+      "text": "Does the Verification agent agree this is a critical gun incident given peak_conf=0.69 and 11 people present?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "Does the Verification agent agree this is a critical gun incident given peak_conf=0.69 and 11 people present?"
+    },
+    {
+      "sender": "verification",
+      "receiver": "risk",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): The VLM analysis explicitly identifies the red bounding box labeled \"gun 0.69\" around the hands of the person sitting down on the right as a small, dark rectangular object most likely a mobile phone, not a real firearm.; The detector's peak_conf of 0.69 and the presence of 11 people do not override the visual evidence that the object is a phone."
+    },
+    {
+      "sender": "risk",
+      "receiver": "all",
+      "kind": "revised",
+      "text": "Revised after answers. Severity high -> low. severity low (conf 0.3): Policy default severity is critical; Verification agent refuted the gun detection, identifying the object as a mobile phone"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Gun detection refuted as mobile phone; no emergency alert raised"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

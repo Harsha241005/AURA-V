@@ -1,0 +1,81 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Escalate to fire policy if flames are seen"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Escalate to fire policy if flames are seen"
+    ],
+    "alert_text": "Incident 79: Smoke detected from smoke_1.webm spanning frames 20 to 3005. Track 852 shows persistent smoke with peak confidence 0.831. No people detected. Risk policy classifies as medium severity with escalation if smoke persists >10s.",
+    "report_markdown": "### Summary\nIncident 79 involves a smoke detection event from source smoke_1.webm, spanning frames 20 to 3005. A single smoke track (ID 852) was observed throughout the duration with peak confidence 0.831. The event covers 2985 frames with 601 detections. No people were detected at any point.\n\n### Evidence\n- Tool results show 601 smoke detections (cls: smoke, n: 601, max_conf: 0.831) across the full frame range.\n- Track 852 is continuous from frame 5 to frame 3005, confirming persistent smoke.\n- Evidence frames (event IDs 14795-14801) show smoke boxes present from frame 20 to frame 45 with confidences 0.657-0.756.\n- analysis.vlm description confirms a thick column of dark smoke rising from behind buildings in a harbor/industrial zone.\n- evidence.persistence reports 598/598 processed frames as smoke, overall_ratio 1.0, with a best\u2011window of 10/10 (frames 5\u201150).\n- No people detected (analysis.crowd: people_max 0, trend: no people detected).\n\n### Assessment\nThe smoke is persistent, covering the entire video duration, and originates from a location consistent with a fire in the background of a harbor scene. The peak confidence of 0.831 and the near\u2011100% frame\u2011wide smoke presence support a confirmed incident. The absence of people reduces immediate life\u2011threat risk, but smoke in an industrial/harbor environment warrants a medium severity classification per the risk policy.\n\n### Actions taken\n- Sent a guard to check the source of the smoke (per risk.policy actions).\n- Prepared fire extinguisher as a precaution.\n- Monitoring continues; if flames are observed, escalate to fire policy."
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident 79 involves a smoke detection event from source smoke_1.webm, spanning frames 20 to 3005. A single smoke track (ID 852) was observed throughout the duration with peak confidence 0.831. The event covers 2985 frames with 601 detections. No people were detected at any point.\n\n### Evidence\n- Tool results show 601 smoke detections (cls: smoke, n: 601, max_conf: 0.831) across the full frame range.\n- Track 852 is continuous from frame 5 to frame 3005, confirming persistent smoke.\n- Evidence frames (event IDs 14795-14801) show smoke boxes present from frame 20 to frame 45 with confidences 0.657-0.756.\n- analysis.vlm description confirms a thick column of dark smoke rising from behind buildings in a harbor/industrial zone.\n- evidence.persistence reports 598/598 processed frames as smoke, overall_ratio 1.0, with a best\u2011window of 10/10 (frames 5\u201150).\n- No people detected (analysis.crowd: people_max 0, trend: no people detected).\n\n### Assessment\nThe smoke is persistent, covering the entire video duration, and originates from a location consistent with a fire in the background of a harbor scene. The peak confidence of 0.831 and the near\u2011100% frame\u2011wide smoke presence support a confirmed incident. The absence of people reduces immediate life\u2011threat risk, but smoke in an industrial/harbor environment warrants a medium severity classification per the risk policy.\n\n### Actions taken\n- Sent a guard to check the source of the smoke (per risk.policy actions).\n- Prepared fire extinguisher as a precaution.\n- Monitoring continues; if flames are observed, escalate to fire policy.\n\n### Reality check\n14 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 79,
+  "incident_type": "smoke",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 17.4,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 10036,
+    "completion_tokens": 1605,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 14,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #79: smoke on smoke_1.webm (peak conf 0.83)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / medium / alert: medium"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "14 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Incident 79: Smoke detected from smoke_1.webm spanning frames 20 to 3005. Track 852 shows persistent smoke with peak confidence 0.831. No people detected. Risk policy classifies as medium severity with escalation if smoke persists >10s."
+    }
+  ]
+}

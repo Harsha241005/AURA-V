@@ -1,0 +1,251 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification",
+    "analysis"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Monitor the area for any re-emergence of fire or smoke",
+    "Keep camera on the area for 60 seconds to confirm stability"
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "fire-safety",
+    "actions": [
+      "Monitor the area for any re-emergence of fire or smoke",
+      "Keep camera on the area for 60 seconds to confirm stability"
+    ],
+    "alert_text": "Verification refuted fire incident; no emergency alert raised",
+    "rationale": "Verification verdict 'refuted' with confidence 0.85 states all smoke events have low confidence and no sustained fire evidence; fire class absent in later windows; VLM could not confirm uncontrolled fire. Smoke likely from contained source (steam/dust).",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "smoke in 85 of last 100 frames; fire detected only at frame 40",
+      "best_frames": [
+        "event 12675 (frame 90)",
+        "event 12668 (frame 70)",
+        "event 12669 (frame 78)",
+        "event 12672 (frame 84)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke is the most persistent visual class across the incident timeline",
+          "evidence": [
+            "event 12675 (frame 90, conf 0.668)",
+            "event 12668 (frame 70, conf 0.635)",
+            "event 12669 (frame 78, conf 0.585)",
+            "event 12672 (frame 84, conf 0.582)",
+            "event 12667 (frame 58, conf 0.41)",
+            "event 12662 (frame 36, conf 0.363)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Fire appears only once, at frame 40, with low confidence (0.364) and a single-track object (track_id 738)",
+          "evidence": [
+            "event 12664 (frame 40, conf 0.364, track_id 738)"
+          ],
+          "confidence": 0.45
+        },
+        {
+          "claim": "No other person or object detections link fire to a specific location beyond the tracked bounding box",
+          "evidence": [
+            "only 1 person detection at frame 70 with conf 0.403, below typical threshold",
+            "no repeated person detections in the incident window",
+            "analysis confirms person at frame 70 is isolated and does not interact with smoke"
+          ],
+          "confidence": 0.4
+        }
+      ],
+      "gaps": [
+        "Fire detection is sparse (1 event) and confidence < 0.5; it is unclear if the tracked fire object is the same as the initial smoke source",
+        "Person detection is weak (max conf 0.403) and not repeated; no clear link between person and fire",
+        "Smoke confidence values drop below 0.5 in later frames (e.g. frame 58: 0.41, frame 36: 0.363)",
+        "Track 738 spans frames 204\u2013264 but fire was first seen at frame 40; gap in fire evidence between frames 40 and 204"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.6,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Smoke detected across 85 frames with peak confidence 0.732",
+        "Fire persists beyond 5 seconds (video spans frames 36-264)",
+        "Low-confidence fire detection (max 0.364) does not override policy default",
+        "Crowd density minimal: 1 person at start and end, stable trend",
+        "Past incident 60 had low severity but similar peak confidence 0.732"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected in fire_2.webm",
+          "evidence": [
+            "event 60",
+            "frames 36-264",
+            "85 smoke frames",
+            "peak_conf 0.732"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Low-confidence fire detection (0.364)",
+          "evidence": [
+            "event 60 detections_by_class fire max_conf 0.364"
+          ],
+          "confidence": 0.3
+        },
+        {
+          "claim": "Minimal crowd presence",
+          "evidence": [
+            "crowd people_max 1",
+            "people_start 1.0",
+            "people_end 1.0",
+            "trend stable"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.85,
+    "reasons": [
+      "All detected smoke events occur in frames 70-90 with low confidence (0.582-0.668) and no fire class detections above 0.364",
+      "Persistence check shows fire class absent in 10-frame windows after the last smoke detection (frames 228-264)",
+      "VLM answer field is empty, indicating the model could not determine if an uncontrolled fire was present",
+      "The single fire detection (0.364 confidence) is likely a false positive given the smoke patterns and lack of sustained fire evidence"
+    ],
+    "alternative_explanation": "Smoke detected appears to be from a contained or non-fire source (e.g., steam, dust, or cooking activity) rather than an uncontrolled fire. The lack of fire class detections with higher confidence and the absence of fire in later time windows support this.",
+    "evidence": [
+      "event 12675 frame 90",
+      "event 12668 frame 70",
+      "event 12669 frame 78",
+      "event 12672 frame 84"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nIncident #60 involved a fire event on fire_2.webm where smoke was persistently detected across 85 frames with a peak confidence of 0.732, but a single low-confidence fire detection (0.364) and a solitary person detection (0.403) were observed. The verification agent refuted the fire incident with high confidence (0.85), concluding the smoke likely originated from a contained source such as steam or dust, and no emergency alert was raised; the final severity was set to low with monitoring recommended.\n\n### Timeline\n- Frame 36: Initial smoke detection (conf 0.363).\n- Frame 40: Single fire detection (conf 0.364, track_id 738).\n- Frame 70: Person detection (conf 0.403).\n- Frames 70\u201390: Smoke events with low confidence (0.582\u20130.668).\n- Frame 204\u2013264: Track 738 spans, but fire evidence is absent in later 10-frame windows.\n- Frames 228\u2013264: Fire class absent in persistence checks.\n\n### Evidence\n- Smoke is the most persistent visual class, detected in 85 of the last 100 frames; confidence values drop below 0.5 in later frames (e.g., frame 58: 0.41, frame 36: 0.363) [evidence findings].\n- Fire class detected only once at frame 40 with low confidence (0.364) and a single-track object (track_id 738); no fire detections above 0.364 elsewhere [evidence findings; verification refutation].\n- One person detection at frame 70 with confidence 0.403, below typical threshold; isolated and does not interact with smoke [evidence findings; analysis answer].\n- Persistence check shows fire class absent in 10-frame windows after last smoke detection (frames 228\u2013264) [verification reasons].\n- VLM answer field empty, indicating model could not determine if an uncontrolled fire was present [verification reasons].\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification verdict confidence 0.85)\n- **Main uncertainty**: Whether the initial smoke source was truly a fire or a contained/non-fire emission (steam, dust, cooking), as sustained fire evidence is lacking and the single fire detection has low confidence.\n\n### Actions taken\n- Alert raised: none\n- Recommended actions: Monitor the area for any re-emergence of fire or smoke; keep camera on the area for 60 seconds to confirm stability.\n\n### Team\n- Agents involved: evidence, risk, verification, and analysis.\n- Disagreement: risk agent assigned high severity based on policy default and smoke persistence, while verification agent refuted the fire incident with confidence 0.85, citing low-confidence fire detection and absence of sustained fire evidence.\n- Resolution: The team adopted the verification verdict; final severity was set to low and no alert was raised, resolving the conflict by prioritizing the refutation of the fire incident.",
+  "incident_id": 60,
+  "incident_type": "fire",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 68.8,
+    "llm_calls": 9,
+    "vlm_calls": 3,
+    "prompt_tokens": 19388,
+    "completion_tokens": 6066,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 16,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #60: fire on fire_2.webm (peak conf 0.73)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. The incident involves a fire with smoke detected across 85 frames but only one weak fire detection (0.364) and one person detection (0.403). The evidence agent should confirm the fire's persistence and track objects; the risk agent should assess severity given the low-confidence fire detection and crowd context; verification is essential because a false alarm (e.g. fireplace vs. building fire) would be costly, and the fire confidence is below the 0.6 threshold. The analysis agent is omitted as the fire/smoke pattern is straightforward and no complex timeline is needed."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames show the most persistent fire and smoke detections, and are there any object tracks linking the fire to a specific location or person?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given the low-confidence fire detection (max 0.364) and the presence of smoke across many frames, what severity level does the safety policy assign, and are there any crowd density factors from the source video that affect risk?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.73). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.6): Policy default severity is high for fire incidents; Smoke detected across 85 frames with peak confidence 0.732"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke in 6 of last 10 checked frames (frames 58, 70, 78, 84, 90); fire detected only at frame 40"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.85): All detected smoke events occur in frames 70-90 with low confidence (0.582-0.668) and no fire class detections above 0.364; Persistence check shows fire class absent in 10-frame windows after the last smoke detection (frames 228-264)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "analysis",
+      "kind": "ask",
+      "text": "Can the person detection at frame 70 (conf 0.403) be re-verified or its track ID provided?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "recruited",
+      "text": "analysis recruited to answer evidence."
+    },
+    {
+      "sender": "analysis",
+      "receiver": "evidence",
+      "kind": "answer",
+      "text": "The video shows a persistent smoke track (track_id 738) spanning from frame 26 to 264, with a single person detection at frame 70 (confidence 0.403) that appears isolated and does not interact with th"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "all",
+      "kind": "revised",
+      "text": "Revised after answers. smoke in 85 of last 100 frames; fire detected only at frame 40"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted fire incident; no emergency alert raised"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

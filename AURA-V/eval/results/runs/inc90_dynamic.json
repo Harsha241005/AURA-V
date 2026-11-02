@@ -1,0 +1,180 @@
+{
+  "team": [
+    "evidence",
+    "risk"
+  ],
+  "verdict": "not_verified",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Monitor smoke persistence and confidence trend"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Monitor smoke persistence and confidence trend"
+    ],
+    "alert_text": "Medium severity smoke event detected persisting across 2260 frames in source smoke_4.webm",
+    "rationale": "Evidence from team_outputs.evidence shows smoke is persistent across the full 2260-frame span with a single tracked object (track_id 1035). Risk team assigned medium severity based on policy default for smoke events, persistence > 10 seconds, peak confidence 0.88, and no crowd density factors. Verification was not run, so alert_level is set to medium per policy.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "smoke in 10 of last 10 frames (window 2235-2280)",
+      "best_frames": [
+        "event 16774",
+        "event 16775",
+        "event 16776",
+        "event 16778",
+        "event 16777",
+        "event 16779"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke is persistent across the full 2260-frame span with a single tracked object (track_id 1035).",
+          "evidence": [
+            "event 16774 frame 20 conf 0.855",
+            "event 16783 frame 65 conf 0.845",
+            "event 16993 frame 1115 conf 0.774",
+            "event 17226 frame 2220 conf 0.828",
+            "event 17226 frame 2280 conf 0.822"
+          ],
+          "confidence": 0.92
+        },
+        {
+          "claim": "Track 1035 shows gradual motion from left to right across the frame, with bounding box shifting rightward over time.",
+          "evidence": [
+            "event 16771 frame 5 bbox [11.8, 0.0, 2123.5, 2950.9]",
+            "event 17226 frame 2220 bbox [17.0, 425.3, 1879.5, 2759.1]",
+            "event 17226 frame 2280 bbox [25.0, 337.9, 1981.4, 2762.0]"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "gaps": [
+        "No detections recorded between frame 2230 and frame 2235 in the provided frame list (gap of ~5 frames).",
+        "Confidence gradually declines from 0.88 at frame 20 to 0.822 at frame 2280, which may indicate smoke dispersion or lighting changes."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is medium for smoke events",
+        "Smoke persists > 10 seconds (2260 frames)",
+        "Peak confidence 0.88 exceeds threshold",
+        "No people detected in crowd data (people_max: 0)",
+        "No crowd density factors to consider"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke event is ongoing and meets policy criteria for medium severity",
+          "evidence": [
+            "event 90",
+            "frame 20 to 2280",
+            "peak_conf 0.88"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No crowd density factors present",
+          "evidence": [
+            "crowd: people_max 0, people_start 0, people_end 0, trend no people detected"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": null,
+  "report": "### Summary\nA smoke event was detected in source `smoke_4.webm` spanning 2260 frames (frame 20 to 2280) with a peak confidence of 0.88. The evidence team confirmed persistent smoke detection across the full duration with a single tracked object, while the risk team assigned medium severity based on policy defaults and persistence. The final decision was to maintain medium severity, raise a medium alert, and initiate monitoring and guard response actions.\n\n### Timeline\n- **Frame 20**: Initial smoke detection (event 16774, conf 0.855)\n- **Frame 65**: Smoke tracked (event 16783, conf 0.845)\n- **Frame 1115**: Smoke persistence confirmed (event 16993, conf 0.774)\n- **Frame 2220**: Smoke near event end (event 17226, conf 0.828)\n- **Frame 2280**: Final frame of event (event 17226, conf 0.822)\n- **Window 2235-2280**: Smoke detected in 10 of last 10 frames\n- **Gap**: No detections between frame 2230 and 2235 (~5 frame gap)\n\n### Evidence\n- **Persistence**: Smoke detected across the full 2260-frame span with a single tracked object (track_id 1035); evidence in 10 of last 10 frames (window 2235-2280) [event 16774, event 16783, event 16993, event 17226]\n- **Track Movement**: Track 1035 shows gradual motion from left to right, with bounding box shifting rightward over time [event 16771 frame 5 bbox [11.8, 0.0, 2123.5, 2950.9], event 17226 frame 2220 bbox [17.0, 425.3, 1879.5, 2759.1], event 17226 frame 2280 bbox [25.0, 337.9, 1981.4, 2762.0]]\n- **Confidence Trend**: Gradual decline from 0.88 at frame 20 to 0.822 at frame 2280, may indicate smoke dispersion or lighting changes\n- **Gap Note**: No detections recorded between frame 2230 and frame 2235 (gap of ~5 frames)\n- **Verification**: Verification was not run; alert_level set to medium per policy\n\n### Assessment\n- **Severity**: medium\n- **Confidence**: 0.9\n- **Main Uncertainty**: The gradual confidence decline from 0.88 to 0.822 and the ~5-frame gap between frames 2230-2235 could indicate smoke dispersion, lighting changes, or a potential false positive (e.g., steam or dust), which if confirmed would alter the severity assessment.\n\n### Actions taken\n- **Alert raised**: [medium] Medium severity smoke event detected persisting across 2260 frames in source smoke_4.webm\n- **Recommended actions**: Send a guard to check the source, Prepare fire extinguisher, Monitor smoke persistence and confidence trend\n\n### Team\n- **Agents involved**: evidence, risk\n- **Disagreement/resolution**: The evidence team identified a ~5-frame gap (frames 2230-2235) and a confidence decline trend, while the risk team applied policy default medium severity based on persistence >10 seconds and peak confidence 0.88. Resolution: The final severity was maintained at medium, but the uncertainty was documented, and monitoring actions were recommended to address the confidence trend and gap.",
+  "incident_id": 90,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 31.5,
+    "llm_calls": 5,
+    "vlm_calls": 0,
+    "prompt_tokens": 10062,
+    "completion_tokens": 1939,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 10,
+    "a2a_calls": 0,
+    "messages": 10,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #90: smoke on smoke_4.webm (peak conf 0.88)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident involves smoke detected over 2260 frames with a peak confidence of 0.88. The evidence agent should verify detection persistence and collect representative frames to confirm the source is not a false positive (e.g. steam, dust). The risk agent should assess severity against the safety policy given the long duration and crowd context. The Response and Report agents will join automatically."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Are the smoke detections persistent across the 2260-frame span, and which frames best represent the event?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the severity classification for a smoke event lasting 2260 frames with peak confidence 0.88, and are there crowd density factors to consider?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.9): Policy default severity is medium for smoke events; Smoke persists > 10 seconds (2260 frames)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke in 10 of last 10 frames (window 2235-2280)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Medium severity smoke event detected persisting across 2260 frames in source smoke_4.webm"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Medium severity smoke event detected persisting across 2260 frames in source smoke_4.webm"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

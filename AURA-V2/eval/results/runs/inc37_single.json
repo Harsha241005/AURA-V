@@ -1,0 +1,82 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Monitor smoke persistence and track person of interest"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Monitor smoke persistence and track person of interest"
+    ],
+    "alert_text": "Incident #37 confirmed: smoke detected across 14/14 frames (track 17) from frame 440 to 500, peak confidence 0.865. Smoke plume persists near right side of frame, no fire confirmed but risk of escalation. One person (track 24) present throughout, stable crowd. Guard to verify source and extinguisher prepared.",
+    "report_markdown": "### Summary\nIncident #37 (source: gun_1.webm) confirmed as smoke event. Smoke detected in 14/14 processed frames with consistent track ID 17. Peak confidence 0.865 at frame 498. No fire detected, but smoke persistence meets escalation criteria.\n\n### Evidence\n- Smoke track 17 spans frames 440\u2013500 (61 frames).\n- Confidence range: 0.558\u20130.865.\n- 14/14 processed frames contain smoke (overall_ratio 1.0).\n- Best 10/10 window: frames 440\u2013490.\n- Last 10/10 window: frames 448\u2013500.\n- One person (track 24) present from frame 440, stable count (max 1, start 1.0, end 1.0).\n- VLM description notes person with handgun and motionless individual, but smoke is separate track.\n\n### Assessment\nSmoke is persistent and sustained over the full interval. No flame or fire confirmed by VLM or detection classes. Person of interest present but not interacting with smoke. Risk of fire escalation present due to smoke persistence >10\u202fs.\n\n### Actions taken\n- Sent a guard to check the smoke source on the right side of the frame.\n- Prepared a fire extinguisher as per policy.\n- Continued monitoring of smoke persistence and person track.\n- No immediate escalation to critical unless flames appear.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident #37 (source: gun_1.webm) confirmed as smoke event. Smoke detected in 14/14 processed frames with consistent track ID 17. Peak confidence 0.865 at frame 498. No fire detected, but smoke persistence meets escalation criteria.\n\n### Evidence\n- Smoke track 17 spans frames 440\u2013500 (61 frames).\n- Confidence range: 0.558\u20130.865.\n- 14/14 processed frames contain smoke (overall_ratio 1.0).\n- Best 10/10 window: frames 440\u2013490.\n- Last 10/10 window: frames 448\u2013500.\n- One person (track 24) present from frame 440, stable count (max 1, start 1.0, end 1.0).\n- VLM description notes person with handgun and motionless individual, but smoke is separate track.\n\n### Assessment\nSmoke is persistent and sustained over the full interval. No flame or fire confirmed by VLM or detection classes. Person of interest present but not interacting with smoke. Risk of fire escalation present due to smoke persistence >10\u202fs.\n\n### Actions taken\n- Sent a guard to check the smoke source on the right side of the frame.\n- Prepared a fire extinguisher as per policy.\n- Continued monitoring of smoke persistence and person track.\n- No immediate escalation to critical unless flames appear.\n\n### Reality check\n11 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 37,
+  "incident_type": "smoke",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 24.6,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 10657,
+    "completion_tokens": 2289,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 11,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #37: smoke on gun_1.webm (peak conf 0.86)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / medium / alert: medium"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "11 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Incident #37 confirmed: smoke detected across 14/14 frames (track 17) from frame 440 to 500, peak confidence 0.865. Smoke plume persists near right side of frame, no fire confirmed but risk of escalation. One person (track 24) present throughout, stable crowd. Guard to verify source and extinguisher prepared."
+    }
+  ]
+}

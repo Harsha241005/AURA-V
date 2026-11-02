@@ -1,0 +1,75 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "critical",
+  "alert_level": "critical",
+  "actions": [
+    "Alert security and police (112) immediately",
+    "Lock down the affected zone",
+    "Track the person carrying the weapon across cameras",
+    "Do NOT send unarmed staff to confront"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "critical",
+    "alert_level": "critical",
+    "actions": [
+      "Alert security and police (112) immediately",
+      "Lock down the affected zone",
+      "Track the person carrying the weapon across cameras",
+      "Do NOT send unarmed staff to confront"
+    ],
+    "alert_text": "Gun detected in 4 consecutive frames (422-428). Weapon visible and person tracked across time. Immediate lockdown required.",
+    "report_markdown": "### Summary\nIncident ID 44: Gun detected across 4 consecutive frames (422, 424, 426, 428) in video source gun_2.webm. Weapon persistently tracked with track_id 58. Confidence ranges 0.638-0.69.\n\n### Evidence\n- Event IDs 7336, 7339, 7343, 7347: gun detections at frames 422, 424, 426, 428 respectively.\n- Track ID 58 consistently associated with gun bbox [~255, 139, 301, 174].\n- Evidence frames: 422, 424, 426, 428 (jpg files stored).\n- Crowd analysis: people_max=3, trend increasing (2.0 \u2192 3.0).\n\n### Assessment\nGun present in multiple frames, meeting escalate_if criteria \"weapon visible in more than one frame\". Person present throughout (track_ids 98, 94, 104). Risk of armed individual in confined space. Severity critical per policy default and escalation rules.\n\n### Actions taken\n- Alert security and police (112) immediately.\n- Lock down the affected zone.\n- Track the person carrying the weapon across cameras.\n- Do NOT send unarmed staff to confront.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 44: Gun detected across 4 consecutive frames (422, 424, 426, 428) in video source gun_2.webm. Weapon persistently tracked with track_id 58. Confidence ranges 0.638-0.69.\n\n### Evidence\n- Event IDs 7336, 7339, 7343, 7347: gun detections at frames 422, 424, 426, 428 respectively.\n- Track ID 58 consistently associated with gun bbox [~255, 139, 301, 174].\n- Evidence frames: 422, 424, 426, 428 (jpg files stored).\n- Crowd analysis: people_max=3, trend increasing (2.0 \u2192 3.0).\n\n### Assessment\nGun present in multiple frames, meeting escalate_if criteria \"weapon visible in more than one frame\". Person present throughout (track_ids 98, 94, 104). Risk of armed individual in confined space. Severity critical per policy default and escalation rules.\n\n### Actions taken\n- Alert security and police (112) immediately.\n- Lock down the affected zone.\n- Track the person carrying the weapon across cameras.\n- Do NOT send unarmed staff to confront.",
+  "incident_id": 44,
+  "incident_type": "gun",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 20.5,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 2713,
+    "completion_tokens": 1244,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #44: gun on gun_2.webm (peak conf 0.69)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / critical / alert: critical"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[critical] Gun detected in 4 consecutive frames (422-428). Weapon visible and person tracked across time. Immediate lockdown required."
+    }
+  ]
+}

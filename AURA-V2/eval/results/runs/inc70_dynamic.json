@@ -1,0 +1,257 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send nearest staff to the person",
+    "Call medical help (108) if the person does not get up",
+    "Do not move the person if a head or spine injury is suspected"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "medical",
+    "actions": [
+      "Send nearest staff to the person",
+      "Call medical help (108) if the person does not get up",
+      "Do not move the person if a head or spine injury is suspected"
+    ],
+    "alert_text": "Fall confirmed: person lying on ground, no one helping, requires medical check",
+    "rationale": "Verification confirmed fall with pose_down persistence across 84/84 frames. Person down 45 frames exceeding 10s threshold. Crowd stable, max 1 person. Policy default severity medium applies.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "pose_down in 6 of 10 best frames; fall in 11 of last 23 frames (conf declining)",
+      "best_frames": [
+        "event 13831 (frame 268)",
+        "event 13843 (frame 280)",
+        "event 13837 (frame 274)",
+        "event 13819 (frame 256)",
+        "event 13825 (frame 262)",
+        "event 13849 (frame 286)"
+      ],
+      "findings": [
+        {
+          "claim": "pose_down detections persist across the early-mid event window (frames 256-286)",
+          "evidence": [
+            "event 13819 (frame 256, conf 0.851)",
+            "event 13825 (frame 262, conf 0.841)",
+            "event 13831 (frame 268, conf 0.886)",
+            "event 13837 (frame 274, conf 0.863)",
+            "event 13843 (frame 280, conf 0.865)",
+            "event 13849 (frame 286, conf 0.75)"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "fall class detections appear later (frames 322-342) with declining confidence (0.407 to 0.419) and moving track (track 838, avg speed 5.22 px/frame)",
+          "evidence": [
+            "event 13895 (frame 322, conf 0.407)",
+            "event 13925 (frame 342, conf 0.419)"
+          ],
+          "confidence": 0.62
+        }
+      ],
+      "gaps": [
+        "no pose_down detections after frame 286 within the provided evidence set",
+        "fall confidences drop below 0.5 after frame 334",
+        "track 838 moves across the scene (1837\u21921848 px), indicating displacement rather than a static fall"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is medium",
+        "Fall detected with 45 frames of person down (exceeds 10s threshold)",
+        "Sudden fall event detected",
+        "8 evidence frames captured over 160 frames duration",
+        "Crowd stable with max 1 person present",
+        "Past similar falls rated low-medium severity"
+      ],
+      "findings": [
+        {
+          "claim": "Fall event detected in fall_1.mp4",
+          "evidence": [
+            "event 70 first_frame 244 to last_frame 404",
+            "peak_conf 0.648",
+            "45 frames of person down (sudden)",
+            "8 evidence frames captured"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Person remained down for duration exceeding 10 second threshold",
+          "evidence": [
+            "45 max_down_frames",
+            "frames_open 160"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Crowd density stable with maximum 1 person",
+          "evidence": [
+            "people_max 1",
+            "people_start 1.0",
+            "people_end 1.0",
+            "trend stable"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Multiple frames (256, 268, 274, 280) consistently show pose_down with high confidence (0.851-0.886)",
+      "Persistence is strong: 84/84 processed frames contain fall/pose_down signals, overall_ratio 1.0",
+      "Best window of 10/10 frames (238-256) shows sustained detection",
+      "VLM confirms: person lying on ground, no one helping, object clearly visible",
+      "Frame resolution 4096x2160, box area 8.24-8.94% of frame - person is clearly visible"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 13831 frame 268",
+      "event 13843 frame 280",
+      "event 13837 frame 274",
+      "event 13819 frame 256"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fall was detected in fall_1.mp4 (frames 244\u2013404) with a peak confidence of 0.648. The event showed sustained pose_down detections across 84/84 processed frames, with person-down persisting for 45 frames exceeding the 10-second threshold. Verification confirmed the incident as real with high confidence (0.95). The final decision classified the severity as medium, triggering a medical alert for staff to assist the person lying on the ground.\n\n### Timeline\n- Frame 244: Fall detection begins (event 70).\n- Frames 256\u2013286: pose_down consistently detected in best frames (events 13819\u201313849).\n- Frame 322\u2013342: fall class detections appear with declining confidence (events 13895, 13925).\n- Frame 404: Last frame of the event.\n- Verification confirmed the fall as real (confidence 0.95).\n\n### Evidence\n- Fall class detected 11 times with peak confidence 0.648 (event 70).\n- pose_down present in 84/84 processed frames, overall_ratio 1.0, indicating strong persistence.\n- Best representative frames: event 13819 (frame 256, conf 0.851), event 13831 (frame 268, conf 0.886), event 13837 (frame 274, conf 0.863), event 13843 (frame 280, conf 0.865), event 13849 (frame 286, conf 0.75).\n- Fall class reappears later (frames 322\u2013342) with declining confidence (0.407 to 0.419) and moving track 838 (avg speed 5.22 px/frame).\n- Verification verdict: confirmed, with reasons including multiple frames consistently showing pose_down with high confidence (0.851\u20130.886) and VLM confirmation of person lying on ground.\n\n### Assessment\n- **Severity**: medium\n- **Confidence**: 0.95 (verification confirmed)\n- **Main uncertainty**: The declining fall confidence after frame 334 and the moving track (indicating displacement rather than a static fall) could potentially misclassify the event severity if the person was moving or being assisted.\n\n### Actions taken\n- Alert raised at medium level.\n- Recommended actions: Send nearest staff to the person; Call medical help (108) if the person does not get up; Do not move the person if a head or spine injury is suspected.\n- Final decision: MEDIUM / alert: medium - Fall confirmed: person lying on ground, no one helping, requires medical check.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: The evidence agent noted declining fall confidence and a moving track, while the risk agent applied policy default severity medium based on 45 frames down and sudden event. The verification agent confirmed the fall as real with high confidence.\n- **Resolution**: The orchestrator required verification over A2A to resolve the alert. Verification confirmed the incident, and the response team adopted the medium severity with medical alert, reconciling the evidence persistence and risk factors.\n\n### Reality check\n45 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 70\" - event 70 is not evidence of incident #70",
+  "incident_id": 70,
+  "incident_type": "fall",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 34.1,
+    "llm_calls": 8,
+    "vlm_calls": 2,
+    "prompt_tokens": 34252,
+    "completion_tokens": 3945,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 16,
+    "agent_failures": 0,
+    "rc_checks": 45,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #70: fall on fall_1.mp4 (peak conf 0.65)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident involves a fall detection with moderate confidence (0.648) and a significant duration (160 frames). The evidence agent should verify the persistence of the fall detection and collect key frames to confirm the event. The risk agent should assess severity based on the fall's characteristics (sudden, 45 frames down) and crowd context to determine if an alert is warranted. Both agents are essential; evidence provides the factual basis, and risk interprets the severity for the response team."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Does the fall detection persist consistently across the 160 frames, or are there gaps/occlusions? Which frames best represent the event?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given the fall is sudden with 45 frames of person down, what is the estimated severity and should an alert be triggered according to the safety policy?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.85): Policy default severity is medium; Fall detected with 45 frames of person down (exceeds 10s threshold)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "pose_down in 6 of 10 best frames; fall in 11 of last 23 frames (conf declining)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Fall detected: person down for 45 frames, declining confidence, stable crowd"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "guardrail",
+      "text": "medium alert without verification is not allowed - recruiting verification over A2A."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fall incident (peak confidence 0.65). Is it real?"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Multiple frames (256, 268, 274, 280) consistently show pose_down with high confidence (0.851-0.886); Persistence is strong: 84/84 processed frames contain fall/pose_down signals, overall_ratio 1.0"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Fall confirmed: person lying on ground, no one helping, requires medical check"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "44 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Fall confirmed: person lying on ground, no one helping, requires medical check"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

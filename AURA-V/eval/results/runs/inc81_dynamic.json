@@ -1,0 +1,195 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "fire-safety",
+    "actions": [],
+    "alert_text": "Verification refuted smoke incident: plumes identified as steam from cooling tower, not fire",
+    "rationale": "Verification agent determined with 0.95 confidence that the detected plumes are steam from a cooling tower, not smoke from a fire. The VLM analysis found structural context of a hyperboloid cooling tower, white condensed water vapor cloud lacking soot/particulate matter, and text overlay labels contradicted by visual content. The incident originated from smoke_2.mp4 but verification refuted the fire classification.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "smoke seen in 10 of last 10 frames (window 780-798), but track 882 drops below 0.5 confidence after frame 30 and has several gaps; a second track (884) appears at frame 378 with lower persistence",
+      "best_frames": [
+        "event 15938 (frame 8)",
+        "event 16460 (frame 780)",
+        "event 16474 (frame 798)"
+      ],
+      "findings": [
+        {
+          "claim": "Total distinct smoke tracks from frame 8 to 798: 3 (track IDs 882, 884, 887)",
+          "evidence": [
+            "event 15935 (frame 2, track 882)",
+            "event 16142 (frame 378, track 885)",
+            "event 16211 (frame 448, track 887)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Most persistent detections cluster around frames 8, 780, 798",
+          "evidence": [
+            "event 15938 (frame 8, conf 0.79)",
+            "event 16460 (frame 780, conf 0.755)",
+            "event 16474 (frame 798, conf 0.796)"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "Track 882 confidence falls below 0.5 after frame 30; no detections between frame 30 and frame 760 for that track",
+        "Track 884 and 887 appear late (frames 378+, 448) with lower confidence, suggesting possible new smoke sources or occlusions",
+        "No detections recorded for frames 10-13, 15-19, 21-31, etc., indicating possible segmentation gaps"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.9,
+      "factors": [
+        "default severity medium from policy",
+        "smoke persists > 10 s (790 frames)",
+        "no people detected (people_max: 0)",
+        "crowd trend: no people detected"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke event lasting 790 frames with peak confidence 0.843",
+          "evidence": [
+            "event 81, frames 8 to 798",
+            "peak_conf 0.843"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No people detected in the scene",
+          "evidence": [
+            "crowd.people_max: 0",
+            "crowd.trend: no people detected"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "reasons": [
+      "VLM analysis identifies the plumes as steam from a cooling tower, not smoke from a fire",
+      "Structural context: hyperboloid cooling tower typical of power plants releasing water vapor",
+      "Visual characteristics: white condensed water vapor cloud lacks soot/particulate matter of smoke",
+      "Text overlay labels it as 'smoke' but visual content contradicts this classification"
+    ],
+    "alternative_explanation": "Steam exhaust from a power plant cooling tower",
+    "evidence": [
+      "event 15938",
+      "event 15947",
+      "event 15944",
+      "event 15950"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nIncident #81 on smoke_2.mp4 initially detected 540 smoke-like plumes peaking at frame 8 with 0.843 confidence. However, verification analysis determined with 0.95 confidence that the plumes are steam from a cooling tower, not fire smoke, resulting in a final severity of low and no alert.\n\n### Timeline\n- Frame 8: Initial smoke detection (event 15938, conf 0.79).\n- Frame 378: Second track (884) appears (event 16142).\n- Frame 448: Third track (887) appears (event 16211).\n- Frame 780\u2013798: Final persistent detections (events 16460, 16474).\n- Verification refutes fire classification (event 15938, 15947, 15944, 15950).\n\n### Evidence\n- 540 smoke detections across frames 8\u2013798 (event 81); peak confidence 0.843 (event 15938).\n- Three distinct tracks identified: 882 (frames 2\u2013~30), 884 (frame 378+), 887 (frame 448+) (evidence findings, confidence 0.78).\n- Most persistent detections cluster at frames 8, 780, 798 (events 15938, 16460, 16474) with confidences 0.79, 0.755, 0.796.\n- Track 882 drops below 0.5 confidence after frame 30 and has gaps; tracks 884 and 887 appear late with lower persistence.\n- Verification verdict: **refuted** (confidence 0.95); VLM identifies plumes as steam from a hyperboloid cooling tower, lacking soot/particulate matter (events 15938, 15947, 15944, 15950).\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification 0.95; risk 0.9)\n- **Main uncertainty**: Whether the cooling tower steam could intermittently resemble smoke under certain conditions, or if late-appearing tracks (884, 887) represent a secondary genuine smoke source.\n\n### Actions taken\n- Alert raised as smoke incident; verification agent refuted fire classification.\n- Final decision: **alert_level: none**, **final_severity: low**; no further actions required.\n\n### Team\n- **Agents**: evidence, risk, verification.\n- **Disagreement**: Risk agent assigned medium severity based on persistence (790 frames, no people), while verification agent refuted the fire classification with high confidence.\n- **Resolution**: Verification outcome overrode risk assessment; final severity set to low, alert cancelled.",
+  "incident_id": 81,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 62.2,
+    "llm_calls": 7,
+    "vlm_calls": 2,
+    "prompt_tokens": 32644,
+    "completion_tokens": 3561,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 13,
+    "a2a_calls": 1,
+    "messages": 11,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #81: smoke on smoke_2.mp4 (peak conf 0.84)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. This is a smoke incident with 540 detections and a peak confidence of 0.843. The evidence agent should verify detection persistence and collect representative frames. The risk agent should assess severity against the safety policy and crowd data. The verification agent is required because fire incidents carry a high cost for false alarms (e.g. fireplace vs. building fire) and the confidence, while above 0.6, is on a borderline threshold that warrants independent re-checking."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How many distinct object tracks exist for smoke from frame 8 to 798, and which frames contain the most persistent detections?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the estimated severity of this smoke event based on the safety policy, and are there any crowd density factors from the video source that should influence the response?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.84). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.9): default severity medium from policy; smoke persists > 10 s (790 frames)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke seen in 10 of last 10 frames (window 780-798), but track 882 drops below 0.5 confidence after frame 30 and has several gaps; a second track (884) appears at frame 378 with lower persistence"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): VLM analysis identifies the plumes as steam from a cooling tower, not smoke from a fire; Structural context: hyperboloid cooling tower typical of power plants releasing water vapor"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted smoke incident: plumes identified as steam from cooling tower, not fire"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

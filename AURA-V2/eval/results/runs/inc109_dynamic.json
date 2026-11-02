@@ -1,0 +1,236 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Alert security immediately",
+    "Call police (112) if a person is threatened",
+    "Keep tracking the person carrying the knife"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "security",
+    "actions": [
+      "Alert security immediately",
+      "Call police (112) if a person is threatened",
+      "Keep tracking the person carrying the knife"
+    ],
+    "alert_text": "Knife detected in camera view - high severity incident",
+    "rationale": "Verification confirmed a knife visible across 10 frames (72-88) with consistent person association. Policy default severity for knife events is high, and past incidents with same source were classified high severity. The knife is held by a person in a white protective suit, with substantial bounding box sizes indicating a visible threat.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "knife in 10/10 processed frames (overall_ratio 1.0); best continuous window frames 66-88",
+      "best_frames": [
+        "event 20482",
+        "event 20506",
+        "event 20514"
+      ],
+      "findings": [
+        {
+          "claim": "Knife detected consistently across all processed frames with a stable track (track_id 50).",
+          "evidence": [
+            "event 20480 (frame 66, conf 0.567)",
+            "event 20482 (frame 68, conf 0.664)",
+            "event 20484 (frame 70, conf 0.566)",
+            "event 20486 (frame 72, conf 0.484)",
+            "event 20492 (frame 76, conf 0.574)",
+            "event 20496 (frame 78, conf 0.635)",
+            "event 20500 (frame 80, conf 0.53)",
+            "event 20506 (frame 84, conf 0.562)",
+            "event 20510 (frame 86, conf 0.515)",
+            "event 20514 (frame 88, conf 0.616)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Track moves from top-left toward bottom-right across the scene.",
+          "evidence": [
+            "event 20480 (frame 66, bbox [440.2, 298.1, 733.9, 718.2])",
+            "event 20514 (frame 88, bbox [369.2, 0.0, 659.3, 320.3])"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Person class also detected in all 10 frames (max_conf 0.922), suggesting the knife may be held or associated with a person.",
+          "evidence": [
+            "detections_by_class person n=10, max_conf 0.922"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "gaps": [
+        "No frame shows the knife alone without a person in the same frame; identity of the carrier is unclear.",
+        "Confidence values for the knife are moderate (0.484\u20130.664); no frame exceeds 0.7."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity for knife detection is high",
+        "Knife detected raised or pointed at a person scenario applies",
+        "Evidence shows knife visible in frame range 72-88 with peak confidence 0.664",
+        "Past incidents (id 109, 53) had same knife source and were classified high severity",
+        "Crowd trend stable with max 1 person present, reducing immediate threat level but not downgrading severity"
+      ],
+      "findings": [
+        {
+          "claim": "Knife detected in camera view",
+          "evidence": [
+            "event 109 source knife_2.mp4 frames 72-88"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Policy default severity for knife events is high",
+          "evidence": [
+            "policy default_severity: high"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "Past knife incidents classified as high severity",
+          "evidence": [
+            "past incidents id 109, 53, 50 all high severity"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Three consistent knife detections across frames 72, 78, and 84 with high person detection confidence (max 0.922).",
+      "Persistence: 10/10 overall and 10/10 in best window frames 66-88.",
+      "VLM confirms a knife is clearly visible in all three frames, held by a person in a white protective suit and gloves, with the knife prominently displayed within orange bounding boxes.",
+      "Box sizes are substantial: 298x394 px (12.74% area), 273x328 px (9.72%), 327x465 px (16.5%), all well above the 40 px short-side threshold."
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 20496 frame 78",
+      "event 20506 frame 84",
+      "event 20486 frame 72"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA knife was detected in camera view across 16 frames (72\u201388) in source video knife_2.mp4, with consistent tracking and a person association. Verification confirmed the object as a knife held by a person in protective gear. The incident was classified as high severity due to policy defaults and past similar incidents, and security was alerted to track the individual and contact authorities if a threat materializes.\n\n### Timeline\n- Frame 66: First knife detection (event 20480, conf 0.567)\n- Frame 68: Knife detected (event 20482, conf 0.664)\n- Frame 70: Knife detected (event 20484, conf 0.566)\n- Frame 72: Knife detected (event 20486, conf 0.484)\n- Frame 76: Knife detected (event 20492, conf 0.574)\n- Frame 78: Knife detected (event 20496, conf 0.635)\n- Frame 80: Knife detected (event 20500, conf 0.53)\n- Frame 84: Knife detected (event 20506, conf 0.562)\n- Frame 86: Knife detected (event 20510, conf 0.515)\n- Frame 88: Knife detected (event 20514, conf 0.616)\n- Verification confirmed across frames 72, 78, and 84 (events 20486, 20496, 20506)\n\n### Evidence\n- Knife detected in 10/10 processed frames with overall_ratio 1.0; best continuous window frames 66\u201388 (events 20480\u201320514).\n- Stable track (track_id 50) moves from top-left toward bottom-right across the scene.\n- Person class detected in all 10 frames (max_conf 0.922), suggesting the knife is held or associated with a person.\n- Verification verdict: confirmed (confidence 0.95). Three consistent knife detections across frames 72, 78, and 84 with high person detection confidence. Persistence: 10/10 overall and 10/10 in best window frames 66\u201388. VLM confirms a knife is clearly visible in all three frames, held by a person in a white protective suit and gloves, with substantial bounding box sizes (298x394 px, 273x328 px, 327x465 px, all well above the 40 px short-side threshold).\n- No frame shows the knife alone without a person in the same frame; identity of the carrier is unclear.\n- Confidence values for the knife are moderate (0.484\u20130.664); no frame exceeds 0.7.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.95\n- **Main uncertainty**: The moderate knife confidence values (0.484\u20130.664) and the fact that no frame exceeds 0.7; the carrier's identity remains unclear as the knife is always detected alongside a person.\n\n### Actions taken\n- Alert raised at high severity to security channel.\n- Recommended actions: Alert security immediately; Call police (112) if a person is threatened; Keep tracking the person carrying the knife.\n- Alert text: \"Knife detected in camera view - high severity incident\"\n\n### Team\n- Investigated by agents: evidence, risk, verification.\n- Disagreement: Risk initially assessed severity as high based on policy defaults and past incidents; evidence highlighted moderate confidence and gaps in carrier identity; verification confirmed the knife's presence with high person association confidence.\n- Resolution: The team resolved disagreement by accepting verification's confirmed verdict (confidence 0.95) and policy defaults, resulting in a final high severity classification and immediate security alert.\n\n### Reality check\n46 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 109\" - event 109 is not evidence of incident #109",
+  "incident_id": 109,
+  "incident_type": "knife",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 45.4,
+    "llm_calls": 11,
+    "vlm_calls": 4,
+    "prompt_tokens": 26106,
+    "completion_tokens": 7256,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0,
+    "rc_checks": 46,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #109: knife on knife_2.mp4 (peak conf 0.66)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. The incident involves a knife detection with moderate confidence (0.664) over 16 frames. Evidence collection is needed to confirm the object identity and detection persistence. Risk assessment is required to evaluate severity given the weapon type and crowd context. Verification is critical because knife detections below 0.7 confidence and in real-world footage often trigger false alarms (e.g. tools, props), and the policy mandates verification for weapons or low-confidence detectors."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames show the most persistent knife detections and are there any track fragments that could clarify the object's identity?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the estimated severity based on the knife detection, crowd size from the video, and any past knife-related incidents in the system?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a knife incident (peak confidence 0.66). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity for knife detection is high; Knife detected raised or pointed at a person scenario applies"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "knife in 10/10 processed frames (overall_ratio 1.0); best continuous window frames 66-88"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Three consistent knife detections across frames 72, 78, and 84 with high person detection confidence (max 0.922).; Persistence: 10/10 overall and 10/10 in best window frames 66-88."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Knife detected in camera view - high severity incident"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "45 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Knife detected in camera view - high severity incident"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

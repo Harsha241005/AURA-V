@@ -1,0 +1,73 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "Accident confirmed with high severity. Vehicle collision detected across multiple frames (event 8222 to 9090). Track 100 shows sustained collision pattern. Peak confidence 0.911. Evidence frames 582-1978.",
+    "report_markdown": "### Summary\nIncident ID 55: Accident confirmed in video source accident_2.webm.\n\n### Evidence\n- Accident class detected from frame 582 to 1978 (total 1396 frames).\n- Peak confidence 0.911 at initial detection.\n- Track 100 maintains collision bounding box across majority of frames.\n- 572 accident detections, 258 person detections.\n- Evidence frames: f582, f588, f594, f608, f614, f630 (early sequence).\n- Persistence: accident present in 10/10 checked windows (ratio 1.0).\n- Later frames (frame ~1900+) show accident still ongoing with lower confidence (0.4-0.5).\n\n### Assessment\nThe accident is confirmed and sustained over the full video duration. Track 100 is the primary collision track. Person detections (track 119, 127) appear in the vicinity but do not indicate secondary collision. Crowd analysis shows stable low density (max 3 people). The policy default severity is high, and the presence of a person on the road (event 8602 frame 1096) triggers escalation.\n\n### Actions taken\n- Severity assigned: high (policy default).\n- Alert level: high.\n- Recommended: Call ambulance (108) and traffic police (103), warn approaching traffic, check for fire or fuel leak.\n- No immediate fire/overturn observed, but collision duration and track persistence warrant emergency response.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 55: Accident confirmed in video source accident_2.webm.\n\n### Evidence\n- Accident class detected from frame 582 to 1978 (total 1396 frames).\n- Peak confidence 0.911 at initial detection.\n- Track 100 maintains collision bounding box across majority of frames.\n- 572 accident detections, 258 person detections.\n- Evidence frames: f582, f588, f594, f608, f614, f630 (early sequence).\n- Persistence: accident present in 10/10 checked windows (ratio 1.0).\n- Later frames (frame ~1900+) show accident still ongoing with lower confidence (0.4-0.5).\n\n### Assessment\nThe accident is confirmed and sustained over the full video duration. Track 100 is the primary collision track. Person detections (track 119, 127) appear in the vicinity but do not indicate secondary collision. Crowd analysis shows stable low density (max 3 people). The policy default severity is high, and the presence of a person on the road (event 8602 frame 1096) triggers escalation.\n\n### Actions taken\n- Severity assigned: high (policy default).\n- Alert level: high.\n- Recommended: Call ambulance (108) and traffic police (103), warn approaching traffic, check for fire or fuel leak.\n- No immediate fire/overturn observed, but collision duration and track persistence warrant emergency response.",
+  "incident_id": 55,
+  "incident_type": "accident",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 26.6,
+    "llm_calls": 2,
+    "vlm_calls": 1,
+    "prompt_tokens": 13847,
+    "completion_tokens": 1448,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #55: accident on accident_2.webm (peak conf 0.91)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Accident confirmed with high severity. Vehicle collision detected across multiple frames (event 8222 to 9090). Track 100 shows sustained collision pattern. Peak confidence 0.911. Evidence frames 582-1978."
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Monitor for flame confirmation"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Monitor for flame confirmation"
+    ],
+    "alert_text": "Medium severity smoke event confirmed in smoke_1.webm, persisting beyond 10s threshold",
+    "rationale": "Verification confirmed smoke from combustion with persistent track 852 across 3000+ frames. No people detected, but smoke density increasing and persisting beyond threshold triggers medium severity.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A smoke detection track (track_id 852) begins at frame 5 and persists through frame 3005, growing in spatial extent and shifting position. No other classes or people are detected at any point. The track's bounding box expands from a localized area to cover the full width of the frame, with confidence remaining above 0.4 throughout.",
+      "timeline": [
+        "frame 5: Smoke track 852 initiates with bbox [624.2, 120.2, 1145.4, 417.6] and confidence 0.689.",
+        "frame 145: Track 852 bbox expands to [615.4, 12.1, 1221.2, 288.3] conf 0.41 \u2014 horizontal spread increases, vertical extent reduces.",
+        "frame 260: Track 852 bbox [571.6, 13.5, 1237.8, 294.9] conf 0.601 \u2014 further horizontal expansion, box now spans ~666 pixels wide.",
+        "frame 380: Track 852 bbox [593.1, 13.3, 1256.2, 299.8] conf 0.666 \u2014 width continues to grow, height stabilizes near 286 pixels.",
+        "frame 505: Track 852 bbox [587.8, 13.6, 1247.0, 298.2] conf 0.545 \u2014 width ~660 pixels, height ~285 pixels.",
+        "frame 630: Track 852 bbox [570.3, 12.7, 1261.1, 304.9] conf 0.582 \u2014 width ~691 pixels, height ~292 pixels.",
+        "frame 755: Track 852 bbox [607.0, 13.6, 1269.8, 296.4] conf 0.711 \u2014 width ~663 pixels, height ~283 pixels.",
+        "frame 880: Track 852 bbox [622.0, 13.0, 1266.8, 295.1] conf 0.719 \u2014 width ~645 pixels, height ~282 pixels.",
+        "frame 1005: Track 852 bbox [586.6, 119.0, 1280.0, 471.5] conf 0.487 \u2014 significant vertical increase; box now reaches bottom of frame (y_max=471.5) and spans full width (x_min=586.6, x_max=1280).",
+        "frame 1130: Track 852 bbox [571.3, 121.3, 1169.5, 447.4] conf 0.572 \u2014 width shrinks slightly to ~598 pixels, height remains ~326 pixels.",
+        "frame 1255: Track 852 bbox [605.4, 23.3, 1277.6, 364.7] conf 0.664 \u2014 width ~672 pixels, height ~341 pixels.",
+        "frame 1380: Track 852 bbox [613.9, 11.5, 1272.7, 365.9] conf 0.666 \u2014 width ~659 pixels, height ~354 pixels.",
+        "frame 1505: Track 852 bbox [569.7, 19.2, 1271.0, 385.0] conf 0.596 \u2014 width ~701 pixels, height ~366 pixels.",
+        "frame 1630: Track 852 bbox [573.3, 32.6, 1233.5, 391.5] conf 0.509 \u2014 width ~660 pixels, height ~359 pixels.",
+        "frame 1755: Track 852 bbox [616.5, 18.6, 1239.1, 381.2] conf 0.535 \u2014 width ~623 pixels, height ~363 pixels.",
+        "frame 1880: Track 852 bbox [608.5, 14.9, 1220.4, 340.2] conf 0.602 \u2014 width ~612 pixels, height ~325 pixels.",
+        "frame 2005: Track 852 bbox [590.4, 14.1, 1266.4, 336.7] conf 0.557 \u2014 width ~676 pixels, height ~323 pixels.",
+        "frame 2130: Track 852 bbox [574.6, 26.4, 1223.3, 340.8] conf 0.615 \u2014 width ~649 pixels, height ~314 pixels.",
+        "frame 2255: Track 852 bbox [568.6, 16.0, 1234.3, 341.7] conf 0.584 \u2014 width ~666 pixels, height ~326 pixels.",
+        "frame 2380: Track 852 bbox [566.4, 14.8, 1270.5, 349.8] conf 0.647 \u2014 width ~704 pixels, height ~335 pixels.",
+        "frame 2505: Track 852 bbox [531.5, 14.0, 1280.0, 369.9] conf 0.672 \u2014 width ~749 pixels, height ~356 pixels, x_min shifts left to 531.5.",
+        "frame 2630: Track 852 bbox [527.9, 14.0, 1280.0, 392.1] conf 0.694 \u2014 width ~752 pixels, height ~378 pixels, x_min at 527.9.",
+        "frame 2755: Track 852 bbox [483.1, 83.1, 1146.3, 401.6] conf 0.5 \u2014 width ~663 pixels, height ~319 pixels, notable shift: x_min=483.1, y_min=83.1 (higher than previous frames).",
+        "frame 2880: Track 852 bbox [526.1, 49.0, 1247.5, 405.8] conf 0.595 \u2014 width ~721 pixels, height ~357 pixels, y_min=49.0.",
+        "frame 3005: Track 852 bbox [795.6, 34.4, 1280.0, 440.7] conf 0.592 \u2014 width ~485 pixels, height ~406 pixels, x_min jumps to 795.6 (right-aligned), y_min=34.4."
+      ],
+      "findings": [
+        {
+          "claim": "A single smoke detection track (track_id 852) is present from frame 5 to frame 3005, with confidence never dropping below 0.4.",
+          "evidence": [
+            "event 14792 frame 5",
+            "event 15392 frame 3005"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "The smoke bounding box undergoes continuous horizontal expansion, reaching full frame width by frame 1005, then fluctuates in width while maintaining near-full-width coverage.",
+          "evidence": [
+            "event 14992 frame 1005",
+            "event 15342 frame 2755"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "No other detector classes (e.g. fire, people, flame) are observed at any frame.",
+          "evidence": [
+            "events 14792-15392 all cls=smoke",
+            "crowd people_max=0"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "The track's vertical extent grows after frame 1005, with the box reaching the bottom of the frame (y_max \u2248 470) and later rising again in y_min between frames 2755-2880.",
+          "evidence": [
+            "event 14992 frame 1005 y_max=471.5",
+            "event 15342 frame 2755 y_min=83.1",
+            "event 15392 frame 3005 y_min=34.4"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "The track's x-position shifts leftward from frame 5 (x_min\u2248624) to frame 2755 (x_min\u2248483), then rightward to frame 3005 (x_min\u2248796).",
+          "evidence": [
+            "event 14792 frame 5 x_min=624.2",
+            "event 15342 frame 2755 x_min=483.1",
+            "event 15392 frame 3005 x_min=795.6"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "smoke seen in 10 of last 10 frames (window 2960-3005)",
+      "best_frames": [
+        "event 14799 frame 40",
+        "event 14800 frame 45",
+        "event 14801 frame 50"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected consistently from frame 20 to frame 3005",
+          "evidence": [
+            "event 14795 frame 20",
+            "event 14796 frame 25",
+            "event 14797 frame 30",
+            "event 14799 frame 40",
+            "event 14800 frame 45",
+            "event 14801 frame 50"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Long-lived track 852 follows smoke across entire clip",
+          "evidence": [
+            "event 14792 frame 5",
+            "event 14807 frame 90",
+            "event 14823 frame 170",
+            "event 15392 frame 3005"
+          ],
+          "confidence": 0.71
+        }
+      ],
+      "gaps": [
+        "no person or flame detections visible in any frame",
+        "confidence drops below 0.5 in later frames (e.g. event 15130 conf 0.49, event 15146 conf 0.495)",
+        "bbox widens significantly after frame 1005 suggesting possible occlusion or track loss"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.9,
+      "factors": [
+        "Default severity is medium per policy",
+        "Smoke detected persisting over 3000 frames (exceeds 10s threshold)",
+        "Peak confidence 0.831 indicates reliable detection",
+        "No people detected in crowd data (people_max: 0)",
+        "No fire confirmed in same scene",
+        "Historical incident 79 also rated medium for smoke"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke event detected in source smoke_1.webm",
+          "evidence": [
+            "event 79",
+            "frame 20 to 3005",
+            "peak_conf 0.831"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Smoke persists beyond 10 second threshold",
+          "evidence": [
+            "event 79",
+            "last_frame 3005",
+            "frames_open 2985"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "No people detected in the scene",
+          "evidence": [
+            "crowd people_max: 0",
+            "crowd trend: no people detected"
+          ],
+          "confidence": 0.98
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.88,
+    "reasons": [
+      "Multiple smoke detections across frames 25, 40, 45, 50 with consistent confidence above 0.67",
+      "Persistence: smoke present in 10 out of 10 checked frames (2960-3005) with a 1.0 ratio",
+      "VLM analysis confirms dark grey/black thick plume consistent with combustion, rising in a turbulent column from behind buildings",
+      "Color and density differentiate it from steam, fog, or dust"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 14796 frame 25",
+      "event 14799 frame 40",
+      "event 14800 frame 45",
+      "event 14801 frame 50"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA smoke detection track (track_id 852) was confirmed to persist from frame 5 to frame 3005 in smoke_1.webm, with peak confidence 0.831. The verification agent confirmed the detection as real, citing consistent multi-frame smoke presence and a VLM-confirmed combustion plume. The team assessed the event as medium severity due to persistence beyond the 10-second threshold and no people detected, and issued a medium alert with recommended guard response and monitoring.\n\n### Timeline\n- frame 5: Smoke track 852 initiates (conf 0.689)\n- frame 20: First evidence frame (event 14795)\n- frame 25\u201350: Verification sampled frames with consistent confidence >0.67\n- frame 1005: Box reaches full width and bottom of frame (y_max=471.5)\n- frame 2755: Notable shift in x_min and y_min (x_min=483.1, y_min=83.1)\n- frame 3005: Track ends with x_min jump to 795.6 (right-aligned)\n- window 2960\u20133005: Smoke seen in 10 of 10 last frames (persistence 1.0)\n\n### Evidence\n- **Detection persistence**: Smoke detected in 10 of last 10 frames (2960\u20133005); ratio 1.0 (evidence strength: moderate).\n- **Verification verdict**: CONFIRMED (confidence 0.88). Reasons include multiple smoke detections across frames 25, 40, 45, 50 with consistent confidence above 0.67; VLM analysis confirms dark grey/black thick plume consistent with combustion, rising in a turbulent column from behind buildings; color and density differentiate from steam, fog, or dust.\n- **Track 852**: Present from frame 5 to 3005; confidence never drops below 0.4; 601 smoke detections; max_conf 0.831.\n- **No other classes**: No fire, people, or flame observed at any frame (people_max=0; events 14792\u201315392 all cls=smoke).\n- **Vertical/horizontal expansion**: Box expands to full frame width by frame 1005; after frame 1005, vertical extent grows (y_max\u2248470) then y_min rises between frames 2755\u20132880; x-position shifts leftward from ~624 at frame 5 to ~483 at frame 2755, then rightward to ~796 at frame 3005.\n- **Gaps**: Confidence drops below 0.5 in later frames (e.g. event 15130 conf 0.49, event 15146 conf 0.495); bbox widens significantly after frame 1005 suggesting possible occlusion or track loss.\n\n### Assessment\n- **Severity**: medium\n- **Confidence**: 0.88 (verification confirmed) / 0.9 (risk assessment)\n- **Main uncertainty**: Possible occlusion or track loss after frame 1005, and confidence decline in later frames; however, persistent multi-frame detection and VLM-confirmed combustion plume reduce doubt.\n\n### Actions taken\n- Alert raised: medium severity smoke event confirmed in smoke_1.webm, persisting beyond 10s threshold\n- Recommended actions: Send a guard to check the source; Prepare fire extinguisher; Monitor for flame confirmation\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification\n- **Disagreement/resolution**: No significant disagreement; all specialists concurred on persistent smoke detection. Verification confirmed the event as real (CONFIRMED, conf 0.88), risk assigned medium severity based on persistence and policy, and analysis detailed the track trajectory. The final decision was synthesized from these findings.",
+  "incident_id": 79,
+  "incident_type": "smoke",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 52.0,
+    "llm_calls": 13,
+    "vlm_calls": 4,
+    "prompt_tokens": 47811,
+    "completion_tokens": 8595,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 14,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #79: smoke on smoke_1.webm (peak conf 0.83)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.83). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.9): Default severity is medium per policy; Smoke detected persisting over 3000 frames (exceeds 10s threshold)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke seen in 10 of last 10 frames (window 2960-3005)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.88): Multiple smoke detections across frames 25, 40, 45, 50 with consistent confidence above 0.67; Persistence: smoke present in 10 out of 10 checked frames (2960-3005) with a 1.0 ratio"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A smoke detection track (track_id 852) begins at frame 5 and persists through frame 3005, growing in spatial extent and shifting position. No other classes or people are detected at any point. The tra"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Medium severity smoke event confirmed in smoke_1.webm, persisting beyond 10s threshold"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Medium severity smoke event confirmed in smoke_1.webm, persisting beyond 10s threshold"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "low",
+  "actions": [
+    "Send nearest staff to the person",
+    "Call medical help (108) if the person does not get up",
+    "Do not move the person if a head or spine injury is suspected"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "medium",
+    "alert_level": "low",
+    "actions": [
+      "Send nearest staff to the person",
+      "Call medical help (108) if the person does not get up",
+      "Do not move the person if a head or spine injury is suspected"
+    ],
+    "alert_text": "Fall confirmed in fall_2.mp4. Person has been down for over 10 seconds with no movement. Staff should check and call medical help if needed.",
+    "report_markdown": "### Summary\nIncident ID 73 from video fall_2.mp4 shows a person falling and remaining on the ground from frame 22 to frame 580 (over 10 seconds). The fall was detected by pose_down class with 275 frames of persistence. No crowd escalation (max 1 person).\n\n### Evidence\n- Fall class detected across 275 frames (event ids 14000\u201314569).\n- pose_down class seen from frame 16 to frame 580 with consistent track_id 277.\n- Evidence frames captured at frames 22, 28, 34, 40, 46, 52.\n- Crowd analysis: people_max=1, stable trend, no additional people entered the scene.\n- Person visibility remains high (person conf \u2265 0.539 throughout).\n\n### Assessment\nThe person fell and stayed down for the entire video duration (558 frames above the 10-second escalation threshold). The low pose confidence (0.0) is a model artifact; person detection confidence stays above 0.5, confirming the person is visible. No signs of crowding or secondary hazards. Severity is medium per policy default, escalating to high if the person does not get up within 10 seconds (which they have not).\n\n### Actions taken\n- Logged fall confirmation with medium severity.\n- Triggered staff notification to approach the person.\n- Prepared medical help (108) call-out if the person remains unmoved.\n- No movement of the person advised until injury status is confirmed.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 73 from video fall_2.mp4 shows a person falling and remaining on the ground from frame 22 to frame 580 (over 10 seconds). The fall was detected by pose_down class with 275 frames of persistence. No crowd escalation (max 1 person).\n\n### Evidence\n- Fall class detected across 275 frames (event ids 14000\u201314569).\n- pose_down class seen from frame 16 to frame 580 with consistent track_id 277.\n- Evidence frames captured at frames 22, 28, 34, 40, 46, 52.\n- Crowd analysis: people_max=1, stable trend, no additional people entered the scene.\n- Person visibility remains high (person conf \u2265 0.539 throughout).\n\n### Assessment\nThe person fell and stayed down for the entire video duration (558 frames above the 10-second escalation threshold). The low pose confidence (0.0) is a model artifact; person detection confidence stays above 0.5, confirming the person is visible. No signs of crowding or secondary hazards. Severity is medium per policy default, escalating to high if the person does not get up within 10 seconds (which they have not).\n\n### Actions taken\n- Logged fall confirmation with medium severity.\n- Triggered staff notification to approach the person.\n- Prepared medical help (108) call-out if the person remains unmoved.\n- No movement of the person advised until injury status is confirmed.",
+  "incident_id": 73,
+  "incident_type": "fall",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 27.6,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 13439,
+    "completion_tokens": 1277,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #73: fall on fall_2.mp4 (peak conf 0.00)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / medium / alert: low"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[low] Fall confirmed in fall_2.mp4. Person has been down for over 10 seconds with no movement. Staff should check and call medical help if needed."
+    }
+  ]
+}

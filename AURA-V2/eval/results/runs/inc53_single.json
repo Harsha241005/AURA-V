@@ -1,0 +1,82 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Alert security",
+    "Call police (112) if a person is threatened",
+    "Keep tracking the person carrying the knife"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Alert security",
+      "Call police (112) if a person is threatened",
+      "Keep tracking the person carrying the knife"
+    ],
+    "alert_text": "Confirmed: Knife detected across 10/10 frames (66-88). Person in protective suit holding knife, inserting blade into plastic bag. Severity: high.",
+    "report_markdown": "### Summary\nIncident ID 53 from source knife_2.mp4. A knife was detected in every processed frame (10/10, frames 66\u201388). The person (track_id 74) is seen holding and moving a knife while inserting it into a plastic bag.\n\n### Evidence\n- Knife detections: event ids 7996 (frame 66), 7998 (frame 68), 8000 (frame 70), 8002 (frame 72), 8008 (frame 76), 8012 (frame 78), 8016 (frame 80), 8022 (frame 84), 8026 (frame 86), 8030 (frame 88) \u2013 all track_id 74.\n- Person detections: event ids 7997/7999/8001/8003/8009/8013/8017/8023/8027/8031 \u2013 all track_id 110, consistently present.\n- VLM description: person inserts knife into plastic bag (frame 80).\n- Persistence: overall 10/10 (best_window 10/10 frames 66\u201388).\n\n### Assessment\nThe knife is continuously present and the person\u2019s actions (inserting blade into bag) raise the threat level. No crowd dispersion or struggle observed; crowd trend is stable (people_max 1). Policy escalates to \u2018high\u2019 because a knife is present and the location is not a kitchen/workshop.\n\n### Actions taken\n- Alert security with high severity.\n- Track the person (track_id 74) carrying the knife.\n- Prepare police (112) call if threat escalates.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 53 from source knife_2.mp4. A knife was detected in every processed frame (10/10, frames 66\u201388). The person (track_id 74) is seen holding and moving a knife while inserting it into a plastic bag.\n\n### Evidence\n- Knife detections: event ids 7996 (frame 66), 7998 (frame 68), 8000 (frame 70), 8002 (frame 72), 8008 (frame 76), 8012 (frame 78), 8016 (frame 80), 8022 (frame 84), 8026 (frame 86), 8030 (frame 88) \u2013 all track_id 74.\n- Person detections: event ids 7997/7999/8001/8003/8009/8013/8017/8023/8027/8031 \u2013 all track_id 110, consistently present.\n- VLM description: person inserts knife into plastic bag (frame 80).\n- Persistence: overall 10/10 (best_window 10/10 frames 66\u201388).\n\n### Assessment\nThe knife is continuously present and the person\u2019s actions (inserting blade into bag) raise the threat level. No crowd dispersion or struggle observed; crowd trend is stable (people_max 1). Policy escalates to \u2018high\u2019 because a knife is present and the location is not a kitchen/workshop.\n\n### Actions taken\n- Alert security with high severity.\n- Track the person (track_id 74) carrying the knife.\n- Prepare police (112) call if threat escalates.\n\n### Reality check\n16 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 53,
+  "incident_type": "knife",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 16.0,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 6755,
+    "completion_tokens": 1575,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 16,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #53: knife on knife_2.mp4 (peak conf 0.66)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "16 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Confirmed: Knife detected across 10/10 frames (66-88). Person in protective suit holding knife, inserting blade into plastic bag. Severity: high."
+    }
+  ]
+}

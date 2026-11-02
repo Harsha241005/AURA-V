@@ -1,0 +1,262 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "fire-safety",
+    "actions": [],
+    "alert_text": "Verification refuted smoke incident: plume identified as steam from cooling tower, not fire",
+    "rationale": "Verification agent determined with 0.96 confidence that the smoke detections are steam from an industrial cooling tower, not fire. The VLM analysis shows consistent white vapor plume characteristics and high persistence reflects steam emission pattern, not sustained fire. No people detected, and the alternative explanation is steam/vapor from cooling tower.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "Two smoke tracks are visible across the 790-frame video: a large, persistent track (882) spanning from frame 2 to the end, and a smaller, shorter track (884) beginning around frame 280 and ending by frame 726. No people are detected at any point in the footage.",
+      "timeline": [
+        "frame 2: Track 882 first detected as smoke (conf 0.723) with a very wide bbox spanning the full frame width.",
+        "frame 44-82: Track 882 continues, bbox shifts leftward and narrows slightly.",
+        "frame 160: Track 882 bbox covers the full width (0.0 to 3840.0), indicating smoke filling the camera's horizontal field of view.",
+        "frame 236: Track 882 confidence peaks at 0.703; bbox still full width.",
+        "frame 280: Track 884 first appears with a narrower bbox ([34.3, 53.5, 1126.9, 1835.5]), suggesting a localized smoke source.",
+        "frame 302: Track 884 confidence rises to 0.825; bbox remains localized.",
+        "frame 330-372: Track 882 confidence fluctuates (0.747, 0.736) while maintaining full-width coverage.",
+        "frame 416: Track 882 bbox narrows to [199.5, 44.5, 3623.8, 1666.5], indicating possible smoke dissipation or camera perspective change.",
+        "frame 440-498: Track 884 detections decline in confidence (0.469, 0.369, 0.415) and bbox size shrinks, track fades by frame 498.",
+        "frame 528: Track 882 confidence rebounds to 0.784 with full-width bbox.",
+        "frame 630-652: Track 884 reappears briefly with localized bboxes and moderate confidence (0.781, 0.764).",
+        "frame 726: Track 882 final detection (conf 0.824) with full-width bbox; Track 884 last seen at frame 726 with conf 0.366.",
+        "frame 798: Video ends; Track 882 one final detection (conf 0.796) at frame 798."
+      ],
+      "findings": [
+        {
+          "claim": "Track 882 is a single, long-duration smoke track spanning nearly the entire video duration (frames 2-798).",
+          "evidence": [
+            "event 15935 (frame 2)",
+            "event 16474 (frame 798)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Track 884 is a shorter smoke track that appears around frame 280 and ends by frame 528, with a brief reappearance at frames 630-652.",
+          "evidence": [
+            "event 16070 (frame 280)",
+            "event 16362 (frame 630)"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "No people are detected in any frame of the video.",
+          "evidence": [
+            "crowd.people_max: 0",
+            "crowd.people_start: 0",
+            "crowd.people_end: 0",
+            "crowd.trend: no people detected"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "smoke in 10 of last 10 frames (window 780-798)",
+      "best_frames": [
+        "event 15938",
+        "event 16446",
+        "event 16474"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected throughout the incident duration (frames 8-798).",
+          "evidence": [
+            "event 15938 (frame 8, conf 0.79)",
+            "event 16446 (frame 760, conf 0.825)",
+            "event 16474 (frame 798, conf 0.796)"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "A single smoke track (track_id 882) persists across most frames, with confidence generally above 0.5.",
+          "evidence": [
+            "track 882 present in 10 of last 10 frames",
+            "confidence values ranging from 0.356 to 0.825"
+          ],
+          "confidence": 0.75
+        },
+        {
+          "claim": "Confidence drops below 0.5 in several frames (e.g. frame 284 conf 0.57, frame 378 conf 0.356, frame 522 conf 0.368).",
+          "evidence": [
+            "event 16073 (frame 284, conf 0.57)",
+            "event 16142 (frame 378, conf 0.356)",
+            "event 15963 (frame 56, conf 0.395)"
+          ],
+          "confidence": 0.72
+        }
+      ],
+      "gaps": [
+        "No visible flame or fire detected\u2014only smoke class.",
+        "Confidence dips below 0.5 in ~15% of tracked frames, which may indicate occlusion or lighting changes.",
+        "Later frames (frame 538 onwards) show lower confidence and smaller bounding boxes, suggesting smoke may be dispersing or moving out of view."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is medium for smoke incidents",
+        "Smoke detected over 790 frames (persistent)",
+        "Peak confidence 0.843 exceeds typical false positive threshold",
+        "No people detected in crowd data (trend: no people detected)",
+        "Similar past smoke incidents (ids 91, 90, 79) were rated medium severity"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke event is persistent and sustained",
+          "evidence": [
+            "event 81, frames 8-798"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Smoke density and duration meet medium severity criteria",
+          "evidence": [
+            "540 smoke detections",
+            "peak_conf 0.843"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.96,
+    "reasons": [
+      "VLM analysis identifies the plume as steam from an industrial cooling tower, not smoke from a fire",
+      "Frames show consistent white vapor plume from a tall structure consistent with a cooling tower",
+      "Smoke detections occur in frames with consistent visual characteristics of steam/vapor",
+      "High persistence (ratio 1.0 over 10-frame window) reflects steam emission pattern, not sustained fire"
+    ],
+    "alternative_explanation": "Steam/vapor emission from an industrial cooling tower",
+    "evidence": [
+      "event 15938 frame 8",
+      "event 15947 frame 26",
+      "event 15944 frame 20"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA smoke detection incident on smoke_2.mp4 was initially flagged with peak confidence 0.84 across 790 frames, but verification determined with 0.96 confidence that the detections are steam from an industrial cooling tower, not fire. The final severity is set to low and no alert is raised.\n\n### Timeline\n- frame 2: Track 882 first detected as smoke (conf 0.723)\n- frame 8: Initial smoke detection event (conf 0.79)\n- frame 26: Smoke detection event (conf not specified)\n- frame 20: Smoke detection event (conf not specified)\n- frame 280: Track 884 first appears\n- frame 798: Video ends; final smoke detection event\n\n### Evidence\n- Smoke detected throughout incident duration (frames 8-798) with confidence values ranging from 0.356 to 0.843 [event 15938 (frame 8, conf 0.79), event 16446 (frame 760, conf 0.825), event 16474 (frame 798, conf 0.796)]\n- Single smoke track (track_id 882) persists across most frames, present in 10 of last 10 frames (window 780-798) [event 15935 (frame 2), event 16474 (frame 798)]\n- Confidence drops below 0.5 in several frames (e.g. frame 284 conf 0.57, frame 378 conf 0.356, frame 522 conf 0.368) [event 16073 (frame 284, conf 0.57), event 16142 (frame 378, conf 0.356)]\n- VLM analysis identifies the plume as steam from an industrial cooling tower, not smoke from a fire [verification verdict]\n- Frames show consistent white vapor plume from a tall structure consistent with a cooling tower [verification evidence]\n- No people detected in any frame of the video [crowd.people_max: 0, crowd.people_start: 0, crowd.people_end: 0]\n\n### Assessment\n- **Final severity**: low\n- **Confidence**: high (verification confidence 0.96)\n- **Main uncertainty**: Whether the steam emission could intermittently resemble fire smoke under certain lighting or atmospheric conditions, though the consistent vapor plume characteristics and industrial source make this unlikely\n\n### Actions taken\n- Alert raised for smoke incident (peak confidence 0.84)\n- Verification refuted the smoke incident with 0.96 confidence\n- Final decision: LOW severity, alert: none\n- Recommended actions: None - incident closed as steam from cooling tower\n\n### Team\n- **analysis**: Identified two smoke tracks (882 persistent, 884 shorter) and noted no people detected\n- **evidence**: Reported smoke persistence in last 10 frames and confidence fluctuations\n- **risk**: Initially assessed medium severity based on policy default for smoke incidents and persistent detection\n- **verification**: Determined with 0.96 confidence that detections are steam from industrial cooling tower, not fire\n- **Disagreement**: Risk team initially rated severity medium; verification refuted the incident. Resolution: Verification outcome overrode initial risk assessment, final severity set to low with no alert.",
+  "incident_id": 81,
+  "incident_type": "smoke",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 52.1,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 46771,
+    "completion_tokens": 5091,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 16,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #81: smoke on smoke_2.mp4 (peak conf 0.84)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.84). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.9): Policy default severity is medium for smoke incidents; Smoke detected over 790 frames (persistent)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke in 10 of last 10 frames (window 780-798)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.96): VLM analysis identifies the plume as steam from an industrial cooling tower, not smoke from a fire; Frames show consistent white vapor plume from a tall structure consistent with a cooling tower"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "Two smoke tracks are visible across the 790-frame video: a large, persistent track (882) spanning from frame 2 to the end, and a smaller, shorter track (884) beginning around frame 280 and ending by f"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted smoke incident: plume identified as steam from cooling tower, not fire"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

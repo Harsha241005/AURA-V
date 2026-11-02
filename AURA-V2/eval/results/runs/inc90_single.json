@@ -1,0 +1,82 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Monitor smoke persistence and density"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Monitor smoke persistence and density"
+    ],
+    "alert_text": "Incident 90: Smoke detected in smoke_4.webm. Smoke has been persistent across 456/456 frames (ratio 1.0), with a peak confidence of 0.88. No people detected. Recommended guard check and extinguisher preparation.",
+    "report_markdown": "### Summary\nIncident 90 is a confirmed smoke event from source smoke_4.webm (frames 20\u20132280). Smoke was detected in all 456 processed frames (overall ratio 1.0), indicating continuous persistence. The track (track_id 1035) spans from frame 5 to frame 2280 with consistent confidences around 0.85. No people were detected at any point (people_max: 0). Peak confidence observed was 0.88.\n\n### Evidence\n- **Persistence**: 456/456 frames contained smoke (overall_ratio 1.0). Best 10/10 window observed in frames 5\u201350; last 10/10 window in frames 2235\u20132280.\n- **Track**: Track 1035 present from frame 5 to frame 2280, with confidences ranging from 0.759 to 0.88.\n- **Confidence peaks**: event 16771 (frame 5, conf 0.856), event 17074 (frame 1520, conf 0.87), event 17112 (frame 1710, conf 0.873), event 17131 (frame 1805, conf 0.866).\n- **No people**: analysis.crowd reports people_max: 0, trend: no people detected.\n- **Frame samples**: evidence.frames shows smoke bounding boxes covering ~75% of the frame area from frame 20 onward.\n\n### Assessment\nThe smoke event is confirmed and persistent across the entire video duration. The absence of people reduces immediate life-safety risk, but the sustained smoke production and high confidence scores indicate a likely ongoing fire source. Severity is classified as medium per the risk policy default, as smoke persists >10\u202fs and no flames were directly observed. Escalation should occur if flames are later detected or smoke density increases further.\n\n### Actions taken\n- Recorded incident confirmation with medium severity.\n- Initiated guard check of the smoke source location.\n- Prepared fire extinguisher on standby.\n- Set up monitoring for smoke persistence and density changes.\n- No immediate escalation to critical alert, as no people are present and fire was not visually confirmed.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident 90 is a confirmed smoke event from source smoke_4.webm (frames 20\u20132280). Smoke was detected in all 456 processed frames (overall ratio 1.0), indicating continuous persistence. The track (track_id 1035) spans from frame 5 to frame 2280 with consistent confidences around 0.85. No people were detected at any point (people_max: 0). Peak confidence observed was 0.88.\n\n### Evidence\n- **Persistence**: 456/456 frames contained smoke (overall_ratio 1.0). Best 10/10 window observed in frames 5\u201350; last 10/10 window in frames 2235\u20132280.\n- **Track**: Track 1035 present from frame 5 to frame 2280, with confidences ranging from 0.759 to 0.88.\n- **Confidence peaks**: event 16771 (frame 5, conf 0.856), event 17074 (frame 1520, conf 0.87), event 17112 (frame 1710, conf 0.873), event 17131 (frame 1805, conf 0.866).\n- **No people**: analysis.crowd reports people_max: 0, trend: no people detected.\n- **Frame samples**: evidence.frames shows smoke bounding boxes covering ~75% of the frame area from frame 20 onward.\n\n### Assessment\nThe smoke event is confirmed and persistent across the entire video duration. The absence of people reduces immediate life-safety risk, but the sustained smoke production and high confidence scores indicate a likely ongoing fire source. Severity is classified as medium per the risk policy default, as smoke persists >10\u202fs and no flames were directly observed. Escalation should occur if flames are later detected or smoke density increases further.\n\n### Actions taken\n- Recorded incident confirmation with medium severity.\n- Initiated guard check of the smoke source location.\n- Prepared fire extinguisher on standby.\n- Set up monitoring for smoke persistence and density changes.\n- No immediate escalation to critical alert, as no people are present and fire was not visually confirmed.\n\n### Reality check\n20 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 90,
+  "incident_type": "smoke",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 16.2,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 17338,
+    "completion_tokens": 1515,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 20,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #90: smoke on smoke_4.webm (peak conf 0.88)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / medium / alert: medium"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "20 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Incident 90: Smoke detected in smoke_4.webm. Smoke has been persistent across 456/456 frames (ratio 1.0), with a peak confidence of 0.88. No people detected. Recommended guard check and extinguisher preparation."
+    }
+  ]
+}

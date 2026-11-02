@@ -1,0 +1,274 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification",
+    "analysis"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "fire-safety",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Uncontrolled fire on hotel roof confirmed with people nearby - high severity",
+    "rationale": "Verification confirmed uncontrolled fire on hotel roof with sustained fire and smoke detections across 2136 frames. 28 people detected nearby. Policy default severity is high for fire incidents persisting >5s with people nearby.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fire in 9 of last 10 frames (window 2141-2150)",
+      "best_frames": [
+        "event 12657",
+        "event 12477",
+        "event 11961"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected across the full 2136-frame span with 2488 detections and persistent presence in final frames",
+          "evidence": [
+            "event 9112 (frame 44, smoke conf 0.855)",
+            "event 9105 (frame 32, smoke conf 0.846)",
+            "event 9119 (frame 56, smoke conf 0.839)",
+            "event 9099 (frame 20, smoke conf 0.831)",
+            "event 9108 (frame 38, smoke conf 0.822)",
+            "event 9116 (frame 50, smoke conf 0.801)",
+            "event 12657 (frame 2148, fire conf 0.44)",
+            "event 12477 (frame 2044, fire conf 0.745)",
+            "event 11961 (frame 1782, fire conf 0.725)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Fire track 407 is the longest continuous track by point count (41 points) and shows steady eastward movement across frames 1010-1076",
+          "evidence": [
+            "track 407 points from frame 1010 to 1076 with avg_speed_px_per_frame 3.66"
+          ],
+          "confidence": 0.72
+        },
+        {
+          "claim": "Multiple track switches occur: track IDs change frequently indicating no single track persists throughout the incident",
+          "evidence": [
+            "events list shows 73+ distinct track_ids from frame 40 to 2148"
+          ],
+          "confidence": 0.81
+        },
+        {
+          "claim": "Smoke detections are concentrated in early frames (frames 20-56) with 6 high-confidence events above 0.83 confidence, then drop off",
+          "evidence": [
+            "6 smoke events with conf 0.801-0.855 in frames 20-56",
+            "no smoke events reported after frame 56 in the provided events list"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "gaps": [
+        "No smoke detections after frame 56; smoke may have dissipated or exited view",
+        "Fire track IDs switch frequently with no single track covering the full duration",
+        "Several fire events have low confidence (<0.45) e.g. event 9207 conf 0.419, event 9653 conf 0.459",
+        "Person detections (n=28, max_conf 0.768) are present but their spatial relationship to fire/smoke is not detailed in the evidence"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "28 person detections with max confidence 0.768 indicate people nearby",
+        "Fire has persisted from frame 14 to 2150 (2136 frames)",
+        "Fire area has grown over time based on increasing detection counts (fire: 2488, smoke: 1051)",
+        "Evidence shows fire and smoke classes present throughout the incident"
+      ],
+      "findings": [
+        {
+          "claim": "Fire incident with people nearby",
+          "evidence": [
+            "event 59",
+            "frame 14-2150",
+            "person detections: 28 total",
+            "person max conf: 0.768"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Fire has persisted and grown",
+          "evidence": [
+            "event 59",
+            "fire detections: 2488",
+            "smoke detections: 1051",
+            "peak conf: 0.901"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Evacuation recommended for nearby area",
+          "evidence": [
+            "policy actions: Start evacuation of nearby people",
+            "28 people detected near fire zone"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.92,
+    "reasons": [
+      "VLM explicitly identifies uncontrolled fire on roof of HOTEL DE VILLE building",
+      "Multiple smoke detections across frames 20, 32, 44, 56 with consistent confidence ~0.84-0.86",
+      "Fire class present in 8 out of 10 checked frames (ratio 0.8), indicating sustained detection",
+      "Detector peak confidence 0.901 aligns with VLM assessment of uncontrolled fire",
+      "Smoke and fire classes both detected (2488 fire detections, 1051 smoke detections) supporting fire incident"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 9112 frame 44",
+      "event 9105 frame 32",
+      "event 9119 frame 56",
+      "event 9099 frame 20",
+      "event 9112 smoke",
+      "event 9105 smoke",
+      "event 9119 smoke",
+      "event 9099 smoke"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA confirmed uncontrolled fire on the roof of the HOTEL DE VILLE building persisted for 2136 frames (frame 14 to 2150), with 2488 fire and 1051 smoke detections. Despite frequent track ID switches, fire presence was persistent in the final frames (9 of last 10). With 28 people detected nearby, the incident was classified as high severity, triggering evacuation and fire service notification.\n\n### Timeline\n- Frame 14: First fire detection begins.\n- Frame 20-56: Early smoke detections with 6 high-confidence events (>0.83).\n- Frame 1010-1076: Track 407 represents the longest continuous fire track (41 points, eastward movement).\n- Frame 2132-2150: Fire detected in 9 of last 10 frames (window 2141-2150), confirming persistence.\n- Frame 2150: Last frame of the incident span.\n\n### Evidence\n- **Detection persistence**: Fire class present in 8 out of 10 checked frames (ratio 0.8), with 2488 total fire detections and 1051 smoke detections across the 2136-frame span. Fire detected in 9 of the last 10 frames (window 2141-2150).\n- **Verification verdict**: Confirmed (confidence 0.92). VLM explicitly identifies uncontrolled fire on the roof of HOTEL DE VILLE building. Multiple smoke detections across frames 20, 32, 44, 56 with consistent confidence ~0.84-0.86. Detector peak confidence 0.901 aligns with VLM assessment.\n- **Track behavior**: 73+ distinct track_ids from frame 40 to 2148; frequent switches indicate no single track persists throughout. Track 407 is the longest continuous track (41 points, frames 1010-1076, avg_speed 3.66 px/frame).\n- **Smoke pattern**: 6 high-confidence smoke events (conf 0.801-0.855) in frames 20-56; no smoke events reported after frame 56 in the provided events list.\n- **Person detections**: 28 total with max confidence 0.768, indicating people nearby, but spatial relationship to fire/smoke not detailed.\n\n### Assessment\n- **Severity**: High\n- **Confidence**: 0.92 (verification confirmed)\n- **Main uncertainty**: Smoke detections drop off after frame 56; it is unclear whether smoke dissipated, exited the view, or was no longer detected. Additionally, frequent track ID switches mean the fire's spatial trajectory cannot be fully reconstructed from track identity alone.\n\n### Actions taken\n- Alert raised: HIGH severity, channel fire-safety\n- Recommended actions: Trigger fire alarm for the zone, Notify fire services (101), Start evacuation of nearby people, Keep camera on the area for spread\n- Rationale: Verification confirmed uncontrolled fire on hotel roof with sustained fire and smoke detections across 2136 frames. 28 people detected nearby. Policy default severity is high for fire incidents persisting >5s with people nearby.\n\n### Team\n- **Agents involved**: evidence, risk, verification, analysis\n- **Disagreement/resolution**: The evidence agent initially reported fire in 8 of last 10 frames; after analysis addressed track switch questions, it was revised to fire in 9 of last 10 frames (window 2141-2150). The risk agent assessed severity as high based on policy default for fire incidents with people nearby. The verification agent confirmed the incident as real (confidence 0.92) based on VLM assessment. All agents concurred on the high severity and recommended actions.",
+  "incident_id": 59,
+  "incident_type": "fire",
+  "mode": "dynamic",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 118.3,
+    "llm_calls": 10,
+    "vlm_calls": 3,
+    "prompt_tokens": 39091,
+    "completion_tokens": 7841,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 16,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #59: fire on fire_1.webm (peak conf 0.90)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. This is a confirmed fire incident with 2488 fire detections and 1051 smoke detections across 2136 frames. The evidence agent should verify detection persistence and collect representative frames. The risk agent must assess severity against the safety policy given the building context and crowd presence. The verification agent is essential because fire incidents carry high false-alarm costs\u2014distinguishing actual fire from fireplaces, heat sources, or reflective surfaces is critical before committing resources."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames show the most persistent and highest-confidence fire and smoke detections across the 2136-frame span, and are there any track gaps or identity switches in the object tracks?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given 28 person detections with max conf 0.768 and the building context, what is the estimated severity level and should evacuation be initiated?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.90). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity is high for fire incidents; 28 person detections with max confidence 0.768 indicate people nearby"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 8 of last 10 frames (window 2132-2150)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.92): VLM explicitly identifies uncontrolled fire on roof of HOTEL DE VILLE building; Multiple smoke detections across frames 20, 32, 44, 56 with consistent confidence ~0.84-0.86"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "analysis",
+      "kind": "ask",
+      "text": "Can track IDs be linked across frames to reduce the appearance of frequent switches, or is switching inherent to the detection model?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "recruited",
+      "text": "analysis recruited to answer evidence."
+    },
+    {
+      "sender": "analysis",
+      "receiver": "evidence",
+      "kind": "answer",
+      "text": "A fire incident in a building with a hotel facade, initially producing smoke and later showing fire detections. A single person appears intermittently in the scene. Track IDs change frequently across "
+    },
+    {
+      "sender": "evidence",
+      "receiver": "all",
+      "kind": "revised",
+      "text": "Revised after answers. fire in 9 of last 10 frames (window 2141-2150)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Uncontrolled fire on hotel roof confirmed with people nearby - high severity"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Uncontrolled fire on hotel roof confirmed with people nearby - high severity"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

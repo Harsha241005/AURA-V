@@ -1,0 +1,224 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "uncertain",
+  "final_severity": "medium",
+  "alert_level": "needs_human_review",
+  "actions": [
+    "Assign a human reviewer to resolve detector-VLM conflict",
+    "Monitor the scene for changes in pose or crowd behavior"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "needs_human_review",
+    "channel": "medical",
+    "actions": [
+      "Assign a human reviewer to resolve detector-VLM conflict",
+      "Monitor the scene for changes in pose or crowd behavior"
+    ],
+    "alert_text": "Fall detection uncertain - detector and VLM disagree on visible fallen person",
+    "rationale": "Verification returned 'uncertain' with confidence 0.45. The detector reports pose_down across 10 frames (690-702) but the VLM confirms no person visible outside on the ground, creating conflicting evidence. The incident type is fall with medium default severity, but uncertainty requires human review before escalation.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "pose_down in 10 of last 10 processed frames (frames 684-702)",
+      "best_frames": [
+        "event 20398 (frame 702)",
+        "event 20386 (frame 690)",
+        "event 20392 (frame 696)"
+      ],
+      "findings": [
+        {
+          "claim": "person detected with pose_down classification across all processed frames 690-702",
+          "evidence": [
+            "event 20386 (frame 690, conf 0.845)",
+            "event 20392 (frame 696, conf 0.826)",
+            "event 20398 (frame 702, conf 0.88)"
+          ],
+          "confidence": 0.92
+        },
+        {
+          "claim": "pose_down confidence remains above 0.5 in all evidence frames",
+          "evidence": [
+            "event 20386 (conf 0.845)",
+            "event 20392 (conf 0.826)",
+            "event 20398 (conf 0.88)",
+            "event 20404 (conf 0.753)",
+            "event 20410 (conf 0.523)"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "gaps": [
+        "no evidence frames between 702 and 708 (gap of 6 frames)",
+        "no evidence frames between 714 and 728 (gap of 14 frames)"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.6,
+      "factors": [
+        "default severity is medium",
+        "10 people detected but crowd density low (1.0-1.4 people)",
+        "peak_confidence 0.0 reduces certainty",
+        "no evidence of person staying down >10s or being elderly/alone"
+      ],
+      "findings": [
+        {
+          "claim": "Incident is a fall detected on gun_1.webm from frame 690 to 702",
+          "evidence": [
+            "event 107",
+            "frames 690-702",
+            "10 person detections",
+            "pose_down class seen 10 times"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Crowd size is low with 1-2 people maximum and increasing trend",
+          "evidence": [
+            "crowd people_max 2",
+            "crowd people_start 1.0",
+            "crowd people_end 1.4",
+            "crowd trend increasing"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Peak confidence is 0.0, reducing detection certainty",
+          "evidence": [
+            "signals peak_conf 0.0",
+            "detections_by_class max_conf 0.897"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "uncertain",
+    "confidence": 0.45,
+    "visibility": "poor",
+    "reasons": "The VLM report states no person is visible outside on the ground; the detector's pose_down signals may be from inside the vehicle or occluded. Frames are 1920x1080 with large boxes (22-27% area), but the VLM's independent assessment contradicts a visible fallen person outside. The detector's persistence (24/24 frames, best window 10/10) does not align with the VLM's observation of no person on ground. The evidence conflicts between detector and VLM.",
+    "alternative_explanation": "The detector's pose_down signals may arise from a person inside the vehicle, bending, or other non-fall activity; the VLM confirms no person visible outside on the ground.",
+    "evidence": [
+      "event 20398 frame 702",
+      "event 20386 frame 690",
+      "event 20392 frame 696"
+    ],
+    "_meta": {
+      "backend": "direct+repaired",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fall incident was detected on gun_1.webm between frames 690 and 702, with the person classification showing pose_down across all 10 processed frames. However, the verification agent concluded the detection is uncertain due to a conflict between the detector's pose_down signals and the VLM's assessment of no visible person on the ground. The final decision assigned medium severity with a \"needs_human_review\" alert level, requiring human review to resolve the detector-VLM discrepancy before escalation.\n\n### Timeline\n- Frame 690: First detection of person with pose_down classification (event 20386, conf 0.845)\n- Frame 696: Person detected with pose_down (event 20392, conf 0.826)\n- Frame 702: Final detection in the sequence (event 20398, conf 0.88)\n- Frames 684-702: pose_down confirmed in 10 of last 10 processed frames\n- Gap observed: no evidence frames between 702 and 708 (6 frames)\n- Gap observed: no evidence frames between 714 and 728 (14 frames)\n\n### Evidence\n- Detector reported fall incident with pose_down classification across frames 690-702 (event 107)\n- pose_down detected in 10 of last 10 processed frames (frames 684-702), indicating strong persistence\n- Evidence frames: event 20386 (frame 690, conf 0.845), event 20392 (frame 696, conf 0.826), event 20398 (frame 702, conf 0.88)\n- pose_down confidence remains above 0.5 in all evidence frames (0.845, 0.826, 0.88, 0.753, 0.523)\n- 10 person detections total with max_conf 0.897 across the sequence\n- Verification verdict: uncertain (confidence 0.45) due to conflict between detector and VLM\n- VLM report states no person visible outside on the ground, contradicting detector's pose_down signals\n- Frames are 1920x1080 with large boxes (22-27% area), but VLM's independent assessment opposes a visible fallen person outside\n\n### Assessment\n- **Severity**: medium (default severity, as no elevated factors like elderly/alone or prolonged down time were confirmed)\n- **Confidence**: medium (0.6 for risk assessment; 0.45 for verification uncertainty)\n- **Main uncertainty**: The detector's pose_down signals may arise from a person inside the vehicle, bending, or other non-fall activity; the VLM confirms no person visible outside on the ground. This conflict between detector and VLM is the primary reason the incident cannot be conclusively classified.\n\n### Actions taken\n- Alert raised: \"Fall detection uncertain - detector and VLM disagree on visible fallen person\" at alert level \"needs_human_review\"\n- Channel: medical\n- Recommended actions: Assign a human reviewer to resolve detector-VLM conflict; monitor the scene for changes in pose or crowd behavior\n\n### Team\n- **Agents involved**: evidence, risk, verification\n- **Disagreement**: The detector reported persistent pose_down across 10 frames (690-702), while the verification agent concluded the detection is uncertain due to VLM contradiction (no person visible on ground)\n- **Resolution**: The team assigned medium severity with \"needs_human_review\" alert level, acknowledging the detector-VLM conflict requires human judgment before escalation. The verification agent's uncertain verdict (confidence 0.45) was the deciding factor in requiring human review rather than automatic escalation.\n\n### Reality check\n34 automatic checks against the incident data and decision rules: **2 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 107\" - event 107 is not evidence of incident #107\n- **risk** (number): \"10 person detections\" - database has 26 person detections",
+  "incident_id": 107,
+  "incident_type": "fall",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 42.7,
+    "llm_calls": 33,
+    "vlm_calls": 15,
+    "prompt_tokens": 113300,
+    "completion_tokens": 23042,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 13,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0,
+    "rc_checks": 34,
+    "rc_issues": 2,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #107: fall on gun_1.webm (peak conf 0.00)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. This is a fall incident with 10 person detections and pose_down confirmed across frames 690-702. The evidence agent should verify detection persistence and frame quality; the risk agent should assess severity given the low peak confidence (0.0) and crowd context; the verification agent is essential because falls can be mistaken for other poses, and low confidence warrants independent re-checking to rule out false positives."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistently was the person detected across frames 690-702, and are there any evidence frames that clearly show the pose_down classification?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given the peak_conf of 0.0 and 10 person detections, what is the estimated severity of this fall incident based on crowd size and safety policy?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fall incident (peak confidence 0.00). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.6): default severity is medium; 10 people detected but crowd density low (1.0-1.4 people)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "pose_down in 10 of last 10 processed frames (frames 684-702)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "UNCERTAIN (confidence 0.45): T; h"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: needs_human_review - Fall detection uncertain - detector and VLM disagree on visible fallen person"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "33 checks on claims and rules: 2 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[needs_human_review] Fall detection uncertain - detector and VLM disagree on visible fallen person"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

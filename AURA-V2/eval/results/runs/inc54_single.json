@@ -1,0 +1,81 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "Accident confirmed on highway. SUV drifting left, riding close to barrier. Severity high due to loss of control risk.",
+    "report_markdown": "### Summary\nIncident ID 54: Accident confirmed on highway. SUV drifting left, riding close to barrier.\n\n### Evidence\n- 8/8 frames processed (frames 478-498), all classified as accident.\n- Event IDs 8214-8221 show progressive drift leftwards.\n- Peak confidence 0.707 at frame 486 (event 8218).\n- VLM description: SUV moved significantly left, riding very close to left-hand barrier, suggesting loss of control.\n- No people detected in crowd analysis.\n- Bounding boxes track a single vehicle (track_id 91) across the window.\n\n### Assessment\nThe accident is confirmed with high severity. The SUV\u2019s trajectory shows a dangerous drift toward the median barrier, increasing risk of collision. No occupants on road yet, but loss of control is the primary concern.\n\n### Actions taken\n- Call ambulance (108) and traffic police (103).\n- Warn approaching traffic.\n- Check for fire or fuel leak.\n"
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 54: Accident confirmed on highway. SUV drifting left, riding close to barrier.\n\n### Evidence\n- 8/8 frames processed (frames 478-498), all classified as accident.\n- Event IDs 8214-8221 show progressive drift leftwards.\n- Peak confidence 0.707 at frame 486 (event 8218).\n- VLM description: SUV moved significantly left, riding very close to left-hand barrier, suggesting loss of control.\n- No people detected in crowd analysis.\n- Bounding boxes track a single vehicle (track_id 91) across the window.\n\n### Assessment\nThe accident is confirmed with high severity. The SUV\u2019s trajectory shows a dangerous drift toward the median barrier, increasing risk of collision. No occupants on road yet, but loss of control is the primary concern.\n\n### Actions taken\n- Call ambulance (108) and traffic police (103).\n- Warn approaching traffic.\n- Check for fire or fuel leak.\n\n\n### Reality check\n7 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 54,
+  "incident_type": "accident",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 36.6,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 5609,
+    "completion_tokens": 1237,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 7,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #54: accident on accident_1.webm (peak conf 0.71)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "7 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Accident confirmed on highway. SUV drifting left, riding close to barrier. Severity high due to loss of control risk."
+    }
+  ]
+}

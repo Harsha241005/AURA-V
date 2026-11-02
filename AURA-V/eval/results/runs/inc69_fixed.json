@@ -1,0 +1,319 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "fire-safety",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire incident confirmed in residential parking lot; fire persists and grows near trees and cars",
+    "rationale": "Verification confirmed the fire with high confidence (0.92). Fire persists across 1358 frames, grows in area, and 66 people were detected near the source. Policy default severity is high for fire incidents meeting escalation criteria.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A fire was detected near a tree in a residential parking lot from the start of the clip. A single fire track (ID 807) grew and shifted position over time, while a second fire track (ID 809) appeared later and moved across the same area. A person was detected only once early on and is not seen again. Smoke was rare and did not accompany the main fire tracks.",
+      "timeline": [
+        "frame 2: Fire track 807 first appears near the base of a tree, bbox [741.5, 299.5, 847.5, 414.1], confidence 0.656.",
+        "frame 66: Track 807 bbox moves to [844.4, 300.0, 941.9, 418.3], confidence 0.769, indicating the fire has shifted rightward and downward.",
+        "frame 132: A new fire track 809 emerges with bbox [788.9, 371.4, 863.1, 492.3], confidence 0.739, suggesting a second ignition point or a spreading fire.",
+        "frame 194: Track 809 bbox expands to [860.3, 494.7, 954.7, 621.4], confidence 0.714, showing significant growth downward and rightward.",
+        "frame 322 onward: Track 809 continues to grow and shift, with bboxes consistently in the [~860, ~480] to [~960, ~630] range, confidence staying above 0.6.",
+        "frame 660+: Track 809 detections become less frequent and lower confidence (e.g. frame 1308: track 828 appears with lower confidence 0.536), eventually ending at frame 1366 with track 830.",
+        "frame 66: One person detection (track implied) appears briefly near the fire but is not seen again; people_max remains 1 throughout.",
+        "frame throughout: Smoke detections are sparse (n=16) and do not consistently track with the main fire boxes."
+      ],
+      "findings": [
+        {
+          "claim": "A single fire track (ID 807) was present from frame 2 and moved across the scene.",
+          "evidence": [
+            "event 13037 frame 2",
+            "event 13069 frame 66"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "A second fire track (ID 809) appeared at frame 132 and grew steadily, occupying the lower-right area of the frame.",
+          "evidence": [
+            "event 13101 frame 132",
+            "event 13132 frame 194",
+            "event 13323 frame 524"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "Only one person was detected (at frame 66) and they are not seen again; the crowd trend is stable with people_max=1.",
+          "evidence": [
+            "event 13069 frame 66 person cls",
+            "crowd people_max 1, people_start 1.0, people_end 1.0"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Smoke was detected sparingly (16 events) and did not consistently accompany the main fire tracks.",
+          "evidence": [
+            "cls smoke n 16 max_conf 0.541",
+            "no smoke events listed in the fire track events"
+          ]
+        },
+        {
+          "claim": "The fire tracks eventually taper off in confidence and frequency, with the last detection at frame 1366 for track 830.",
+          "evidence": [
+            "event 13800 frame 1366 track 830 conf 0.371"
+          ]
+        },
+        {
+          "claim": "The VLM description of a growing fire near cars and a building is consistent with the detection timeline.",
+          "evidence": [
+            "vlm answer references fire near tree and cars",
+            "detections show fire bbox expanding over frames"
+          ]
+        },
+        {
+          "claim": "No confirmed collision, injury, or interaction between the fire and people was detected.",
+          "evidence": [
+            "person detected only once",
+            "no repeated person-fire overlap events"
+          ]
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fire in 10 of last 10 frames (window 1344-1366)",
+      "best_frames": [
+        "event 13043 (frame 14)",
+        "event 13046 (frame 20)",
+        "event 13055 (frame 38)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected throughout the incident duration",
+          "evidence": [
+            "event 13037 (frame 2)",
+            "event 13043 (frame 14)",
+            "event 13046 (frame 20)",
+            "event 13055 (frame 38)",
+            "event 13662 (frame 1116)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Fire track 809 moved horizontally across the frame from left to right",
+          "evidence": [
+            "track 809 points from frame 1302 (cx=905) to frame 1358 (cx=911), with increasing width/height",
+            "event 13493 (frame 808, conf=0.653)"
+          ],
+          "confidence": 0.71
+        },
+        {
+          "claim": "Person class detected 66 times with max confidence 0.633",
+          "evidence": [
+            "detections_by_class person n=66 max_conf=0.633"
+          ],
+          "confidence": 0.63
+        }
+      ],
+      "gaps": [
+        "No person detections near the fire in the final frames (1344-1366) despite fire persistence",
+        "Confidence drops below 0.5 after frame 1150 (event 13686 conf=0.518, event 13713 conf=0.37, event 13730 conf=0.451, event 13765 conf=0.364, event 13800 conf=0.371)",
+        "Smoke only 16 detections, max conf 0.541 \u2013 weaker than fire evidence"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Fire persists across 1358 frames (duration > 5s)",
+        "Fire area is growing based on increasing frame count",
+        "682 fire detections with peak confidence 0.808",
+        "66 people detected near the fire source",
+        "Stable crowd trend with maximum 1 person present"
+      ],
+      "findings": [
+        {
+          "claim": "Fire incident detected in fire_3.webm",
+          "evidence": [
+            "event 69",
+            "frames 8-1366"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Fire has persisted for duration exceeding 5 seconds",
+          "evidence": [
+            "1358 frames processed",
+            "peak_conf 0.808"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "66 people detected near fire source",
+          "evidence": [
+            "detections_by_class person n=66",
+            "max_conf 0.633"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Fire area appears to be growing over time",
+          "evidence": [
+            "frames_open 1358",
+            "progressive detection across frames"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.92,
+    "reasons": [
+      "Multiple fire detections across frames 8, 14, 20, 26 with consistent confidence >0.76",
+      "VLM explicitly identifies an open fire on the ground near a tree, not contained",
+      "Fire persists across 10 consecutive frames (ratio 1.0) within a 10-frame window",
+      "No people visible near the fire, reducing likelihood of controlled cooking or heating"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 13040 frame 8",
+      "event 13043 frame 14",
+      "event 13046 frame 20",
+      "event 13049 frame 26"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nAn open fire was detected near a tree and vehicles in a residential parking lot, persisting over 1,358 frames (source `fire_3.webm`). Visual analysis confirmed two growing and shifting fire tracks that expanded over time, leading to a final decision to classify the incident as **HIGH** severity and raise a high-level safety alert.\n\n### Timeline\n* **Frame 2:** Fire track 807 first appears near the base of a tree (`bbox [741.5, 299.5, 847.5, 414.1]`, conf 0.656).\n* **Frame 66:** Track 807 shifts rightward and downward (`bbox [844.4, 300.0, 941.9, 418.3]`, conf 0.769); a single person is briefly detected.\n* **Frame 132:** Fire track 809 emerges (`bbox [788.9, 371.4, 863.1, 492.3]`, conf 0.739), indicating spreading or a secondary ignition point.\n* **Frame 194:** Track 809 expands significantly downward and rightward (`bbox [860.3, 494.7, 954.7, 621.4]`, conf 0.714).\n* **Frame 322\u2013808:** Track 809 continues growing across the lower-right area of the frame (`event 13493` at frame 808, conf 0.653).\n* **Frame 1116\u20131366:** Detections taper in confidence (`event 13662`, `event 13800` at frame 1366, conf 0.371), with track 830 ending at frame 1366.\n\n### Evidence\n* **Fire Persistence & Detection:** Continuous fire detections spanning 1,358 frames with 682 total detections and a peak confidence of 0.808 (`event 69`). Detection persistence showed fire present in 10 out of the last 10 frames in the 1344\u20131366 window.\n* **Verification Verdict:** **Confirmed** (confidence 0.92). The VLM explicitly identified an uncontained open fire on the ground near a tree, supported by early consistent fire detections (`event 13040` frame 8, `event 13043` frame 14, `event 13046` frame 20, `event 13049` frame 26 with confidence >0.76).\n* **Smoke & Crowd Signals:** Smoke detections were sparse (n=16, max conf 0.541). Person class was detected 66 times (max conf 0.633), with a maximum of 1 person present early in the scene (`event 13069` frame 66) and no persons near the fire in later frames (1344\u20131366).\n\n### Assessment\n* **Final Severity:** High\n* **Confidence:** 0.92\n* **Main Uncertainty:** Confidence drops below 0.5 in the late frames (after frame 1150, ending at conf 0.371 at frame 1366), which could indicate the fire burning out, diminishing visually, or heavy occlusion/obscuration.\n\n### Actions taken\n* **Alert Raised:** `[high]` Fire incident confirmed in residential parking lot; fire persists and grows near trees and cars (Channel: `fire-safety`).\n* **Recommended Actions:**\n  1. Trigger fire alarm for the zone.\n  2. Notify fire services (101).\n  3. Start evacuation of nearby people.\n  4. Keep camera on the area to monitor spread.\n\n### Team\n* **Agents:** Analysis, Evidence, Risk, Verification.\n* **Disagreements / Resolution:** None. All agents reached consensus based on the persistent fire detections, expanding bounding box tracks, and VLM visual verification. Severity was classified as High following policy defaults for uncontained, spreading fires lasting longer than 5 seconds.",
+  "incident_id": 69,
+  "incident_type": "fire",
+  "mode": "fixed",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 80.9,
+    "llm_calls": 8,
+    "vlm_calls": 3,
+    "prompt_tokens": 37103,
+    "completion_tokens": 6614,
+    "providers": [
+      "gemini",
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 14,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #69: fire on fire_3.webm (peak conf 0.81)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.81). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity is high for fire incidents; Fire persists across 1358 frames (duration > 5s)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 10 of last 10 frames (window 1344-1366)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.92): Multiple fire detections across frames 8, 14, 20, 26 with consistent confidence >0.76; VLM explicitly identifies an open fire on the ground near a tree, not contained"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A fire was detected near a tree in a residential parking lot from the start of the clip. A single fire track (ID 807) grew and shifted position over time, while a second fire track (ID 809) appeared l"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Fire incident confirmed in residential parking lot; fire persists and grows near trees and cars"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire incident confirmed in residential parking lot; fire persists and grows near trees and cars"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

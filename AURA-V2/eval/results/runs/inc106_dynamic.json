@@ -1,0 +1,260 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "uncertain",
+  "final_severity": "medium",
+  "alert_level": "needs_human_review",
+  "actions": [
+    "Send nearest staff to the person",
+    "Monitor the person until help arrives",
+    "Do not move the person if a head or spine injury is suspected"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "needs_human_review",
+    "channel": "medical",
+    "actions": [
+      "Send nearest staff to the person",
+      "Monitor the person until help arrives",
+      "Do not move the person if a head or spine injury is suspected"
+    ],
+    "alert_text": "Low-confidence fall detected; staff en route for assessment",
+    "rationale": "Verification returned uncertain due to blurry/distant person and large detection boxes. The fall classification is supported by persistent pose_down across 12 frames, but the VLM cannot confirm fall vs. sitting/lying. Risk team rates severity medium with only 1 person present and no bystanders. Human review needed to assess actual condition.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "pose_down in 10 of last 12 frames (frames 552-576)",
+      "best_frames": [
+        "event 20346 (frame 552, conf 0.671)",
+        "event 20340 (frame 546, conf 0.64)",
+        "event 20358 (frame 564, conf 0.6)"
+      ],
+      "findings": [
+        {
+          "claim": "pose_down detection persisted across the 12 open frames",
+          "evidence": [
+            "event 20346 (frame 552, conf 0.671)",
+            "event 20340 (frame 546, conf 0.64)",
+            "event 20358 (frame 564, conf 0.6)",
+            "event 20364 (frame 570, conf 0.562)",
+            "event 20352 (frame 558, conf 0.47)",
+            "event 20370 (frame 576, conf 0.443)"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "peak confidence of 0.671 occurs at frame 552",
+          "evidence": [
+            "event 20346 (frame 552, conf 0.671)"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "gaps": [
+        "no detection below confidence 0.5 after frame 564 (frame 558 conf 0.47, frame 576 conf 0.443)",
+        "no person detection reported outside pose_down class"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.5,
+      "factors": [
+        "default severity is medium",
+        "fall classification present",
+        "low peak confidence reduces certainty",
+        "crowd stable with only 1 person present",
+        "no nearby bystanders to assist"
+      ],
+      "findings": [
+        {
+          "claim": "Incident type is a fall",
+          "evidence": [
+            "event 106",
+            "frames 546-558",
+            "pose_down class detections"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Peak confidence is low (0.0 reported, max detection conf 0.671)",
+          "evidence": [
+            "event 106 detections_by_class max_conf 0.671"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Only 1 person present in the scene",
+          "evidence": [
+            "crowd people_max 1",
+            "crowd people_start 1.0",
+            "crowd people_end 1.0"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Crowd trend is stable",
+          "evidence": [
+            "crowd trend stable"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No prior incidents with similar low-confidence fall pattern referenced in provided data",
+          "evidence": [
+            "past incidents 101, 73, 70 have varying severities but different sources and contexts"
+          ],
+          "confidence": 0.4
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "uncertain",
+    "confidence": 0.45,
+    "visibility": "limited",
+    "reasons": [
+      "Evidence frames show a person lying on the ground but the VLM describes the person as small or blurry due to distance, making it difficult to confirm a fall versus sitting or lying down on purpose",
+      "Box sizes are large (approx. 900x640 px) at 1920x1080 resolution, covering ~28% of the frame, which is unusually large for a person detection and may indicate a detection artifact rather than a typical person",
+      "The VLM could not definitively distinguish between a fall and voluntary sitting/lying down due to the person's small/blurry appearance",
+      "Persistence shows 23/23 frames classified as fall/pose_down, but the consistent large box area across frames raises questions about detection quality"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 20346, frame 552",
+      "event 20340, frame 546",
+      "event 20358, frame 564"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA low-confidence fall detection was reported on camera gun_1.webm (frames 546\u2013558), where a single person was detected in a prone pose across 12 persistent frames. Despite the fall classification and pose persistence, the verification agent rated the event uncertain due to blurry/distant visuals and unusually large detection boxes. The team assigned **medium severity** and triggered a needs_human_review alert, directing staff to monitor the individual without moving them.\n\n### Timeline\n- **Frame 546**: First fall detection (event 20340, conf 0.64).\n- **Frame 552**: Peak confidence detection (event 20346, conf 0.671).\n- **Frames 552\u2013576**: pose_down persists across 10 of the last 12 open frames.\n- **Frame 576**: Last detected frame (event 20370, conf 0.443).\n- **Verification review**: VLM reports person as small/blurry; large box artifacts raise detection quality questions.\n- **Final decision**: Medium severity; alert level needs_human_review; staff en route.\n\n### Evidence\n- **Persistence**: pose_down detected in 10 of the last 12 frames (frames 552\u2013576); 23/23 frames classified as fall/pose_down overall.\n- **Key frames**: \n  - event 20346 (frame 552, conf 0.671) \u2013 highest confidence detection.\n  - event 20340 (frame 546, conf 0.64) \u2013 initial fall trigger.\n  - event 20358 (frame 564, conf 0.6) \u2013 mid\u2011range detection.\n  - event 20364 (frame 570, conf 0.562), event 20352 (frame 558, conf 0.47), event 20370 (frame 576, conf 0.443) \u2013 later frames show declining confidence.\n- **Verification verdict**: Uncertain (confidence 0.45). The VLM could not distinguish a fall from voluntary sitting/lying down due to the person's small/blurry appearance and large detection boxes (~28% of frame). Box size consistency across frames raises artifact concerns.\n- **Crowd factors**: Only 1 person present; crowd stable; no bystanders nearby.\n\n### Assessment\n- **Severity**: medium\n- **Confidence**: 0.5 (risk team) / 0.45 (verification)\n- **Main uncertainty**: The VLM's inability to confirm whether the person is genuinely fallen, sitting, or lying down on purpose; large detection boxes may indicate a detection artifact rather than a typical person.\n\n### Actions taken\n- Alert raised: **needs_human_review** \u2013 \"Low-confidence fall detected; staff en route for assessment\".\n- Recommended actions:\n  1. Send nearest staff to the person.\n  2. Monitor the person until help arrives.\n  3. Do not move the person if a head or spine injury is suspected.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: The evidence agent confirmed pose_down persistence across 12 frames; the risk team defaulted to medium severity based on the fall classification and low confidence; the verification agent rated the event uncertain due to visual quality issues.\n- **Resolution**: The orchestrator overruled the initial medium alert without verification, initiated an A2A request to the verification agent, and incorporated the uncertain verdict into the final decision. The team agreed on medium severity with a needs_human_review alert, acknowledging the need for human assessment to resolve the fall vs. sitting/lying ambiguity.\n\n### Reality check\n40 automatic checks against the incident data and decision rules: **3 issue(s)**, 0 correction(s).\n- **evidence** (number): \"peak confidence of 0.671\" - peak confidence is 0.000\n- **risk** (citation): \"event 106\" - event 106 is not evidence of incident #106\n- **verification** (number): \"900x640 px\" - evidence boxes are 915x649, 907x642, 892x646, 899x668 px",
+  "incident_id": 106,
+  "incident_type": "fall",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 46.4,
+    "llm_calls": 41,
+    "vlm_calls": 14,
+    "prompt_tokens": 125849,
+    "completion_tokens": 23246,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 13,
+    "a2a_calls": 1,
+    "messages": 16,
+    "agent_failures": 0,
+    "rc_checks": 40,
+    "rc_issues": 3,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #106: fall on gun_1.webm (peak conf 0.00)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident involves a fall detection with low confidence (peak_conf 0.0, max_conf 0.671) and only 3 evidence frames over 12 open frames. The evidence agent should verify detection persistence and frame quality, while the risk agent should assess severity given the low confidence and need to distinguish a genuine fall from a false alarm."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistent is the pose_down detection across the 12 open frames, and which frames contain the highest-confidence detections?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given the low peak confidence and the fall classification, what severity level should be assigned, and are there any prior incidents or crowd-size factors that should influence the response?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.5): default severity is medium; fall classification present"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "pose_down in 10 of last 12 frames (frames 552-576)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Medium severity fall detected - 1 person down, low confidence, needs monitoring"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "guardrail",
+      "text": "medium alert without verification is not allowed - recruiting verification over A2A."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fall incident (peak confidence 0.00). Is it real?"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "UNCERTAIN (confidence 0.45): Evidence frames show a person lying on the ground but the VLM describes the person as small or blurry due to distance, making it difficult to confirm a fall versus sitting or lying down on purpose; Box sizes are large (approx. 900x640 px) at 1920x1080 resolution, covering ~28% of the frame, which is unusually large for a person detection and may indicate a detection artifact rather than a typical person"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: needs_human_review - Low-confidence fall detected; staff en route for assessment"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "39 checks on claims and rules: 3 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[needs_human_review] Low-confidence fall detected; staff en route for assessment"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher"
+    ],
+    "alert_text": "Medium severity: Smoke detected at fire_1.webm with peak confidence 0.848; verification confirmed uncontrolled structural fire on hotel roof",
+    "rationale": "Verification confirmed a structural fire with thick smoke and flames; smoke persists but is below 10s escalation threshold. No people detected in the incident area. Final severity set to medium per policy default and verification outcome.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "smoke seen in 36 of last 37 frames (frames 8-80), ratio ~0.97",
+      "best_frames": [
+        "event 17954 frame 44",
+        "event 17947 frame 32",
+        "event 17961 frame 56"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected consistently from frame 8 to frame 80 across track 12",
+          "evidence": [
+            "event 17934 frame 8",
+            "event 17941 frame 20",
+            "event 17954 frame 44",
+            "event 17961 frame 56",
+            "event 17989 frame 78",
+            "event 17990 frame 80"
+          ],
+          "confidence": 0.96
+        },
+        {
+          "claim": "Peak confidence 0.857 at event 17948 frame 34",
+          "evidence": [
+            "event 17948 frame 34"
+          ],
+          "confidence": 0.857
+        },
+        {
+          "claim": "Object (track 12) moved horizontally across the frame, starting left and shifting rightward over time",
+          "evidence": [
+            "track points from frame 42 cx=863 to frame 80 cx=756"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "gaps": [
+        "No detections reported for frames 1-7 (outside incident window 14-30, but earlier frames 8-13 show smoke)",
+        "No visible flame or person associated with smoke in provided detections"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.9,
+      "factors": [
+        "default severity is medium",
+        "smoke detected with peak confidence 0.848",
+        "no people detected in crowd data",
+        "smoke persists for 12 frames (1.0s) which is below 10s escalation threshold"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected in fire_1.webm",
+          "evidence": [
+            "event 97",
+            "frames 14-30",
+            "peak_conf 0.848"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No people visible in incident area",
+          "evidence": [
+            "crowd: people_max 0, people_start 0, people_end 0, trend no people detected"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "reasons": [
+      "Multiple smoke detections across frames 20, 32, 44, 56 with high confidence (0.831-0.855)",
+      "VLM confirms uncontrolled structural fire on roof of HOTEL DE VILLE building",
+      "Thick black smoke and flames spreading across roofline visible in evidence",
+      "No civilians near fire, but emergency responders present with water streams"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 17954 frame 44",
+      "event 17947 frame 32",
+      "event 17961 frame 56",
+      "event 17941 frame 20"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA smoke detection event was identified in fire_1.webm (incident #97) spanning frames 14\u201330 with a peak confidence of 0.848. Verification confirmed an uncontrolled structural fire on the roof of the HOTEL DE VILLE building, with thick smoke and flames spreading across the roofline. The final severity was set to medium due to the confirmed fire, persistent smoke detection, and the absence of civilians in the incident area.\n\n### Timeline\n- Frame 14\u201330: Initial smoke detection in fire_1.webm (incident #97), peak confidence 0.848, 13 detections.\n- Frames 8\u201380: Evidence agent reported smoke seen consistently across 36 of the last 37 frames on track 12.\n- Frame 34: Verification agent noted peak confidence 0.857 at event 17948.\n- Verification confirmed an uncontrolled structural fire on the HOTEL DE VILLE roof with visible smoke and flames.\n- Final decision: medium severity, medium alert level, actions include sending a guard and preparing a fire extinguisher.\n\n### Evidence\n- Incident #97 (fire_1.webm): Smoke detected in frames 14\u201330, 13 detections, peak confidence 0.848 (event 97). [\"event 97\", \"frames 14-30\", \"peak_conf 0.848\"]\n- Evidence agent finding: Smoke seen in 36 of last 37 frames (frames 8\u201380), ratio ~0.97, indicating strong persistence. [\"evidence\", \"strength\": \"strong\", \"persistence\": \"smoke seen in 36 of last 37 frames (frames 8-80), ratio ~0.97\"]\n- Best frames identified: event 17954 frame 44, event 17947 frame 32, event 17961 frame 56. [\"evidence\", \"best_frames\": [\"event 17954 frame 44\", \"event 17947 frame 32\", \"event 17961 frame 56\"]]\n- Verification verdict: CONFIRMED (confidence 0.95). Multiple smoke detections across frames 20, 32, 44, 56 with high confidence (0.831\u20130.855). VLM confirms uncontrolled structural fire on roof of HOTEL DE VILLE building. [\"verification\", \"verdict\": \"confirmed\", \"confidence\": 0.95, \"reasons\": [\"Multiple smoke detections across frames 20, 32, 44, 56 with high confidence (0.831-0.855)\", \"VLM confirms uncontrolled structural fire on roof of HOTEL DE VILLE building\"]]\n- No people detected in incident area: crowd data shows people_max 0, people_start 0, people_end 0, trend no people detected. [\"risk\", \"findings\", \"claim\": \"No people visible in incident area\", \"evidence\": [\"crowd: people_max 0, people_start 0, people_end 0, trend no people detected\"]]\n\n### Assessment\n- **Final severity**: medium\n- **Confidence**: high (verification confirmed at 0.95; evidence persistence strong at ~0.97)\n- **Main uncertainty**: The smoke detection persists well beyond the initial 1.0s window and is confirmed as a structural fire, but the initial incident window (frames 14\u201330) is short; if the fire were to extinguish or be contained rapidly, the overall risk might be lower, though the persistent smoke trend suggests ongoing combustion.\n\n### Actions taken\n- Alert raised: medium severity, channel fire-safety, alert text: \"Medium severity: Smoke detected at fire_1.webm with peak confidence 0.848; verification confirmed uncontrolled structural fire on hotel roof\"\n- Recommended actions: Send a guard to check the source; Prepare fire extinguisher\n\n### Team\n- Agents involved: evidence, risk, verification\n- Disagreement/resolution: The risk agent initially set severity to medium based on policy default and smoke confidence, while the verification agent confirmed the fire as uncontrolled structural fire. The orchestrator synthesized these findings, and the final decision set severity to medium per policy default and the verified structural fire outcome, with no unresolved conflict.",
+  "incident_id": 97,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 54.5,
+    "llm_calls": 18,
+    "vlm_calls": 5,
+    "prompt_tokens": 55932,
+    "completion_tokens": 10968,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 12,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #97: smoke on fire_1.webm (peak conf 0.85)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. Smoke incident with moderate confidence (0.848) and 13 detections. Evidence agent needed to confirm detection persistence and collect best frames. Risk agent needed to assess severity against safety policy and crowd context. Verification agent needed because smoke can originate from non-fire sources (e.g., steam, exhaust) and confidence, while above 0.6, benefits from independent re-check to rule out false alarm."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "What is the detection persistence and which frames contain the most reliable smoke detections?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How many people are visible in the incident area and what is the estimated severity based on the safety policy?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.85). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.9): default severity is medium; smoke detected with peak confidence 0.848"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke seen in 36 of last 37 frames (frames 8-80), ratio ~0.97"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Multiple smoke detections across frames 20, 32, 44, 56 with high confidence (0.831-0.855); VLM confirms uncontrolled structural fire on roof of HOTEL DE VILLE building"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Medium severity: Smoke detected at fire_1.webm with peak confidence 0.848; verification confirmed uncontrolled structural fire on hotel roof"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Medium severity: Smoke detected at fire_1.webm with peak confidence 0.848; verification confirmed uncontrolled structural fire on hotel roof"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

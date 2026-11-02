@@ -1,0 +1,71 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher"
+    ],
+    "alert_text": "Incident 91 confirmed: Smoke detected in smoke_5.webm across frames 8-76. Track 1036 persistent with peak confidence 0.632. No people detected. Risk policy classifies as medium severity due to smoke persistence >10s.",
+    "report_markdown": "### Summary\nIncident 91 (smoke_5.webm) confirmed as a smoke event. Smoke detected continuously from frame 8 to frame 76 with track 1036. Peak confidence 0.632. No people detected in the scene.\n\n### Evidence\n- Tool results: analysis.events ids 17227-17258 showing smoke track 1036 across frames 2-76.\n- evidence.frames: jpg captures at frames 8, 14, 20, 28, 34, 52.\n- evidence.persistence: smoke present in 10/10 checked frames (ratio 1.0), window 10s.\n- VLM description: dense forest, smoke, flames burning along forest floor moving right-to-left.\n\n### Assessment\nSmoke is persistent (68-frame duration, 10/10 persistence ratio). Confidence moderate (peak 0.632). No fire confirmed visually, but smoke presence with dry leaves and flames noted by VLM. No people detected. History of similar smoke incidents (inc90, inc81, inc79) classified as medium/low severity.\n\n### Actions taken\n- Confirmed incident verdict.\n- Estimated severity medium per risk.policy default and persistence criteria.\n- Alert level set to medium.\n- Recommended: send a guard to check the source, prepare fire extinguisher, monitor for flame escalation.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident 91 (smoke_5.webm) confirmed as a smoke event. Smoke detected continuously from frame 8 to frame 76 with track 1036. Peak confidence 0.632. No people detected in the scene.\n\n### Evidence\n- Tool results: analysis.events ids 17227-17258 showing smoke track 1036 across frames 2-76.\n- evidence.frames: jpg captures at frames 8, 14, 20, 28, 34, 52.\n- evidence.persistence: smoke present in 10/10 checked frames (ratio 1.0), window 10s.\n- VLM description: dense forest, smoke, flames burning along forest floor moving right-to-left.\n\n### Assessment\nSmoke is persistent (68-frame duration, 10/10 persistence ratio). Confidence moderate (peak 0.632). No fire confirmed visually, but smoke presence with dry leaves and flames noted by VLM. No people detected. History of similar smoke incidents (inc90, inc81, inc79) classified as medium/low severity.\n\n### Actions taken\n- Confirmed incident verdict.\n- Estimated severity medium per risk.policy default and persistence criteria.\n- Alert level set to medium.\n- Recommended: send a guard to check the source, prepare fire extinguisher, monitor for flame escalation.",
+  "incident_id": 91,
+  "incident_type": "smoke",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 15.3,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 12236,
+    "completion_tokens": 1245,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #91: smoke on smoke_5.webm (peak conf 0.63)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / medium / alert: medium"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Incident 91 confirmed: Smoke detected in smoke_5.webm across frames 8-76. Track 1036 persistent with peak confidence 0.632. No people detected. Risk policy classifies as medium severity due to smoke persistence >10s."
+    }
+  ]
+}

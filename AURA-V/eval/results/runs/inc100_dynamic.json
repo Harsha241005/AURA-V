@@ -1,0 +1,197 @@
+{
+  "team": [
+    "evidence",
+    "verification",
+    "risk"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Escalate to fire policy if flames are seen"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Escalate to fire policy if flames are seen"
+    ],
+    "alert_text": "Smoke and confirmed fire on roof; guard dispatched per policy.",
+    "rationale": "Verification confirmed smoke and sustained fire presence (events 18995 frame 30, 18998 frame 45, 19001 frame 60, 19000 frame 55) with peak confidence 0.855. Policy default severity is medium; escalation triggers include smoke persistence >10\u202fs and fire detected in same scene, both met. Therefore alert_level set to medium with required actions.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "smoke detected in 119 of the last 136 processed frames (overall ratio 0.88); best 10\u2011frame window 10/10 covering frames 15\u201160, indicating strong persistent presence throughout the incident",
+      "best_frames": [
+        "event 18995 (frame 30, conf 0.848)",
+        "event 18996 (frame 35, conf 0.828)",
+        "event 18998 (frame 45, conf 0.855)",
+        "event 19000 (frame 55, conf 0.837)",
+        "event 19001 (frame 60, conf 0.846)",
+        "event 19002 (frame 65, conf 0.814)",
+        "event 19005 (frame 75, conf 0.836)",
+        "event 19015 (frame 110, conf 0.588)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke confidence starts high (~0.85) around frame 30, remains above 0.8 until frame 65, then gradually declines to about 0.59 by frame 110 before rising again later in the sequence.",
+          "evidence": [
+            "event 18995 frame 30 conf 0.848",
+            "event 18998 frame 45 conf 0.855",
+            "event 19001 frame 60 conf 0.846",
+            "event 19015 frame 110 conf 0.588"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "gaps": [
+        "No fire detections reported for this smoke\u2011only incident; the incident type is smoke, family \"fire\" but only smoke class was observed.",
+        "Confidence drops below 0.6 after frame 110, leaving the later\u2011stage smoke behaviour less certain."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.75,
+      "factors": [
+        "policy default severity medium",
+        "smoke persistence: frames_open 10, policy threshold >10 s not explicitly met",
+        "no people detected (question premise; crowd data shows 1 person present stably, people_max: 1, trend stable)",
+        "confidence peak 0.855 falls within 0.3-0.855 range, no escalation triggered by confidence alone",
+        "escalate_if conditions: smoke persists >10 s (uncertain), fire detected in same scene (incident type smoke, family fire but classes_seen smoke), smoke density increasing (not reported)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke incident incident 100, frames 30-50, peak confidence 0.855, 1 person detected stably across incident",
+          "evidence": [
+            "frame 30",
+            "frame 50"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.9,
+    "reasons": [
+      "Smoke class detected in multiple evidence frames (event 18998 frame 45, event 18995 frame 30, event 19001 frame 60, event 19000 frame 55).",
+      "Fire class persistence overall 143/162 processed frames with ratio 0.88 and best\u2011window 10/10 (frames 90\u2011135), indicating a sustained fire presence.",
+      "Vision\u2011language model analysis of the evidence frames describes an uncontrolled fire on the roof of a building with firefighters present, confirming the incident is real."
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 18998",
+      "event 18995",
+      "event 19001",
+      "event 19000"
+    ],
+    "_meta": {
+      "backend": "langflow",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary  \nIncident\u202f#100 on **fire_1.webm** reported smoke from frame\u202f30 onward; the evidence agent recorded 8 smoke detections with peak confidence\u202f0.855 and persistent presence across 119 of the last\u202f136 processed frames (overall ratio\u202f0.88). The verification agent, using a vision\u2011language model, confirmed the incident as a real, uncontrolled fire on a building roof with firefighters present. The team therefore set the final severity to **medium**, raised a **medium\u2011level alert**, and dispatched a guard per policy.\n\n### Timeline  \n- **Frame\u202f30** \u2013 First smoke detection (event\u202f18995, conf\u202f0.848).  \n- **Frame\u202f35** \u2013 Detection event\u202f18996, conf\u202f0.828.  \n- **Frame\u202f45** \u2013 Detection event\u202f18998, conf\u202f0.855 (peak).  \n- **Frame\u202f55** \u2013 Detection event\u202f19000, conf\u202f0.837.  \n- **Frame\u202f60** \u2013 Detection event\u202f19001, conf\u202f0.846.  \n- **Frame\u202f65** \u2013 Detection event\u202f19002, conf\u202f0.814.  \n- **Frame\u202f75** \u2013 Detection event\u202f19005, conf\u202f0.836.  \n- **Frame\u202f110** \u2013 Detection event\u202f19015, conf\u202f0.588 (confidence decline).  \n\nSmoke was present in **119 of the last\u202f136 processed frames** (overall ratio\u202f0.88) and in a **10/10 best\u2011frame window (frames\u202f15\u201160)**, indicating strong persistent presence.\n\n### Evidence  \n- **8 smoke detections** (detections_by_class smoke, n\u202f=\u202f8, max_conf\u202f0.855).  \n- **Persistence**: smoke detected in 119/136 frames (ratio\u202f0.88); best 10\u2011frame window 10/10 (frames\u202f15\u201160).  \n- **Confidence trend**: starts high (~0.85) around frame\u202f30, remains above\u202f0.8 until frame\u202f65, then gradually declines to \u22480.59 by frame\u202f110 before a later rise.  \n- **Fire class persistence**: overall 143/162 processed frames with ratio\u202f0.88 and a best\u2011window 10/10 (frames\u202f90\u2011135), indicating a sustained fire presence.  \n- **Verification verdict**: **confirmed** (confidence\u202f0.9).  \n  - VLM analysis describes an **uncontrolled fire on the roof of a building with firefighters present**, confirming the incident is real.  \n  - Smoke class detected in multiple evidence frames (event\u202f18998\u202fframe\u202f45, event\u202f18995\u202fframe\u202f30, event\u202f19001\u202fframe\u202f60, event\u202f19000\u202fframe\u202f55).  \n- **Best\u2011representative frames** (evidence agent):  \n  - event\u202f18995\u202f(frame\u202f30,\u202fconf\u202f0.848)  \n  - event\u202f18996\u202f(frame\u202f35,\u202fconf\u202f0.828)  \n  - event\u202f18998\u202f(frame\u202f45,\u202fconf\u202f0.855)  \n  - event\u202f19000\u202f(frame\u202f55,\u202fconf\u202f0.837)  \n  - event\u202f19001\u202f(frame\u202f60,\u202fconf\u202f0.846)  \n  - event\u202f19002\u202f(frame\u202f65,\u202fconf\u202f0.814)  \n  - event\u202f19005\u202f(frame\u202f75,\u202fconf\u202f0.836)  \n  - event\u202f19015\u202f(frame\u202f110,\u202fconf\u202f0.588)  \n\n### Assessment  \n- **Final severity**: **medium**  \n- **Confidence in the decision**: high (verification confirmed\u202f0.9; risk policy default\u202fmedium, confidence\u202f0.75)  \n- **Main uncertainty**: the later\u2011stage confidence drop below\u202f0.6 after frame\u202f110 leaves the behaviour of the smoke/fire in that period less certain; however, the overall persistent presence and VLM confirmation strongly support the medium severity.\n\n### Actions taken  \n- **Alert**: medium\u2011level alert raised on channel **fire\u2011safety**.  \n- **Alert text**: \u201cSmoke and confirmed fire on roof; guard dispatched per policy.\u201d  \n- **Recommended actions**:  \n  1. Send a guard to check the source.  \n  2. Prepare a fire extinguisher.  \n  3. Escalate to fire policy if flames are observed.  \n\n### Team  \n- **Agents involved**: evidence, verification, risk.  \n- **Disagreement**: None significant. The risk agent initially assigned **medium** severity (policy default for smoke with persistence\u202f>\u202f10\u202fs not explicitly met but confidence and fire presence justified medium). The verification agent **confirmed** the incident (VLM\u2011based analysis). The orchestrator reconciled the inputs and set the final severity to **medium** with a medium alert, aligning with both the policy default and the verification result.  \n\n*Report prepared for the security operator and auditor.*",
+  "incident_id": 100,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "langflow+langflow+repaired",
+  "metrics": {
+    "wall_s": 90.5,
+    "llm_calls": 2,
+    "vlm_calls": 8,
+    "prompt_tokens": 17708,
+    "completion_tokens": 4760,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 12,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #100: smoke on fire_1.webm (peak conf 0.85)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, verification, risk. Fire-type incident with smoke (16 detections, max conf 0.855) and fire (10 detections, max conf 0.742). Smoke persists 53/70 frames (76%), fire 54/70 (77%). Many fire detections have confidence < 0.6 (down to 0.369). Policy default severity is high for fire, verification required before critical alert."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames best represent smoke and fire persistence and confidence trend across 30-120 frame span?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What severity does policy assign given fire persistence >5s, no people detected, and confidence levels 0.3-0.855?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.85). Is it real?"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke detected in 119 of the last 136 processed frames (overall ratio 0.88); best 10\u2011frame window 10/10 covering frames 15\u201160, indicating strong persistent presence throughout the incident"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.9): Smoke class detected in multiple evidence frames (event 18998 frame 45, event 18995 frame 30, event 19001 frame 60, event 19000 frame 55).; Fire class persistence overall 143/162 processed frames with ratio 0.88 and best\u2011window 10/10 (frames 90\u2011135), indicating a sustained fire presence."
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.75): policy default severity medium; smoke persistence: frames_open 10, policy threshold >10 s not explicitly met"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Smoke and confirmed fire on roof; guard dispatched per policy."
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Smoke and confirmed fire on roof; guard dispatched per policy."
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

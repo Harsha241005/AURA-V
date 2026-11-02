@@ -1,0 +1,317 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "traffic",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "High severity accident confirmed: overturned vehicle with severe damage in parking lot",
+    "rationale": "Verification confirmed accident with overturned vehicle and severe damage across multiple frames. Policy default severity is high for accident type with 572 detections and 258 person detections. Historical incidents with similar classification were low severity but had lower peak confidence (0.707, 0.84) vs current 0.911.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A vehicle accident unfolds over a 1400-frame span in a parking lot. Initially a car (track 100) is detected in the middle of the lot, then slides and expands its bounding box as it moves toward the lower-left corner. A second person (track 119) enters the scene near the car and follows it, while a third person (track 121) appears later on the right side. The accident track grows in size and shifts position, suggesting the vehicle is moving and possibly deforming, while the two persons remain upright and walking throughout.",
+      "timeline": [
+        "frame 574: accident track 100 appears at bbox [715.0, 544.4, 1063.8, 740.2] (conf 0.512).",
+        "frame 654: accident track 100 bbox expands to [355.7, 481.5, 1115.6, 846.3] (conf 0.881).",
+        "frame 708: accident track 100 bbox shifts left and grows to [464.2, 364.8, 1671.3, 929.2] (conf 0.886).",
+        "frame 756: person track 119 first appears at bbox [543.4, 484.8, 667.4, 919.2] (conf 0.737).",
+        "frame 792: person track 119 bbox [561.9, 500.4, 677.6, 918.0] (conf 0.522).",
+        "frame 852: accident track 100 bbox [471.6, 319.1, 1538.5, 996.7] (conf 0.69).",
+        "frame 888: accident track 100 bbox [546.6, 316.7, 1540.1, 900.6] (conf 0.761).",
+        "frame 942: person track 119 bbox [488.7, 489.4, 634.2, 914.1] (conf 0.661).",
+        "frame 1022: person track 119 bbox [535.4, 499.4, 661.1, 916.9] (conf 0.457).",
+        "frame 1060: person track 119 bbox [543.7, 492.0, 664.6, 922.7] (conf 0.753).",
+        "frame 1096: accident track 100 bbox [491.2, 317.3, 1638.1, 986.0] (conf 0.846).",
+        "frame 1138: accident track 100 bbox [503.3, 319.4, 1661.1, 970.9] (conf 0.829).",
+        "frame 1186: person track 119 bbox [538.5, 485.6, 663.3, 914.5] (conf 0.751).",
+        "frame 1228: person track 121 first appears at bbox [267.3, 459.2, 467.0, 1034.6] (conf 0.584).",
+        "frame 1284: accident track 100 bbox [437.2, 318.5, 1615.5, 981.7] (conf 0.752).",
+        "frame 1330: accident track 100 bbox [491.1, 319.1, 1699.3, 1016.6] (conf 0.801).",
+        "frame 1372: person track 119 bbox [529.7, 487.4, 673.2, 924.4] (conf 0.611).",
+        "frame 1454: accident track 100 bbox [161.3, 125.8, 1520.4, 1050.7] (conf 0.809).",
+        "frame 1520: accident track 100 bbox [541.7, 331.8, 1483.2, 1066.0] (conf 0.678).",
+        "frame 1600: accident track 100 bbox [590.1, 332.9, 1717.6, 1069.5] (conf 0.435).",
+        "frame 1704: accident track 100 bbox [403.4, 321.5, 1469.9, 1060.2] (conf 0.625).",
+        "frame 1792: accident track 100 bbox [525.2, 321.1, 1597.8, 1048.6] (conf 0.723).",
+        "frame 1904: accident track 127 appears at bbox [379.7, 324.3, 1438.9, 1043.5] (conf 0.658).",
+        "frame 1978: person track 147 appears at bbox [316.4, 503.3, 466.3, 899.1] (conf 0.714)."
+      ],
+      "findings": [
+        {
+          "claim": "Accident track 100 moves from the center-right toward the lower-left corner of the frame, with bounding box expanding over time, indicating the vehicle is sliding/deforming.",
+          "evidence": [
+            "frame 574 bbox [715.0, 544.4, 1063.8, 740.2]",
+            "frame 708 bbox [464.2, 364.8, 1671.3, 929.2]",
+            "frame 1454 bbox [161.3, 125.8, 1520.4, 1050.7]"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Person track 119 enters the scene near the accident and follows the vehicle's path, remaining upright throughout.",
+          "evidence": [
+            "frame 756 first appearance",
+            "frame 1372 final bbox",
+            "frame 1186 conf 0.751 upright pose"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "A second person (track 121) appears later on the right side of the scene.",
+          "evidence": [
+            "frame 1228 first appearance bbox [267.3, 459.2, 467.0, 1034.6]"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "A third accident track (127) appears late in the sequence at frame 1904.",
+          "evidence": [
+            "frame 1904 bbox [379.7, 324.3, 1438.9, 1043.5]"
+          ],
+          "confidence": 0.6
+        },
+        {
+          "claim": "Crowd density remains stable with a maximum of 3 people visible at any time.",
+          "evidence": [
+            "crowd people_max: 3",
+            "people_start: 1.0",
+            "people_end: 1.0",
+            "trend: stable"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "strong",
+      "persistence": "accident in 572 of 572 frames from 582 to 1978",
+      "best_frames": [
+        "event 8246",
+        "event 8240",
+        "event 8237",
+        "event 8231",
+        "event 8225",
+        "event 8228"
+      ],
+      "findings": [
+        {
+          "claim": "Accident class detected across the entire incident duration",
+          "evidence": [
+            "event 8222 (frame 574)",
+            "event 8246 (frame 630)",
+            "event 8240 (frame 614)",
+            "event 8237 (frame 608)",
+            "event 8231 (frame 594)",
+            "event 8225 (frame 582)"
+          ],
+          "confidence": 0.911
+        },
+        {
+          "claim": "Person class present throughout incident",
+          "evidence": [
+            "event 8222 (frame 574) person bbox visible in track 100",
+            "event 8246 (frame 630) person bbox visible in track 100",
+            "event 8240 (frame 614) person bbox visible in track 100"
+          ],
+          "confidence": 0.905
+        }
+      ],
+      "gaps": [
+        "No person detections after frame 1978 (end of clip)",
+        "Low-confidence accident detections (conf < 0.5) appear in frames 1914, 1936, 1978 with track_id 127, suggesting possible track switch or occlusion",
+        "bbox sizes grow large (e.g. frame 8836: [430.9, 148.3, 1800.7, 1016.6]) indicating possible tracking drift or wide-angle view"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is high for accident type",
+        "Evidence shows 572 accident detections with peak confidence 0.911",
+        "258 person detections present in the scene",
+        "Policy escalation triggered by multiple vehicles and persons on road",
+        "Historical precedent: similar accidents (id 54, 36) classified as low severity but with lower peak confidence (0.707, 0.84)",
+        "8 evidence frames captured over 1396 frame duration"
+      ],
+      "findings": [
+        {
+          "claim": "Accident event detected in video source accident_2.webm",
+          "evidence": [
+            "event 55, first_frame 582, last_frame 1978",
+            "572 accident class detections with max_conf 0.911",
+            "258 person class detections with max_conf 0.905",
+            "8 evidence frames captured",
+            "1396 frames open duration"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Policy severity escalated to high due to multiple vehicles and persons on road",
+          "evidence": [
+            "policy escalate_if: 'multiple vehicles involved'",
+            "policy escalate_if: 'person on the road'",
+            "572 accident detections imply multiple vehicles",
+            "258 person detections imply persons on road"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Historical accidents had lower severity despite similar classification",
+          "evidence": [
+            "past incident id 54: severity low, peak_conf 0.707",
+            "past incident id 36: severity low, peak_conf 0.84",
+            "current incident peak_conf 0.911 exceeds historical values"
+          ],
+          "confidence": 0.7
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.92,
+    "reasons": [
+      "Vehicle overturned and visible in all three frames (event 8246, 8240, 8237)",
+      "Severe crash damage consistent with an accident",
+      "Accident class detected across 10 persistent frames (ratio 1.0, window 10)",
+      "VLM confirms overturned vehicle with severe damage"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 8246 frame 630",
+      "event 8240 frame 614",
+      "event 8237 frame 608"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA vehicle accident was confirmed in parking lot footage (accident_2.webm) spanning frames 582\u20131978, where a car (track 100) slides and deforms toward the lower-left corner while two persons (tracks 119 and 121) follow on foot. Verification confirmed an overturned vehicle with severe damage across multiple frames, and the final decision classified the incident as **high severity** due to the high detection count, persistent evidence, and policy escalation for multiple vehicles and persons on the road.\n\n### Timeline\n- **frame 574**: Accident track 100 appears at bbox [715.0, 544.4, 1063.8, 740.2] (conf 0.512).\n- **frame 630/614/608/594/582**: Accident class detected (events 8222/8246/8240/8237/8231).\n- **frame 756**: Person track 119 first appears near the car.\n- **frame 888/942/1022/1060/1186**: Person 119 follows the vehicle's path, remaining upright.\n- **frame 1228**: Person track 121 appears on the right side.\n- **frame 1904**: A second accident track (127) appears late in the sequence.\n- **frame 1978**: End of clip; person track 147 appears.\n- **event 8246/8240/8237 (frame 630/614/608)**: Verification frames showing overturned vehicle.\n\n### Evidence\n- **Accident persistence**: Detected in 572 of 572 frames from 582 to 1978; peak confidence 0.911 (event 8246, 8240, 8237).\n- **Person presence**: 258 person detections throughout; person track 119 remains upright from frame 756 to 1372; person track 121 appears at frame 1228.\n- **Verification verdict**: CONFIRMED (confidence 0.92) \u2014 vehicle overturned and visible in all three verification frames (event 8246, 8240, 8237); severe crash damage consistent with an accident; accident class detected across 10 persistent frames (ratio 1.0, window 10).\n- **Gaps**: No detections after frame 1978; low-confidence accident detections (conf < 0.5) in frames 1914, 1936, 1978 with track_id 127; bbox sizes grow large (e.g., frame 8836) indicating possible tracking drift.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.92 (verification confirmed) / 0.85 (risk assessment)\n- **Main uncertainty**: Possible tracking drift or occlusion at the end of the clip (frames near 1978 show low-confidence accident detections and a third track 127); however, the core accident event is well-supported by persistent high-confidence detections and VLM verification.\n\n### Actions taken\n- **Alert raised**: High severity accident confirmed: overturned vehicle with severe damage in parking lot\n- **Recommended actions**: Call ambulance (108) and traffic police (103); warn approaching traffic; check for fire or fuel leak\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification\n- **Disagreement**: Risk team initially cited policy defaults and historical incidents (ids 54, 36) classified as low severity with lower peak confidence (0.707, 0.84), while verification confirmed the accident with high confidence (0.92) and the evidence team emphasized 572/572 frame persistence. Resolution: The orchestrator weighted the verification confirmation (CONFIRMED, 0.92) alongside the high detection count (572 accident detections, 258 person detections) and policy escalation triggers, resulting in a final severity of **high** despite the historical low-severity precedents.",
+  "incident_id": 55,
+  "incident_type": "accident",
+  "mode": "fixed",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 98.1,
+    "llm_calls": 8,
+    "vlm_calls": 3,
+    "prompt_tokens": 39626,
+    "completion_tokens": 8333,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 14,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #55: accident on accident_2.webm (peak conf 0.91)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a accident incident (peak confidence 0.91). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity is high for accident type; Evidence shows 572 accident detections with peak confidence 0.911"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "accident in 572 of 572 frames from 582 to 1978"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.92): Vehicle overturned and visible in all three frames (event 8246, 8240, 8237); Severe crash damage consistent with an accident"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A vehicle accident unfolds over a 1400-frame span in a parking lot. Initially a car (track 100) is detected in the middle of the lot, then slides and expands its bounding box as it moves toward the lo"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - High severity accident confirmed: overturned vehicle with severe damage in parking lot"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] High severity accident confirmed: overturned vehicle with severe damage in parking lot"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

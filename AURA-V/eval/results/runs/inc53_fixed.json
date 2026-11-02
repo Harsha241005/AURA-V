@@ -1,0 +1,277 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Monitor the scene for any change in behavior",
+    "Log the incident as resolved"
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "security",
+    "actions": [
+      "Monitor the scene for any change in behavior",
+      "Log the incident as resolved"
+    ],
+    "alert_text": "Knife incident refuted: person handling knife as evidence, not threatening",
+    "rationale": "Verification refuted the incident with 0.95 confidence. Person wearing protective suit and holding evidence bag; knife appears to be evidence being collected, not used as a weapon. No threat detected.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A person (track 110) carries a knife (track 74) throughout the video, with the knife's position shifting from upper-left toward the lower-right of the frame as time progresses. The person remains standing and the knife is visible in every frame from 66 to 88, but no contact, threat, or additional persons are detected.",
+      "timeline": [
+        "frame 66: knife and person first detected together; knife bbox [440.2, 298.1, 733.9, 718.2], person bbox [123.0, 2.9, 1119.5, 717.3]",
+        "frame 68: knife bbox [430.3, 260.7, 750.1, 719.5], person bbox [96.8, 2.8, 1096.8, 716.1]",
+        "frame 70: knife bbox [403.0, 204.4, 732.6, 677.3], person bbox [96.8, 2.8, 1096.8, 716.1]",
+        "frame 72: knife bbox [371.7, 154.3, 698.2, 619.4], person bbox [78.6, 1.0, 1086.5, 716.8]",
+        "frame 76: knife bbox [369.1, 60.4, 668.7, 477.2], person bbox [70.5, 1.7, 1081.2, 714.6]",
+        "frame 78: knife bbox [327.1, 27.1, 624.6, 421.6], person bbox [70.5, 1.7, 1081.2, 714.6]",
+        "frame 80: knife bbox [365.7, 12.6, 646.7, 375.2], person bbox [60.1, 2.9, 1076.9, 714.6]",
+        "frame 84: knife bbox [382.6, 11.1, 655.2, 339.2], person bbox [53.9, 4.3, 1074.7, 714.4]",
+        "frame 86: knife bbox [337.3, 1.0, 629.6, 332.7], person bbox [53.9, 4.3, 1074.7, 714.4]",
+        "frame 88: knife bbox [369.2, 0.0, 659.3, 320.3], person bbox [51.8, 3.0, 1075.0, 713.7]"
+      ],
+      "findings": [
+        {
+          "claim": "Knife track 74 and person track 110 are present in every frame from 66 to 88.",
+          "evidence": [
+            "event 7996",
+            "event 7998",
+            "event 8000",
+            "event 8002",
+            "event 8008",
+            "event 8012",
+            "event 8016",
+            "event 8022",
+            "event 8026",
+            "event 8030"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "The knife's x-center shifts leftward and its y-center shifts upward over time, moving from upper-left to lower-right relative to the frame.",
+          "evidence": [
+            "event 7996",
+            "event 8030"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No other classes (e.g. gun, fall, crowd) are detected at any frame.",
+          "evidence": [
+            "events 7996-8031"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "knife in 10 of last 10 frames (window 66-88)",
+      "best_frames": [
+        "event 8002",
+        "event 8012",
+        "event 8022"
+      ],
+      "findings": [
+        {
+          "claim": "knife detected across the entire 16-frame incident window",
+          "evidence": [
+            "event 7996 (frame 66, conf 0.567)",
+            "event 8030 (frame 88, conf 0.616)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "single tracked object (track_id 74) consistent with a knife",
+          "evidence": [
+            "track spans frames 66 to 88, 10 points, avg speed 20.49 px/frame"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "person also present in all 10 knife frames (max_conf 0.926)",
+          "evidence": [
+            "person class seen alongside knife in every tracked frame"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "gaps": [
+        "no person bounding boxes provided in events to confirm proximity",
+        "confidence of knife detections ranges 0.484\u20130.664, below the 0.7 strong-evidence threshold"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.8,
+      "factors": [
+        "Policy default severity is high for knife incidents",
+        "Knife detected in video source knife_2.mp4 with 10 detections and max confidence 0.664",
+        "Person detected with max confidence 0.926, indicating a person is present near the knife",
+        "Past incident 53 with same source and similar peak_conf (0.664) was rated low, but policy default overrides this for knife type",
+        "Evidence frames 72-88 show 16 frames open with 3 evidence frames, providing moderate temporal coverage"
+      ],
+      "findings": [
+        {
+          "claim": "Knife detected in camera view",
+          "evidence": [
+            "event 53",
+            "frames 72-88",
+            "knife detections n=10",
+            "max_conf 0.664"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Person present in the scene",
+          "evidence": [
+            "event 53",
+            "person detections n=10",
+            "max_conf 0.926"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Incident severity should be high per policy",
+          "evidence": [
+            "policy default_severity: high",
+            "knife type classification"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "reasons": [
+      "Person wearing a white protective suit and gloves, similar to a forensic investigator or hazmat worker",
+      "Person holding a clear plastic evidence bag in the other hand",
+      "Context indicates normal work use (evidence collection) rather than a threatening situation",
+      "Knife appears to be evidence being handled, not used as a weapon"
+    ],
+    "alternative_explanation": "Normal evidence collection activity in a forensic/hazmat context",
+    "evidence": [
+      "event 8012 frame 78",
+      "event 8022 frame 84",
+      "event 8002 frame 72"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA knife was detected in video source knife_2.mp4 across frames 66\u201388, initially triggering a high-severity alert due to policy defaults. However, verification confirmed the person was a forensic investigator in protective gear handling the knife as evidence, refuting the threat. The incident was resolved with no alert.\n\n### Timeline\n- frame 66: knife and person first detected together (event 7996)\n- frame 68: knife bbox shifts [430.3, 260.7, 750.1, 719.5] (event 7998)\n- frame 70: knife bbox [403.0, 204.4, 732.6, 677.3] (event 8000)\n- frame 72: knife bbox [371.7, 154.3, 698.2, 619.4] (event 8002)\n- frame 76: knife bbox [369.1, 60.4, 668.7, 477.2] (event 8008)\n- frame 78: knife bbox [327.1, 27.1, 624.6, 421.6] (event 8012)\n- frame 80: knife bbox [365.7, 12.6, 646.7, 375.2] (event 8016)\n- frame 84: knife bbox [382.6, 11.1, 655.2, 339.2] (event 8022)\n- frame 86: knife bbox [337.3, 1.0, 629.6, 332.7] (event 8026)\n- frame 88: knife bbox [369.2, 0.0, 659.3, 320.3] (event 8030)\n\n### Evidence\n- Knife track 74 and person track 110 present in every frame from 66 to 88 (events 7996, 7998, 8000, 8002, 8008, 8012, 8016, 8022, 8026, 8030) [analysis finding, confidence 1.0].\n- Knife detected across the entire 16-frame incident window; evidence frames 72\u201388 show 16 frames open with 3 evidence frames (events 8002, 8012, 8022) [evidence finding, confidence 0.85].\n- Person also present in all 10 knife frames, max_conf 0.926 [evidence finding, confidence 0.75].\n- Verification refuted the incident with 0.95 confidence: person wearing a white protective suit and gloves, holding a clear plastic evidence bag; knife appears to be evidence being collected, not used as a weapon [verification verdict, confidence 0.95].\n- No other classes (gun, fall, crowd) detected at any frame [analysis finding, confidence 1.0].\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification verdict refuted with 0.95 confidence)\n- **Main uncertainty**: Whether the knife was being used as a weapon versus handled as evidence; resolved by verification's contextual analysis of protective gear and evidence bag handling.\n\n### Actions taken\n- Alert raised: initial high severity per policy default for knife type.\n- Recommended actions: Monitor the scene for any change in behavior; Log the incident as resolved.\n- Final decision: alert_level none; incident refuted.\n\n### Team\n- **analysis**: Tracked knife (track 74) and person (track 110) throughout the incident window; confirmed persistent presence and positional shift.\n- **evidence**: Noted knife in 10 of last 10 frames (window 66\u201388); identified moderate persistence but confidence below 0.7 strong-evidence threshold.\n- **risk**: Initially assigned high severity based on policy default for knife incidents and max_conf 0.664; later factored in verification refutation.\n- **verification**: Refuted the incident with 0.95 confidence, providing the alternative explanation of normal evidence collection activity, which resolved the team's disagreement.\n- **Disagreement**: Risk team upheld high severity per policy; verification team refuted the threat. Resolution: verification's 0.95-confidence refutation overrode the policy default, resulting in a final low severity and no alert.",
+  "incident_id": 53,
+  "incident_type": "knife",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 44.7,
+    "llm_calls": 6,
+    "vlm_calls": 2,
+    "prompt_tokens": 17500,
+    "completion_tokens": 4328,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 16,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #53: knife on knife_2.mp4 (peak conf 0.66)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a knife incident (peak confidence 0.66). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.8): Policy default severity is high for knife incidents; Knife detected in video source knife_2.mp4 with 10 detections and max confidence 0.664"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "knife in 10 of last 10 frames (window 66-88)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): Person wearing a white protective suit and gloves, similar to a forensic investigator or hazmat worker; Person holding a clear plastic evidence bag in the other hand"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A person (track 110) carries a knife (track 74) throughout the video, with the knife's position shifting from upper-left toward the lower-right of the frame as time progresses. The person remains stan"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Knife incident refuted: person handling knife as evidence, not threatening"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

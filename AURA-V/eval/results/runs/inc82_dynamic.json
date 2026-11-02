@@ -1,0 +1,229 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "fire-safety",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "High severity fire confirmed in smoke_3.webm - uncontrolled fire engulfing metal structure with thick smoke",
+    "rationale": "Verification confirmed the fire incident with high confidence (0.92). Fire detected with smoke across 74 frames (8-82), peak confidence 0.788 exceeds 0.6 threshold. No people detected near fire prevents escalation. Policy default severity is high for fire incidents persisting >5s.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fire in 18 of last 82 frames (22%); smoke in 6 of last 82 frames (7%)",
+      "best_frames": [
+        "event 16518 (frame 32, fire conf 0.785)",
+        "event 16539 (frame 82, smoke conf 0.788)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire was consistently detected from frame 12 to frame 46 with a single track (track_id 892) across 35 frames.",
+          "evidence": [
+            "event 16491 (frame 12)",
+            "event 16518 (frame 32)",
+            "event 16538 (frame 46)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Smoke was detected in 6 frames (20, 26, 32, 44, 46, 82) with varying confidence; no single smoke track persisted across the window.",
+          "evidence": [
+            "event 16501 (frame 20)",
+            "event 16511 (frame 26)",
+            "event 16518 (frame 32)",
+            "event 16535 (frame 44)",
+            "event 16538 (frame 46)",
+            "event 16539 (frame 82)"
+          ],
+          "confidence": 0.55
+        },
+        {
+          "claim": "Object tracking for fire (track_id 892) showed stable position (avg cx drift 1 px, avg cy drift 7 px) and consistent size (w ~121-126, h ~221-240) over 17 tracked frames.",
+          "evidence": [
+            "track points frame 12 to frame 46"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No smoke detections between frame 46 and frame 82 (36-frame gap).",
+        "Fire confidence dropped below 0.5 at frames 18 (0.375) and 46 (0.494).",
+        "A second fire track (track_id 893) appeared at frame 40 with lower persistence (1 frame only)."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Fire detected with smoke (classes_seen: [fire, smoke])",
+        "Peak confidence 0.788 exceeds the 0.6 threshold for reliable detection",
+        "Fire persists across 74 frames (8 to 82)",
+        "Historical precedent: incident 82 previously classified as high severity with similar peak_conf 0.788",
+        "No people detected in crowd data (people_max: 0, trend: no people detected) - this prevents escalation per policy"
+      ],
+      "findings": [
+        {
+          "claim": "Fire incident detected in smoke_3.webm",
+          "evidence": [
+            "event 82",
+            "frames 8-82",
+            "peak_conf 0.788"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Fire detected with smoke",
+          "evidence": [
+            "classes_seen: [fire, smoke]",
+            "detections_by_class: fire n=18 max_conf=0.785, smoke n=47 max_conf=0.788"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "No people detected near the fire",
+          "evidence": [
+            "crowd: people_max=0, people_start=0, people_end=0, trend=no people detected"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.92,
+    "reasons": [
+      "Multiple frames (event 16518, 16524, 16539) show bright orange flames and thick black smoke from a metal structure",
+      "Fire class detected 18 times with max confidence 0.785 across 74 frames of persistence",
+      "VLM explicitly identifies uncontrolled industrial fire engulfing a metal tower near storage tanks",
+      "Persistence shows fire present in 8/10 window frames with consistent detection across time"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 16518 frame 32",
+      "event 16524 frame 38",
+      "event 16539 frame 82"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA confirmed high-severity fire incident was identified in video `smoke_3.webm` spanning frames 8 to 82, featuring an uncontrolled fire engulfing a metal structure with thick smoke. The verification agent confirmed the detection with 0.92 confidence, and the team decided on a high alert level due to the fire's persistence (74 frames), the presence of smoke, and the absence of detected people preventing further escalation.\n\n### Timeline\n- Frame 8: Fire incident begins in `smoke_3.webm`.\n- Frame 12: First fire detection event (event 16491).\n- Frame 32: Prominent fire detection (event 16518, conf 0.785).\n- Frame 38: Additional fire confirmation (event 16524).\n- Frame 46: Fire detection with confidence 0.494; second fire track (track_id 893) appears briefly.\n- Frame 82: Final frame; smoke detection (event 16539, conf 0.788).\n- Verification confirms the incident based on multiple frame analysis.\n\n### Evidence\n- Fire was detected 18 times with maximum confidence 0.785 across 74 frames of persistence (frames 8\u201382) [event 82, frames 8-82, peak_conf 0.788].\n- Smoke was detected in 6 frames (20, 26, 32, 44, 46, 82) with varying confidence; no single smoke track persisted across the window [event 16501 (frame 20), event 16511 (frame 26), event 16518 (frame 32), event 16535 (frame 44), event 16538 (frame 46), event 16539 (frame 82)].\n- Object tracking for fire (track_id 892) showed stable position (avg cx drift 1 px, avg cy drift 7 px) and consistent size over 17 tracked frames [track points frame 12 to frame 46].\n- Verification verdict: confirmed (confidence 0.92) with reasons including multiple frames showing bright orange flames and thick black smoke from a metal structure, and fire class detected 18 times with consistent persistence [event 16518, 16524, 16539].\n- Gaps: No smoke detections between frame 46 and frame 82 (36-frame gap); fire confidence dropped below 0.5 at frames 18 and 46.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.92\n- **Main uncertainty**: The 36-frame gap in smoke detections between frames 46 and 82, and the drop in fire confidence below 0.5 at certain frames, could indicate a fading fire or detection variability, which might affect the \"uncontrolled\" classification if the fire was extinguishing.\n\n### Actions taken\n- Alert raised: high severity fire confirmed.\n- Recommended actions: Trigger fire alarm for the zone, Notify fire services (101), Start evacuation of nearby people, Keep camera on the area for spread.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement/Resolution**: The risk agent initially assessed severity as high based on policy defaults and the presence of fire with smoke. The verification agent provided an independent re-check, confirming the fire as real with 0.92 confidence, which solidified the high severity decision. No significant conflict was reported; the verification confidence supported the risk assessment.",
+  "incident_id": 82,
+  "incident_type": "fire",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 57.8,
+    "llm_calls": 7,
+    "vlm_calls": 2,
+    "prompt_tokens": 13629,
+    "completion_tokens": 3748,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 12,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #82: fire on smoke_3.webm (peak conf 0.79)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. This incident involves a confirmed fire with smoke detected across 74 frames. The evidence agent should verify detection persistence and collect key frames. The risk agent should assess severity against the safety policy and crowd data. The verification agent is essential because fire detectors can produce false alarms (e.g., fireplace vs. structural fire) and the peak confidence of 0.788 is moderate, warranting independent re-check."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames contain the most persistent fire and smoke detections, and how consistently was the object tracked over the 74-frame window?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the estimated severity using the safety policy, crowd size, and any past incident data for this event?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.79). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity is high for fire incidents; Fire detected with smoke (classes_seen: [fire, smoke])"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 18 of last 82 frames (22%); smoke in 6 of last 82 frames (7%)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.92): Multiple frames (event 16518, 16524, 16539) show bright orange flames and thick black smoke from a metal structure; Fire class detected 18 times with max confidence 0.785 across 74 frames of persistence"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - High severity fire confirmed in smoke_3.webm - uncontrolled fire engulfing metal structure with thick smoke"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] High severity fire confirmed in smoke_3.webm - uncontrolled fire engulfing metal structure with thick smoke"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

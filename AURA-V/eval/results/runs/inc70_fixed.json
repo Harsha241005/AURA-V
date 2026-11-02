@@ -1,0 +1,285 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send nearest staff to the person",
+    "Call medical help (108) if the person does not get up",
+    "Do not move the person if a head or spine injury is suspected"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "medical",
+    "actions": [
+      "Send nearest staff to the person",
+      "Call medical help (108) if the person does not get up",
+      "Do not move the person if a head or spine injury is suspected"
+    ],
+    "alert_text": "Fall confirmed at skate park - person lying on ground, requires assistance",
+    "rationale": "Verification confirmed a fall with person on ground (>10s duration). Policy default severity medium triggered. Person stays down >10s and no one helps, meeting escalate_if criteria.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A single person falls on a skate park surface and remains on the ground for the duration of the clip, with pose-down detections persisting while the person track continues to move slightly across frames.",
+      "timeline": [
+        "frame 238: pose_down detection (track 276) appears at bbox [357.1, 1223.8, 1228.7, 1862.3] with confidence 0.0.",
+        "frame 244: person detection (track 276) at bbox [668.3, 1193.7, 1551.2, 1825.1] conf 0.565; the track is now standing/ upright.",
+        "frame 252: person detection (track 276) at bbox [967.0, 1187.1, 1968.0, 1863.1] conf 0.821; person is upright and moving rightward.",
+        "frame 260: pose_down detection (track 276) at bbox [1131.1, 1207.0, 2189.0, 1894.1] conf 0.0; person is back on the ground.",
+        "frame 268: pose_down detection (track 276) at bbox [1208.5, 1184.8, 2293.6, 1879.3] conf 0.0; person remains down.",
+        "frame 274: person detection (track 276) at bbox [1219.9, 1176.6, 2314.7, 1878.7] conf 0.863; person is up again, continuing rightward.",
+        "frame 282: pose_down detection (track 276) at bbox [1246.6, 1173.8, 2355.2, 1886.5] conf 0.0; person falls again.",
+        "frame 290: pose_down detection (track 276) at bbox [1287.2, 1164.9, 2414.7, 1883.2] conf 0.0; person stays down through frame 398.",
+        "frame 330: fall detection (track 838) at bbox [1119.1, 1122.3, 2515.1, 2066.7] conf 0.568; a second fall event is detected with a separate track.",
+        "frame 340: fall detection (track 838) at bbox [1139.9, 1125.8, 2548.6, 2073.0] conf 0.471; second fall track continues.",
+        "frame 404: final person detection (track 276) at bbox [1207.0, 1145.0, 2495.4, 1967.6] conf 0.866; person track ends standing."
+      ],
+      "findings": [
+        {
+          "claim": "Person track 276 alternates between upright and pose_down states multiple times between frames 238 and 398.",
+          "evidence": [
+            "frame 238 pose_down",
+            "frame 244 person upright",
+            "frame 260 pose_down",
+            "frame 274 person upright",
+            "frame 282 pose_down",
+            "frame 290 pose_down",
+            "frame 330 fall (track 838)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "A second fall event is detected on a separate track (838) starting around frame 330.",
+          "evidence": [
+            "frame 330 fall conf 0.568 track 838",
+            "frame 340 fall conf 0.471 track 838"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "The person on track 276 ends the clip in a standing position.",
+          "evidence": [
+            "frame 404 person detection conf 0.866 track 276"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fall in 11 of last 11 frames (frames 322-342)",
+      "best_frames": [
+        "event 13895",
+        "event 13913",
+        "event 13916"
+      ],
+      "findings": [
+        {
+          "claim": "Person fell and remained on the ground",
+          "evidence": [
+            "event 13895 (frame 322, conf 0.407)",
+            "event 13913 (frame 334, conf 0.648)",
+            "event 13916 (frame 336, conf 0.604)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Track 838 shows sustained ground presence",
+          "evidence": [
+            "11 fall detections from frame 322 to 342",
+            "avg_speed_px_per_frame 5.22 indicating minimal movement"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Initial frames (244-274) show pose_down with 0.0 confidence, likely annotation artifacts",
+          "evidence": [
+            "events 13807-13837, all cls pose_down conf 0.0"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "gaps": [
+        "No person visible in frames 386-404 (last 10 frames) despite persistence window of 10; person may have left frame or been occluded",
+        "Confidence of fall detections ranges 0.407-0.648, below typical 0.7 threshold for strong evidence"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.8,
+      "factors": [
+        "Policy default severity is medium",
+        "Fall detected with peak confidence 0.648 over 160 frames",
+        "Person stays down > 10s (max_down_frames 45)",
+        "Crowd stable with only 1 person present",
+        "No elderly or alone indicators visible"
+      ],
+      "findings": [
+        {
+          "claim": "Fall detected in fall_1.mp4",
+          "evidence": [
+            "event 70",
+            "frames 244-404"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Person stays down for extended duration",
+          "evidence": [
+            "max_down_frames 45"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Crowd trend stable, only 1 person present",
+          "evidence": [
+            "crowd: people_max 1, people_start 1.0, people_end 1.0"
+          ]
+        },
+        {
+          "claim": "Peak detection confidence 0.648",
+          "evidence": [
+            "peak_conf 0.648"
+          ]
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.85,
+    "reasons": [
+      "VLM model explicitly states a person has fallen and is lying on the ground at a skate park with a skateboard nearby, suggesting they fell while skating.",
+      "Multiple pose_down events detected (event 13807 frame 244, event 13813 frame 250, event 13819 frame 256) with consistent presence across frames 244-262.",
+      "The detector's peak confidence of 0.648 and 8 evidence frames support the detection.",
+      "The person is not sitting or lying down on purpose (no bed/sofa visible) and no one is helping them, consistent with a genuine fall."
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 13807",
+      "event 13813",
+      "event 13819"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA person fell and remained on the ground at a skate park across camera feed fall_1.mp4, with the fall persisting for over 10 seconds. The incident was verified by the VLM model and confirmed as a real fall, resulting in a medium severity alert for medical assistance.\n\n### Timeline\n- frame 238: pose_down detection (track 276) appears.\n- frame 244: person detection (track 276) at bbox [668.3, 1193.7, 1551.2, 1825.1] conf 0.565; track is standing/ upright.\n- frame 252: person detection (track 276) at bbox [967.0, 1187.1, 1968.0, 1863.1] conf 0.821; person is upright and moving rightward.\n- frame 260: pose_down detection (track 276) at bbox [1131.1, 1207.0, 2189.0, 1894.1] conf 0.0; person is back on the ground.\n- frame 268: pose_down detection (track 276) at bbox [1208.5, 1184.8, 2293.6, 1879.3] conf 0.0; person remains down.\n- frame 274: person detection (track 276) at bbox [1219.9, 1176.6, 2314.7, 1878.7] conf 0.863; person is up again, continuing rightward.\n- frame 282: pose_down detection (track 276) at bbox [1246.6, 1173.8, 2355.2, 1886.5] conf 0.0; person falls again.\n- frame 290: pose_down detection (track 276) at bbox [1287.2, 1164.9, 2414.7, 1883.2] conf 0.0; person stays down through frame 398.\n- frame 330: fall detection (track 838) at bbox [1119.1, 1122.3, 2515.1, 2066.7] conf 0.568; a second fall event is detected with a separate track.\n- frame 340: fall detection (track 838) at bbox [1139.9, 1125.8, 2548.6, 2073.0] conf 0.471; second fall track continues.\n- frame 404: final person detection (track 276) at bbox [1207.0, 1145.0, 2495.4, 1967.6] conf 0.866; person track ends standing.\n\n### Evidence\n- Fall detection confirmed across 11 of the last 11 frames (frames 322-342) with persistent pose_down events; evidence frames include event 13895 (frame 322, conf 0.407), event 13913 (frame 334, conf 0.648), and event 13916 (frame 336, conf 0.604).\n- Track 838 shows sustained ground presence with 11 fall detections from frame 322 to 342, indicating minimal movement (avg_speed_px_per_frame 5.22).\n- Initial frames (244-274) show pose_down with 0.0 confidence, likely annotation artifacts; events 13807-13837 all have cls pose_down conf 0.0.\n- The VLM model explicitly states a person has fallen and is lying on the ground at a skate park with a skateboard nearby, suggesting they fell while skating; multiple pose_down events detected (event 13807 frame 244, event 13813 frame 250, event 13819 frame 256) with consistent presence across frames 244-262.\n- Peak detection confidence is 0.648 over 160 frames; confidence of fall detections ranges 0.407-0.648, below typical 0.7 threshold for strong evidence.\n- Person track 276 alternates between upright and pose_down states multiple times between frames 238 and 398; a second fall event is detected on a separate track (838) starting around frame 330.\n- The person on track 276 ends the clip in a standing position at frame 404.\n\n### Assessment\n- **Severity**: medium\n- **Confidence**: 0.85\n- **Main uncertainty**: The initial pose_down detections have 0.0 confidence, likely annotation artifacts; the person may have left the frame or been occluded in the last 10 frames (386-404) despite the persistence window of 10; fall confidence is below the typical 0.7 threshold.\n\n### Actions taken\n- Alert raised: medium - \"Fall confirmed at skate park - person lying on ground, requires assistance\"\n- Recommended actions: Send nearest staff to the person; Call medical help (108) if the person does not get up; Do not move the person if a head or spine injury is suspected.\n\n### Team\n- Agents involved: analysis, evidence, risk, verification.\n- Disagreement: The analysis team noted that the person track 276 alternates between upright and pose_down states multiple times and ends standing, while the evidence and verification teams confirmed a persistent fall with person on ground >10s duration. Resolution: The verification verdict of \"confirmed\" overrode the initial annotation artifacts concern, and the medium severity was maintained based on the sustained fall duration and policy default, with the final decision acknowledging the person's eventual standing at the clip end but prioritizing the extended ground presence for medical response.",
+  "incident_id": 70,
+  "incident_type": "fall",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 85.2,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 44789,
+    "completion_tokens": 5848,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 14,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #70: fall on fall_1.mp4 (peak conf 0.65)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fall incident (peak confidence 0.65). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.8): Policy default severity is medium; Fall detected with peak confidence 0.648 over 160 frames"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fall in 11 of last 11 frames (frames 322-342)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.85): VLM model explicitly states a person has fallen and is lying on the ground at a skate park with a skateboard nearby, suggesting they fell while skating.; Multiple pose_down events detected (event 13807 frame 244, event 13813 frame 250, event 13819 frame 256) with consistent presence across frames 244-262."
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A single person falls on a skate park surface and remains on the ground for the duration of the clip, with pose-down detections persisting while the person track continues to move slightly across fram"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Fall confirmed at skate park - person lying on ground, requires assistance"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Fall confirmed at skate park - person lying on ground, requires assistance"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

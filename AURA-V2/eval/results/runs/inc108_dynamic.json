@@ -1,0 +1,226 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "medical",
+    "actions": [],
+    "alert_text": "Verification refuted fall incident; person crouching/squatting with knife, no emergency",
+    "rationale": "Verification verdict 'refuted' with 0.95 confidence. Person is crouching/squatting with knees bent and body supported by legs, not lying on ground as required for a fall. Person is holding a knife. VLM clearly identifies this as a harmless alternative explanation (crouching/squatting while holding a knife).",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "pose_down in 10 of last 13 frames (frames 42-72)",
+      "best_frames": [
+        "event 20466 (frame 60)",
+        "event 20472 (frame 66)"
+      ],
+      "findings": [
+        {
+          "claim": "pose_down class detected across the event duration",
+          "evidence": [
+            "event 20466 (frame 60, conf 0.922)",
+            "event 20472 (frame 66, conf 0.922)",
+            "event 20460 (frame 54, conf 0.894)",
+            "event 20454 (frame 48, conf 0.893)",
+            "event 20448 (frame 42, conf 0.766)"
+          ],
+          "confidence": 0.92
+        },
+        {
+          "claim": "person consistently present with pose_down",
+          "evidence": [
+            "person class seen in all 10 pose_down frames",
+            "max person conf 0.872"
+          ],
+          "confidence": 0.87
+        }
+      ],
+      "gaps": [
+        "no pose_down detections between frames 30-41 (event starts at frame 30, first detection at frame 42)",
+        "pose_down confidence drops to 0.766 at frame 42, the event boundary"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.8,
+      "factors": [
+        "Default severity for fall events is medium",
+        "Peak confidence 0.872 exceeds the 0.648 threshold from past incident 70",
+        "10-person crowd with stable trend does not trigger escalation rules (no one stays down >10s, no one elderly/alone observed)",
+        "Evidence frames 3 detected within 12-frame window, indicating brief fall event"
+      ],
+      "findings": [
+        {
+          "claim": "Fall detected with 10 people present",
+          "evidence": [
+            "event 108",
+            "frames 30-42",
+            "pose_down class detections"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Crowd size stable at 1 person effective, no escalation triggers met",
+          "evidence": [
+            "crowd trend: stable",
+            "people_max: 1",
+            "no prolonged down-time observed in 13-frame window"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Person is crouching/squatting with knees bent and body supported by legs, not lying on ground as required for a fall",
+      "Person is holding a knife in one hand",
+      "Vision-language model clearly identifies the posture as crouching/squatting, not a fall",
+      "High confidence in harmless alternative explanation"
+    ],
+    "alternative_explanation": "Person crouching/squatting while holding a knife, not lying on the ground",
+    "evidence": [
+      "event 20466",
+      "frame 60",
+      "event 20472",
+      "frame 66",
+      "event 20460",
+      "frame 54"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fall detection was triggered on knife_2.mp4 (frames 30\u201342) with 10 people present and peak confidence 0.872, but verification refuted the incident. The person was found crouching/squatting while holding a knife, not lying on the ground, resulting in a final severity of low and no alert.\n\n### Timeline\n- Frame 30: Event starts (fall detection triggered).\n- Frame 42: First pose_down detection (confidence 0.766).\n- Frames 42\u201372: pose_down persists in 10 of last 13 frames.\n- Frame 60: Clearest pose_down detection (event 20466, conf 0.922).\n- Frame 66: Second clear pose_down detection (event 20472, conf 0.922).\n- Verification refuted the fall, identifying posture as crouching/squatting with a knife.\n\n### Evidence\n- pose_down class detected across the event duration: events 20466 (frame 60, conf 0.922), 20472 (frame 66, conf 0.922), 20460 (frame 54, conf 0.894), 20454 (frame 48, conf 0.893), 20448 (frame 42, conf 0.766) [evidence].\n- person consistently present with pose_down in all 10 pose_down frames, max person conf 0.872 [evidence].\n- Gaps: no pose_down detections between frames 30\u201341; confidence drops to 0.766 at frame 42, the event boundary [evidence].\n- Verification verdict: refuted with 0.95 confidence. Person is crouching/squatting with knees bent and body supported by legs, not lying on ground as required for a fall. Person is holding a knife [verification].\n- Vision-language model clearly identifies the posture as crouching/squatting, not a fall [verification].\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification refuted with 0.95 confidence)\n- **Main uncertainty**: Whether the crouching/squatting posture could transition to a lying fall in later frames, though the VLM model and verification confidence strongly indicate a harmless alternative.\n\n### Actions taken\n- Alert raised: medium severity initially, then lowered to none after verification.\n- Recommended actions: none; incident closed as no emergency.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: risk agent assessed severity as medium based on fall detection and crowd context; verification agent refuted the fall, identifying crouching/squatting with a knife.\n- **Resolution**: orchestrator overruled the medium alert via guardrail, recruited verification over A2A, and the final decision was set to low severity with no alert, aligning with the verification verdict.\n\n### Reality check\n34 automatic checks against the incident data and decision rules: **2 issue(s)**, 0 correction(s).\n- **risk** (number): \"Peak confidence 0.872\" - peak confidence is 0.000\n- **risk** (citation): \"event 108\" - event 108 is not evidence of incident #108",
+  "incident_id": 108,
+  "incident_type": "fall",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 27.7,
+    "llm_calls": 27,
+    "vlm_calls": 8,
+    "prompt_tokens": 71865,
+    "completion_tokens": 14923,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 12,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 34,
+    "rc_issues": 2,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #108: fall on knife_2.mp4 (peak conf 0.00)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident involves a fall detection with 10 person poses confirmed across frames 30\u201342. The evidence agent should verify the persistence of the pose detection and collect representative frames, while the risk agent should assess severity based on crowd context and policy thresholds for fall events."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames show the clearest and most persistent pose_down detections between frames 30 and 42, and how many frames consistently contain this class?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the estimated severity of this fall incident given the 10-person crowd, peak confidence of 0.872, and the safety policy thresholds for fall events?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.8): Default severity for fall events is medium; Peak confidence 0.872 exceeds the 0.648 threshold from past incident 70"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "pose_down in 10 of last 13 frames (frames 42-72)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Fall detected with 10 people present - medium severity"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "guardrail",
+      "text": "medium alert without verification is not allowed - recruiting verification over A2A."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fall incident (peak confidence 0.00). Is it real?"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): Person is crouching/squatting with knees bent and body supported by legs, not lying on ground as required for a fall; Person is holding a knife in one hand"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted fall incident; person crouching/squatting with knife, no emergency"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "33 checks on claims and rules: 2 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

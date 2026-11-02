@@ -1,0 +1,222 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Log the incident for review and update detection model training data.",
+    "No immediate emergency response required."
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "security",
+    "actions": [
+      "Log the incident for review and update detection model training data.",
+      "No immediate emergency response required."
+    ],
+    "alert_text": "Gun detection refuted as smartphone; no emergency alert raised",
+    "rationale": "Verification agent refuted the gun incident with high confidence (0.95). The VLM identified the object as a smartphone with a visible camera lens, consistent across frames. The 'gun' class detections are attributed to the phone's appearance, not a firearm. No weapon pointed at people, and crowd is stable with 1 person.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "gun in 8/8 processed frames (best_window: 8/8 frames 108-115)",
+      "best_frames": [
+        "event 19218 (frame 111)",
+        "event 19234 (frame 115)"
+      ],
+      "findings": [
+        {
+          "claim": "Gun detected across all 8 processed frames from 108 to 115 with consistent track_id 2",
+          "evidence": [
+            "event 19212 (frame 108)",
+            "event 19214 (frame 109)",
+            "event 19216 (frame 110)",
+            "event 19218 (frame 111)",
+            "event 19222 (frame 112)",
+            "event 19226 (frame 113)",
+            "event 19230 (frame 114)",
+            "event 19234 (frame 115)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Track continuity shows steady horizontal movement (cx ~302) and slight vertical drift (cy 436\u2192431) with stable box dimensions (~234\u00d794 \u2192 ~216\u00d794)",
+          "evidence": [
+            "track points frame 108 to 115"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "gaps": [
+        "No person detections reported in the provided frames 111-115 despite person class having max_conf 0.886 in broader data",
+        "Events end at frame 115; persistence beyond not shown"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.6,
+      "factors": [
+        "Policy default severity is critical for gun detection",
+        "Escalation rule 'weapon visible in more than one frame' is met (8 detections across 4 frames)",
+        "Escalation rule 'weapon pointed at people' is not met (no aim/pointing evidence)",
+        "Escalation rule 'people running away' is not met (crowd trend is stable, 1 person max)",
+        "Past incident 44 had similar profile (gun detection, low persistence) and was classified as high severity",
+        "Crowd trend stable with only 1 person present reduces immediate risk to multiple victims"
+      ],
+      "findings": [
+        {
+          "claim": "Gun detected by webcam-0 from frame 111 to 115",
+          "evidence": [
+            "event 102 first_frame 111 last_frame 115",
+            "event 102 detections_by_class gun n 8 max_conf 0.788"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "No evidence weapon is pointed at people",
+          "evidence": [],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Crowd stable with 1 person maximum present",
+          "evidence": [
+            "crowd people_max 1",
+            "crowd trend stable"
+          ]
+        },
+        {
+          "claim": "Trigger persistence low (0.0) but 8 detections span multiple frames",
+          "evidence": [
+            "event 102 trigger_persistence 0.0",
+            "event 102 frames_open 4"
+          ]
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "The VLM clearly identifies the object in the hand as a smartphone with visible camera lens, not a firearm.",
+      "The person is holding the phone in front of their torso while looking down at it, not pointing it at anyone.",
+      "The gun detector's peak confidence is only 0.788, and the object's appearance matches a phone, not a gun.",
+      "Persistence of 8/8 frames for 'gun' class is likely due to the phone's consistent appearance across frames, not a real firearm."
+    ],
+    "alternative_explanation": "A person holding a smartphone",
+    "evidence": [
+      "event 19218, frame 111"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA gun detection on webcam-0 spanning frames 111\u2013115 was refuted by the verification agent, who identified the object as a smartphone. The final decision classified the incident as low severity with no alert, logging it for model training review instead of triggering an emergency response.\n\n### Timeline\n- Frame 111: Initial gun detection event (event 19218) on webcam-0.\n- Frame 115: Final detection in the sequence (event 19234).\n- Frame 115: Verification agent refutes gun presence, identifying smartphone.\n- Final decision: Severity set to low, alert set to none.\n\n### Evidence\n- Gun class detected across 8 processed frames (108\u2013115) with consistent track_id 2 and stable movement (confidence 0.95 for track continuity) [evidence findings, event 19212\u201319234].\n- Verification verdict: **refuted** with confidence 0.95. The VLM identified the object as a smartphone with a visible camera lens, not a firearm [verification a2a_response].\n- The person is holding the phone in front of their torso while looking down, not pointing it at anyone [verification a2a_response].\n- Peak gun detection confidence was 0.788; object appearance matches a phone, not a gun [verification reasons].\n- Trigger persistence was 0.0 despite 8 detections spanning multiple frames [event 102].\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification refutation at 0.95)\n- **Main uncertainty**: Whether the phone's consistent appearance across frames could still be misclassified in different lighting or angle conditions, though the VLM analysis is conclusive for this event.\n\n### Actions taken\n- Alert raised: \"Gun detection refuted as smartphone; no emergency alert raised\"\n- Recommended actions: Log the incident for review and update detection model training data; no immediate emergency response required.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: Risk agent initially assessed severity as high based on policy defaults and escalation rules (weapon visible in multiple frames), while verification refuted the gun detection with high confidence, identifying the object as a smartphone.\n- **Resolution**: The orchestrator synthesized the findings, and the final decision aligned with the verification refutation, classifying the incident as low severity with no alert.\n\n### Reality check\n35 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 102\" - event 102 is not evidence of incident #102",
+  "incident_id": 102,
+  "incident_type": "gun",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 24.0,
+    "llm_calls": 16,
+    "vlm_calls": 5,
+    "prompt_tokens": 24887,
+    "completion_tokens": 6855,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 13,
+    "a2a_calls": 1,
+    "messages": 12,
+    "agent_failures": 0,
+    "rc_checks": 35,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #102: gun on webcam-0 (peak conf 0.79)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. A gun incident with 8 detections of both gun and person across frames 111-115, peak confidence 0.788, and low persistence (trigger_persistence 0.0) requires evidence collection to verify track continuity, risk assessment to evaluate severity against safety policy, and independent verification to catch potential false positives given the low persistence and moderate confidence."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "What is the detection persistence and track continuity for the gun across frames 111-115?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How does the safety policy classify a gun detection with 8 person detections and low trigger persistence in terms of severity?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a gun incident (peak confidence 0.79). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.6): Policy default severity is critical for gun detection; Escalation rule 'weapon visible in more than one frame' is met (8 detections across 4 frames)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "gun in 8/8 processed frames (best_window: 8/8 frames 108-115)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): The VLM clearly identifies the object in the hand as a smartphone with visible camera lens, not a firearm.; The person is holding the phone in front of their torso while looking down at it, not pointing it at anyone."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Gun detection refuted as smartphone; no emergency alert raised"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "34 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

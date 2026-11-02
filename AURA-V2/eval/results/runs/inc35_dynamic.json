@@ -1,0 +1,235 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Monitor for any change in fire behavior or spread",
+    "Keep camera on the area for observation"
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "fire-safety",
+    "actions": [
+      "Monitor for any change in fire behavior or spread",
+      "Keep camera on the area for observation"
+    ],
+    "alert_text": "Fire incident verified as contained fireplace flame; no emergency alert raised",
+    "rationale": "Verification refuted the incident as a contained flame inside a fireplace with stone surround and metal mesh screen; fire is not spreading and no people are nearby. The VLM confirmed the fire is confined and easily identifiable.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "fire in 103 of 103 processed frames (100%); best 10/10 consecutive frames in window frames 0-18",
+      "best_frames": [
+        "event 6632 (frame 0, conf 0.71)",
+        "event 6691 (frame 36, conf 0.781)",
+        "event 6976 (frame 186, conf 0.743)",
+        "event 7005 (frame 200, conf 0.493)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire was present from the first frame (frame 0) to the last frame (frame 204) of the incident.",
+          "evidence": [
+            "event 6632 (frame 0, conf 0.71)",
+            "event 7015 (frame 204, conf 0.376)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Fire detection persisted across the entire video duration with no gaps.",
+          "evidence": [
+            "overall ratio 103/103 frames",
+            "best_window 10/10 (frames 0-18)",
+            "last_window 10/10 (frames 186-204)"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "The fire area varied between approximately 1.8% and 5.1% of the frame throughout the incident.",
+          "evidence": [
+            "box_area_pct values ranging from 1.83 (frame 24) to 5.08 (frame 6)"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Multiple tracks (track_id 9, 2, 7, 3, etc.) were associated with the fire, indicating the fire moved and/or changed shape.",
+          "evidence": [
+            "track 9: 89 points from frame 158 to 204",
+            "track 2: present in frames 6828, 6838, 6848, 6858, 6868",
+            "track 7: present in frames 6642, 6720, 6779, 6789"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No evidence of smoke or other classes; only fire class was detected.",
+        "Confidence values dropped below 0.5 in later frames (e.g. frame 204 conf 0.376, frame 194 conf 0.52), which may affect reliability of late-frame interpretations."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Fire persists for >5 seconds (frames 6-204)",
+        "Fire area is growing (198 frames open)",
+        "No people detected nearby (crowd trend: no people detected)",
+        "Past incident 35 had low severity but same video source"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected in video ABOedit2015-Video-Fire.webm",
+          "evidence": [
+            "event 35",
+            "frames 6-204"
+          ],
+          "confidence": 0.855
+        },
+        {
+          "claim": "Fire persists for more than 5 seconds",
+          "evidence": [
+            "frames 6-204, duration 198 frames"
+          ],
+          "confidence": 0.855
+        },
+        {
+          "claim": "No people detected near the fire",
+          "evidence": [
+            "crowd data: people_max=0, people_start=0, people_end=0, trend=no people detected"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "The VLM clearly identifies the fire as a contained flame inside a fireplace with a stone surround and metal mesh screen.",
+      "The fire is confined to logs within the firebox and is not spreading.",
+      "The bounding boxes around the fire are consistent across multiple frames (events 6691, 6679, 6639).",
+      "The VLM states the fire is clear and easily identifiable, highlighted by orange bounding boxes labeled \"fire\"."
+    ],
+    "alternative_explanation": "A contained flame inside a fireplace, not an uncontrolled fire.",
+    "evidence": [
+      "event 6691",
+      "frame 36",
+      "event 6679",
+      "frame 30",
+      "event 6639",
+      "frame 6"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fire incident was detected in the video `ABOedit2015-Video-Fire.webm` spanning frames 6\u2013204 with peak confidence 0.855. The verification agent refuted the incident as a contained fireplace flame, leading the team to set the final severity to low and close the alert.\n\n### Timeline\n- Frame 6: Fire first detected (event 6639, conf 0.855).\n- Frame 36: Fire visible in best representative frame (event 6691, conf 0.781).\n- Frames 0\u201318: 10/10 consecutive window of fire detections (evidence finding).\n- Frame 204: Last frame; fire still present but confidence dropped to 0.376 (event 7015).\n- Verification refutation received, finalizing low severity.\n\n### Evidence\n- **Detection persistence**: Fire detected in 103 of 103 processed frames (100%); best 10/10 consecutive frames in window frames 0\u201318 ([evidence](event_35)).\n- **Representative frames**: event 6632 (frame 0, conf 0.71), event 6691 (frame 36, conf 0.781), event 6976 (frame 186, conf 0.743), event 7005 (frame 200, conf 0.493) ([evidence](event_35)).\n- **Verification verdict**: Refuted (confidence 0.95); VLM identifies fire as a contained flame inside a fireplace with stone surround and metal mesh screen, not spreading ([verification](event_6691)).\n- **Confidence trend**: Peak 0.855; later frames below 0.5 (e.g., frame 204 conf 0.376, frame 194 conf 0.52) ([evidence](event_35)).\n- **Area variation**: Fire area ranged from ~1.8% to 5.1% of frame ([evidence](event_35)).\n\n### Assessment\n- **Severity**: Low\n- **Confidence**: High (verification refutation 0.95)\n- **Main uncertainty**: Whether the fire could reignite or spread outside the fireplace in unobserved moments; the contained nature was confirmed within the video bounds.\n\n### Actions taken\n- Alert raised: Fire incident detected (peak conf 0.855).\n- Recommended actions: Monitor for any change in fire behavior or spread; keep camera on the area for observation.\n- Final decision: No emergency alert raised; severity set to low.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: Risk agent initially assessed severity as high based on policy defaults and persistence; verification agent refuted the incident as a contained fireplace flame.\n- **Resolution**: Orchestrator synthesized findings; verification's VLM-based refutation (confidence 0.95) overrode the initial high severity assessment, resulting in a final severity of low and no alert.\n\n### Reality check\n39 automatic checks against the incident data and decision rules: **3 issue(s)**, 0 correction(s).\n- **evidence** (citation): \"frames 6828\" - frame 6828 is outside the incident (frames 6-204)\n- **evidence** (citation): \"frames 6642\" - frame 6642 is outside the incident (frames 6-204)\n- **risk** (citation): \"event 35\" - event 35 is not evidence of incident #35",
+  "incident_id": 35,
+  "incident_type": "fire",
+  "mode": "dynamic",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 28.2,
+    "llm_calls": 9,
+    "vlm_calls": 2,
+    "prompt_tokens": 17151,
+    "completion_tokens": 4162,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 13,
+    "a2a_calls": 1,
+    "messages": 12,
+    "agent_failures": 0,
+    "rc_checks": 39,
+    "rc_issues": 3,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #35: fire on ABOedit2015-Video-Fire.webm (peak conf 0.85)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. Confirmed fire incident with 384 detections across 198 frames. Evidence agent verifies detection persistence and collects representative frames. Risk agent assesses severity against safety policy and crowd data. Verification agent validates detections to exclude false positives like fireplaces or facade reflections, given the high detector confidence of 0.855 and incident type."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistently was fire detected across frames, and which frames best represent the incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the estimated severity using the safety policy, crowd size, and any available past incident data?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.85). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity is high for fire incidents; Fire persists for >5 seconds (frames 6-204)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 103 of 103 processed frames (100%); best 10/10 consecutive frames in window frames 0-18"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): The VLM clearly identifies the fire as a contained flame inside a fireplace with a stone surround and metal mesh screen.; The fire is confined to logs within the firebox and is not spreading."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Fire incident verified as contained fireplace flame; no emergency alert raised"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "38 checks on claims and rules: 3 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "team": [
+    "evidence",
+    "risk"
+  ],
+  "verdict": "not_verified",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Monitor smoke persistence for escalation"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Monitor smoke persistence for escalation"
+    ],
+    "alert_text": "Smoke detected in fire_1.webm - medium severity, guard dispatched",
+    "rationale": "Evidence from team_outputs.evidence shows smoke continuously detected across frames 14-26 with peak confidence 0.831. Two distinct smoke tracks (132 and 121) persist across the incident window. Verification was not run, and the policy default severity for smoke without confirmed fire+people is medium. The alert level reflects this severity with required guard response actions.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "smoke seen in 10 of last 10 frames (frames 40-58)",
+      "best_frames": [
+        "event 18291 (frame 44)",
+        "event 18284 (frame 32)",
+        "event 18298 (frame 56)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke is continuously detected across the full 12-frame incident window",
+          "evidence": [
+            "event 18278 (frame 20) conf=0.831",
+            "event 18284 (frame 32) conf=0.846",
+            "event 18291 (frame 44) conf=0.855",
+            "event 18298 (frame 56) conf=0.839"
+          ]
+        },
+        {
+          "claim": "Two distinct smoke tracks persist: track 132 (frames 10-36) and track 121 (frames 38-60)",
+          "evidence": [
+            "track 132: 14 points, frames 10-36, avg speed 11.67 px/frame",
+            "track 121: 11 points, frames 38-60, confidences 0.822-0.855"
+          ]
+        },
+        {
+          "claim": "Peak smoke confidence 0.855 at frame 44 (event 18291)",
+          "evidence": [
+            "event 18291 conf=0.855"
+          ]
+        }
+      ],
+      "gaps": [
+        "No smoke detections reported in frames 14-18 (first_frame=14) despite track 132 starting at frame 10",
+        "Frames 36-38 have no persistence data provided; transition between track 132 and track 121 is unclear"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.9,
+      "factors": [
+        "default severity is medium",
+        "smoke detected for 12 frames (1.2s) which is below the 10s escalation threshold",
+        "no people detected in crowd data",
+        "past incident 79 had same peak_conf 0.831 and was classified medium"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected in fire_1.webm",
+          "evidence": [
+            "event 98"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Smoke persisted for 12 frames (1.2s)",
+          "evidence": [
+            "event 98 frames 14-26"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No people detected in the scene",
+          "evidence": [
+            "crowd: people_max 0, people_start 0, people_end 0"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": null,
+  "report": "### Summary\nA smoke detection event was recorded in fire_1.webm across a 12-frame window (frames 14\u201326) with peak confidence 0.831. Two distinct smoke tracks were identified persisting through the incident, but evidence revealed gaps in the initial window and persistent detection in later frames (40\u201358). The final decision classified the incident as medium severity, prioritizing a guard response and monitoring for escalation.\n\n### Timeline\n- Frame 14\u201326: Initial smoke detection window (event 98); peak confidence 0.831.\n- Frame 32\u201336: Track 132 activity (14 points, avg speed 11.67 px/frame).\n- Frame 38\u201360: Track 121 activity (11 points, confidences 0.822\u20130.855).\n- Frames 40\u201358: Smoke seen in 10 of last 10 frames (evidence finding).\n- Frame 44: Peak smoke confidence 0.855 (event 18291).\n\n### Evidence\n- Smoke continuously detected across the 12-frame incident window (event 98) with peak confidence 0.831 (event 18278 frame 20, event 18284 frame 32, event 18291 frame 44, event 18298 frame 56).\n- Two distinct smoke tracks persist: track 132 (frames 10\u201336, 14 points) and track 121 (frames 38\u201360, 11 points, confidences 0.822\u20130.855).\n- Smoke seen in 10 of last 10 frames (frames 40\u201358), indicating sustained detection beyond the initial window (evidence finding).\n- Peak smoke confidence 0.855 at frame 44 (event 18291).\n- Gaps: No smoke detections reported in frames 14\u201318 despite track 132 starting at frame 10; frames 36\u201338 have no persistence data, and the transition between track 132 and track 121 is unclear.\n- No people detected in the scene (crowd: people_max 0, people_start 0, people_end 0).\n\n### Assessment\n- **Final severity**: medium\n- **Confidence**: 0.9\n- **Main uncertainty**: The transition between track 132 (ending frame 36) and track 121 (starting frame 38) is unclear, and the absence of detections in frames 14\u201318 may indicate a brief detection lapse or tracking artifact that could affect severity assessment if a continuous fire source is assumed.\n\n### Actions taken\n- Alert raised: medium severity, \"Smoke detected in fire_1.webm - medium severity, guard dispatched\".\n- Recommended actions: Send a guard to check the source, prepare fire extinguisher, monitor smoke persistence for escalation.\n\n### Team\n- **Agents involved**: evidence and risk.\n- **Disagreement**: The risk agent defaulted to medium severity based on policy (12 frames below 10s escalation threshold, no people detected, past incident 79 classification). The evidence agent highlighted persistent smoke in later frames (40\u201358) and gaps in the initial window, suggesting potential for escalation.\n- **Resolution**: The team concluded medium severity, acknowledging the detection persistence but aligning with the policy default and the lack of confirmed fire+people, while adding monitoring actions to address the uncertainty in track transitions and early-frame gaps.",
+  "incident_id": 98,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 20.2,
+    "llm_calls": 11,
+    "vlm_calls": 3,
+    "prompt_tokens": 26607,
+    "completion_tokens": 5694,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 10,
+    "a2a_calls": 0,
+    "messages": 10,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #98: smoke on fire_1.webm (peak conf 0.83)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident involves smoke detection across 12 frames with consistent persistence (trigger_persistence 1.0) and moderate confidence (peak 0.831). The evidence agent should verify detection persistence and collect representative frames, while the risk agent should assess severity against the safety policy given the fire-related signal and the need to evaluate potential threat level. Both agents are essential: evidence ensures the smoke detections are robust and not spurious, and risk determines if this warrants escalation. Verification is not included because the signal family is 'fire' with a clear class ('smoke') and confidence > 0.6, reducing false-alarm risk for this incident type."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistent are the smoke detections across the 12 frames, and which frames contain the most representative smoke evidence?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the severity classification for this smoke incident based on the safety policy, crowd data, and past incident patterns?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.9): default severity is medium; smoke detected for 12 frames (1.2s) which is below the 10s escalation threshold"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke seen in 10 of last 10 frames (frames 40-58)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Smoke detected in fire_1.webm - medium severity, guard dispatched"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Smoke detected in fire_1.webm - medium severity, guard dispatched"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

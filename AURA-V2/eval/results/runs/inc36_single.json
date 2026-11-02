@@ -1,0 +1,82 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "Confirmed accident at railway level crossing. Vehicle involved, person on road. Severity high. Immediate emergency services and traffic warning required.",
+    "report_markdown": "### Summary\nIncident 36: Confirmed accident at railway level crossing.\n\n### Evidence\n- 21/21 frames detected as accident (overall_ratio 1.0).\n- Best window: 10/10 frames (472-496) with accident class.\n- Person track 5 present throughout (track_id 5, frames 474-548).\n- VLM description: man crossing railway tracks while train present, hazardous action.\n- Event IDs: 7016 (frame 472), 7026 (frame 486), 7048 (frame 526), 7056 (frame 548).\n\n### Assessment\nThe accident is confirmed by persistent detection across all frames. A person is on the road at a railway crossing with a train present, creating a high-risk situation. The accident class is detected consistently, and the person track shows continuous presence.\n\n### Actions taken\n- Call ambulance (108) and traffic police (103).\n- Warn approaching traffic of the level crossing hazard.\n- Check for fire or fuel leak (no fire detected, but procedure followed).\n- Monitor persistence; last window 10/10 frames (500-548) but event may have ended.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident 36: Confirmed accident at railway level crossing.\n\n### Evidence\n- 21/21 frames detected as accident (overall_ratio 1.0).\n- Best window: 10/10 frames (472-496) with accident class.\n- Person track 5 present throughout (track_id 5, frames 474-548).\n- VLM description: man crossing railway tracks while train present, hazardous action.\n- Event IDs: 7016 (frame 472), 7026 (frame 486), 7048 (frame 526), 7056 (frame 548).\n\n### Assessment\nThe accident is confirmed by persistent detection across all frames. A person is on the road at a railway crossing with a train present, creating a high-risk situation. The accident class is detected consistently, and the person track shows continuous presence.\n\n### Actions taken\n- Call ambulance (108) and traffic police (103).\n- Warn approaching traffic of the level crossing hazard.\n- Check for fire or fuel leak (no fire detected, but procedure followed).\n- Monitor persistence; last window 10/10 frames (500-548) but event may have ended.\n\n### Reality check\n8 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 36,
+  "incident_type": "accident",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 33.8,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 11625,
+    "completion_tokens": 3184,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 8,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #36: accident on 2ES6_car_crash.webm (peak conf 0.84)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "8 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Confirmed accident at railway level crossing. Vehicle involved, person on road. Severity high. Immediate emergency services and traffic warning required."
+    }
+  ]
+}

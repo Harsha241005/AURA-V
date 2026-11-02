@@ -1,0 +1,2 @@
+clips,real_emergencies,non_emergencies,detection_rate,mean_first_detection_s,wrong_type_incidents,non_emergency_clips_alarmed_by_cv,mean_fps
+18,14,4,0.93,6.07,30,4,9.6

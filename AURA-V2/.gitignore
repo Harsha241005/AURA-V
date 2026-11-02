@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/aura.db*
+data/evidence/
+data/captions/
+data/*.log
+data/langflow_all.json
+eval/clips/**/*.mp4
+eval/clips/**/*.webm
+eval/clips/**/*.ogv

@@ -1,0 +1,275 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher"
+    ],
+    "alert_text": "Persistent smoke detected in harbor background; guard dispatched to investigate source.",
+    "rationale": "Verification confirmed persistent smoke across all 598 processed frames with growing horizontal extent and no people detected. Risk team rated severity medium due to duration >10s and consistent detection. Policy requires guard check and extinguisher preparation for sustained smoke.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A smoke plume was first detected at frame 5, tracked across 3000 frames with consistent confidence above 0.4, and grew in horizontal extent over time, indicating a persistent fire in the harbor background. No other classes or people were detected in the scene.",
+      "timeline": [
+        "frame 5: Smoke first detected (event 14792, conf 0.689) at bbox [624.2, 120.2, 1145.4, 417.6]",
+        "frame 145: Track 852 continues, bbox expands widthwise [615.4, 12.1, 1221.2, 288.3]",
+        "frame 260: Smoke width stabilizes around 1237px, height 294px (event 14842, conf 0.601)",
+        "frame 505: bbox shifts right, width 1247px, height 298px (event 14892, conf 0.545)",
+        "frame 755: Confidence rebounds to 0.711, bbox [607.0, 13.6, 1269.8, 296.4] (event 14942)",
+        "frame 1005: bbox widens to 1280px (full frame width), height 471px, confidence drops to 0.487 (event 14992)",
+        "frame 1380: bbox height 365px, conf 0.666 (event 15067)",
+        "frame 2505: bbox reaches left edge x=531, width 1280, height 369 (event 15292, conf 0.672)",
+        "frame 3005: Final detection at bbox [795.6, 34.4, 1280.0, 440.7], conf 0.592 (event 15392)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke track 852 persisted from frame 5 to frame 3005 with 601 detections",
+          "evidence": [
+            "event 14792",
+            "event 15392"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "Smoke horizontal extent grew from ~500px to full frame width (1280px) over time",
+          "evidence": [
+            "event 14792",
+            "event 15292"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "No people or crowd activity detected at any frame",
+          "evidence": [
+            "crowd people_max 0",
+            "crowd people_start 0",
+            "crowd people_end 0"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "strong",
+      "persistence": "smoke in 598 of 598 processed frames (1.0 ratio); best 10-frame window: frames 5-50 (10/10); last window: frames 2960-3005 (10/10)",
+      "best_frames": [
+        "event 14795 (frame 20)",
+        "event 14796 (frame 25)",
+        "event 14797 (frame 30)",
+        "event 14799 (frame 40)",
+        "event 14800 (frame 45)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected throughout the entire event duration",
+          "evidence": [
+            "event 14795 (frame 20) conf=0.657",
+            "event 14796 (frame 25) conf=0.696",
+            "event 14800 (frame 45) conf=0.677",
+            "event 14801 (frame 50) conf=0.671",
+            "events 14807 onward up to frame 3005 with track_id 852"
+          ],
+          "confidence": 0.96
+        },
+        {
+          "claim": "Tracked smoke blob moved rightward and downward across the frame",
+          "evidence": [
+            "event 14807 (frame 90) bbox shifted right and down",
+            "event 15392 (frame 3005) bbox [795.6,34.4,1280.0,440.7]"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "gaps": [
+        "No visible flame or fire pixels beyond smoke class; evidence is smoke-only",
+        "Confidence values dip below 0.5 in later frames (e.g. event 15377 conf=0.553, event 15392 conf=0.592)"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.9,
+      "factors": [
+        "default severity medium",
+        "smoke persists > 10 s (2985 frames)",
+        "no people detected (people_max: 0)",
+        "peak_conf 0.831 indicates consistent smoke detection"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected in smoke_1.webm from frame 20 to 3005",
+          "evidence": [
+            "event 79",
+            "frame 20",
+            "frame 3005"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Smoke density and duration meet escalation criteria",
+          "evidence": [
+            "2985 frames open",
+            "peak_conf 0.831"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Smoke detected persistently across 598 out of 598 processed frames (overall ratio 1.0)",
+      "Best 10-frame window shows consistent smoke detection (frames 5-50)",
+      "Multiple frames (40, 25, 45, 50) show large smoke boxes covering ~17-19% of 1280x720 frames",
+      "VLM confirms real smoke from fire with dark, thick, billowing appearance rising above skyline"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 14799 frame 40",
+      "event 14796 frame 25",
+      "event 14800 frame 45",
+      "event 14801 frame 50"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA persistent smoke plume was detected in the harbor background of `smoke_1.webm` from frame 5 to frame 3005, growing in horizontal extent to full frame width. Verification confirmed the detection across all 598 processed frames. The final decision is a medium severity alert, dispatching a guard to investigate the source and preparing a fire extinguisher.\n\n### Timeline\n- **frame 5**: Smoke first detected (event 14792, conf 0.689) at bbox [624.2, 120.2, 1145.4, 417.6].\n- **frame 145**: Track 852 continues, bbox expands widthwise [615.4, 12.1, 1221.2, 288.3].\n- **frame 260**: Smoke width stabilizes around 1237px, height 294px (event 14842, conf 0.601).\n- **frame 505**: Bbox shifts right, width 1247px, height 298px (event 14892, conf 0.545).\n- **frame 755**: Confidence rebounds to 0.711, bbox [607.0, 13.6, 1269.8, 296.4] (event 14942).\n- **frame 1005**: Bbox widens to full frame width (1280px), height 471px, confidence drops to 0.487 (event 14992).\n- **frame 1380**: Bbox height 365px, conf 0.666 (event 15067).\n- **frame 2505**: Bbox reaches left edge x=531, width 1280, height 369 (event 15292, conf 0.672).\n- **frame 3005**: Final detection at bbox [795.6, 34.4, 1280.0, 440.7], conf 0.592 (event 15392).\n\n### Evidence\n- Smoke detected persistently across **598 of 598 processed frames** (overall ratio 1.0), with best 10-frame window showing 10/10 detection (frames 5-50) and last window 10/10 (frames 2960-3005).\n- **Detection persistence**: Track 852 maintained consistent detections from event 14792 to event 15392, with 601 total detections of the smoke class.\n- **Horizontal extent growth**: Smoke width grew from ~500px at frame 5 to full frame width (1280px) by frame 3005, documented at events 14792 and 15292.\n- **No people detected**: People count remained at 0 throughout the event (people_max: 0, people_start: 0, people_end: 0).\n- **Verification verdict**: Confirmed (confidence 0.95) with reasons including persistent smoke across all processed frames, consistent detection in best- and last-frame windows, and VLM confirmation of real smoke with dark, thick, billowing appearance.\n- **Gaps**: No visible flame or fire pixels beyond the smoke class; confidence values dip below 0.5 in later frames (e.g., event 15377 conf=0.553, event 15392 conf=0.592).\n\n### Assessment\n- **Severity**: Medium\n- **Confidence**: 0.95 (verification confirmed) / 0.9 (risk team)\n- **Main uncertainty**: The detection is smoke-only; no flame or fire pixels are visible, and later confidence values drop below 0.5, which could indicate diminishing smoke density or fading detection reliability.\n\n### Actions taken\n- **Alert raised**: `[medium] Persistent smoke detected in harbor background; guard dispatched to investigate source.`\n- **Recommended actions**: Send a guard to check the source; prepare fire extinguisher.\n- **Rationale**: Verification confirmed persistent smoke across all 598 processed frames with growing horizontal extent and no people detected. Risk team rated severity medium due to duration >10s and consistent detection. Policy requires guard check and extinguisher preparation for sustained smoke.\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification.\n- **Disagreement**: None detected; all team outputs converged on persistent smoke detection.\n- **Resolution**: Verification confirmed the detection (confidence 0.95), and the response team assigned medium severity based on the confirmed persistence and duration.\n\n### Reality check\n69 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 79\" - event 79 is not evidence of incident #79",
+  "incident_id": 79,
+  "incident_type": "smoke",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 82.4,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 26127,
+    "completion_tokens": 5768,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 69,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #79: smoke on smoke_1.webm (peak conf 0.83)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.83). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.9): default severity medium; smoke persists > 10 s (2985 frames)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke in 598 of 598 processed frames (1.0 ratio); best 10-frame window: frames 5-50 (10/10); last window: frames 2960-3005 (10/10)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Smoke detected persistently across 598 out of 598 processed frames (overall ratio 1.0); Best 10-frame window shows consistent smoke detection (frames 5-50)"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A smoke plume was first detected at frame 5, tracked across 3000 frames with consistent confidence above 0.4, and grew in horizontal extent over time, indicating a persistent fire in the harbor backgr"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Persistent smoke detected in harbor background; guard dispatched to investigate source."
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "68 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Persistent smoke detected in harbor background; guard dispatched to investigate source."
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

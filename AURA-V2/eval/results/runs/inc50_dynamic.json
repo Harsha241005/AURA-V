@@ -1,0 +1,255 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Alert security",
+    "Call police (112) if a person is threatened",
+    "Keep tracking the person carrying the knife"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "security",
+    "actions": [
+      "Alert security",
+      "Call police (112) if a person is threatened",
+      "Keep tracking the person carrying the knife"
+    ],
+    "alert_text": "Knife detected in private setting - high severity confirmed",
+    "rationale": "Verification confirmed a person holding a knife in a threatening context with strong persistence (7/7 frames). Policy default severity for knife incidents is high. Two distinct track IDs involved, with knife visible across the full window despite small gaps.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "knife in 7 of 7 processed frames (frames 32-54)",
+      "best_frames": [
+        "event 7758 (frame 36, conf 0.86)",
+        "event 7756 (frame 34, conf 0.804)"
+      ],
+      "findings": [
+        {
+          "claim": "Knife detected across the full 16-frame window with consistent tracking",
+          "evidence": [
+            "event 7754 (frame 32, conf 0.459)",
+            "event 7756 (frame 34, conf 0.804)",
+            "event 7758 (frame 36, conf 0.86)",
+            "event 7760 (frame 38, conf 0.763)",
+            "event 7764 (frame 40, conf 0.762)"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Two distinct track IDs involved (65 and 68)",
+          "evidence": [
+            "track 65 frames 32-40",
+            "track 68 frames 52-54"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Peak confidence 0.86 at frame 36 (event 7758)",
+          "evidence": [
+            "event 7758"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "gaps": [
+        "No person visible in the events list; knife appears without a tracked person",
+        "Track 68 starts abruptly at frame 52 with lower confidences (0.555, 0.528)",
+        "Frames 41-51 have no knife events listed, creating a gap in the 16-frame window"
+      ],
+      "asks": [
+        {
+          "to": "evidence",
+          "question": "Are frames 41-51 missing from the events list, and if so, why does the persistence report say 7/7 processed frames?"
+        }
+      ]
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is high for knife incidents",
+        "7 knife and 7 person detections over 16 frames with peak confidence 0.86",
+        "Crowd trend is stable with maximum 1 person present",
+        "No evidence of knife raised or pointed at a person",
+        "Location appears to be a private setting (knife_1.mp4)"
+      ],
+      "findings": [
+        {
+          "claim": "Policy default severity for knife incidents is high",
+          "evidence": [
+            "policy.default_severity: high"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "7 knife and 7 person detections observed over 16 frames",
+          "evidence": [
+            "event 50 detections_by_class: knife n=7 max_conf=0.86, person n=7 max_conf=0.929",
+            "frames 38 to 54"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Crowd size remains stable at maximum 1 person",
+          "evidence": [
+            "crowd.people_max: 1",
+            "crowd.people_start: 1.0",
+            "crowd.people_end: 1.0",
+            "crowd.trend: stable"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "No evidence of knife raised or pointed at a person",
+          "evidence": [
+            "policy.escalate_if contains 'knife raised or pointed at a person' but no such detection observed in frames 38-54"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Location appears to be a private setting based on source filename",
+          "evidence": [
+            "source: knife_1.mp4"
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Two frames (event 7760 frame 38, event 7778 frame 52) show a knife with clear bounding boxes.",
+      "Persistence is strong: 7/7 processed frames contained a knife detection (overall and best window).",
+      "The VLM confirms a person holding a knife in a threatening context, not normal use.",
+      "The knife box in frame 38 is 361x450 px (17.63% of frame), and in frame 52 is 119x472 px (6.09%); both are well above the 40 px short-side threshold."
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 7760",
+      "frame 38",
+      "event 7778",
+      "frame 52"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA knife was detected across a 16-frame window in a private setting (knife_1.mp4), with 7 knife and 7 person detections observed from frames 32 to 54. Verification confirmed the detections as real, noting a person holding the knife in a threatening context with strong persistence. The team assigned high severity based on policy defaults and the confirmed presence of the weapon, despite minor tracking gaps.\n\n### Timeline\n- Frame 32: First knife detection (event 7754, conf 0.459)\n- Frame 34: Knife detected (event 7756, conf 0.804)\n- Frame 36: Peak confidence knife detection (event 7758, conf 0.86)\n- Frame 38: Knife detected (event 7760, conf 0.763)\n- Frame 40: Knife detected (event 7764, conf 0.762)\n- Frame 52: Knife detected (event 7778, conf ~0.555)\n- Frame 54: Last knife detection in window\n\n### Evidence\n- Knife detected across 7 of 7 processed frames (frames 32\u201354), with persistent tracking despite a gap in frames 41\u201351 (event ids: 7754, 7756, 7758, 7760, 7764; no events listed for frames 41\u201351).\n- Two distinct track IDs involved: track 65 (frames 32\u201340) and track 68 (frames 52\u201354).\n- Peak confidence of 0.86 at frame 36 (event 7758).\n- Verification verdict: confirmed (confidence 0.95); two frames (event 7760 frame 38, event 7778 frame 52) show a knife with clear bounding boxes above the 40 px short-side threshold.\n- Person detections present in 7 frames (max conf 0.929), but no person visible in the events list; knife appears without a tracked person in some frames.\n- Crowd trend stable with maximum 1 person present; location appears private (source: knife_1.mp4).\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.95\n- **Main uncertainty**: The gap in frames 41\u201351 and the abrupt start of track 68 at frame 52 with lower confidences; whether the knife was continuously present or if tracking was interrupted during those frames.\n\n### Actions taken\n- Alert raised at high severity.\n- Recommended actions: Alert security, call police (112) if a person is threatened, and keep tracking the person carrying the knife.\n\n### Team\n- Investigated by: evidence, risk, and verification agents.\n- Disagreement: The evidence team noted gaps in the 16-frame window (frames 41\u201351 missing from events list) and an abrupt track start, while the verification agent confirmed strong persistence (7/7 processed frames) and real detections. Resolution: The team accepted the verification confidence (0.95) and policy-driven high severity, acknowledging the tracking gaps but confirming the knife was present across the critical window.\n\n### Reality check\n46 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 50\" - event 50 is not evidence of incident #50",
+  "incident_id": 50,
+  "incident_type": "knife",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 24.4,
+    "llm_calls": 8,
+    "vlm_calls": 2,
+    "prompt_tokens": 14350,
+    "completion_tokens": 4044,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0,
+    "rc_checks": 46,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #50: knife on knife_1.mp4 (peak conf 0.86)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. A knife incident with 7 detections of both knife and person across 16 frames and moderate confidence (peak 0.86) requires collecting the best frames and assessing severity. Verification is essential because knife detections in CCTV often trigger false alarms (e.g. tools, phones), and the moderate confidence warrants an independent re-check. Analysis and Response/Report are always present, so only these three specialists are needed to focus the investigation."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames contain the highest-confidence knife detections and how persistently was the knife tracked across the 16-frame window?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given 7 knife and 7 person detections over 16 frames with peak confidence 0.86, what severity level does the safety policy assign, and how does crowd size (if known) influence the risk assessment?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a knife incident (peak confidence 0.86). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.9): Policy default severity is high for knife incidents; 7 knife and 7 person detections over 16 frames with peak confidence 0.86"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "knife in 7 of 7 processed frames (frames 32-54)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Two frames (event 7760 frame 38, event 7778 frame 52) show a knife with clear bounding boxes.; Persistence is strong: 7/7 processed frames contained a knife detection (overall and best window)."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Knife detected in private setting - high severity confirmed"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "45 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Knife detected in private setting - high severity confirmed"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

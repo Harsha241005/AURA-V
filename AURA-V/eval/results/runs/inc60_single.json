@@ -1,0 +1,75 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire incident confirmed in fire_2.webm. Smoke detected across 228 frames with increasing confidence up to 0.732. One person observed near the fire source. Immediate fire service notification required.",
+    "report_markdown": "### Summary\nIncident ID 60 reported as a fire event in source file fire_2.webm spanning frames 36 to 264. Smoke is the primary detected class with 85 occurrences, while fire and person classes each appeared once. Peak confidence for smoke is 0.732.\n\n### Evidence\n- Smoke track (track_id 738) present from frame 26 to frame 264, indicating a persistent smoke plume.\n- Individual event detections: smoke confidences range from 0.354 to 0.712 across frames 26, 38, 52, 80, 86, 94, 102, 108, 116, 122, 130, 136, 144, 152, 158, 166, 174, 184, 200, 208, 218, 226, 234, 242, 264.\n- Fire detected once at frame 40 (event 12664) with confidence 0.364.\n- Person detected once at some frame with confidence 0.403.\n- Evidence frames captured at frames 36, 58, 70, 78, 84, 90.\n- Crowd analysis shows people count stable at 1 throughout the incident.\n- VLM analysis requested but no answer provided.\n\n### Assessment\nThe incident involves a persistent smoke plume lasting the full duration (228 frames). A single fire detection occurred early (frame 40) with low confidence. A person is present near the fire source. The smoke track and single fire event, combined with the presence of a person, satisfy the policy escalation criteria \"fire persists\" and \"people near the fire\". The default severity is high, and the risk policy triggers immediate alarm and evacuation actions.\n\n### Actions taken\n- Triggered fire alarm for the zone.\n- Notified fire services (101).\n- Started evacuation of nearby people.\n- Kept camera on the area for spread monitoring.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 60 reported as a fire event in source file fire_2.webm spanning frames 36 to 264. Smoke is the primary detected class with 85 occurrences, while fire and person classes each appeared once. Peak confidence for smoke is 0.732.\n\n### Evidence\n- Smoke track (track_id 738) present from frame 26 to frame 264, indicating a persistent smoke plume.\n- Individual event detections: smoke confidences range from 0.354 to 0.712 across frames 26, 38, 52, 80, 86, 94, 102, 108, 116, 122, 130, 136, 144, 152, 158, 166, 174, 184, 200, 208, 218, 226, 234, 242, 264.\n- Fire detected once at frame 40 (event 12664) with confidence 0.364.\n- Person detected once at some frame with confidence 0.403.\n- Evidence frames captured at frames 36, 58, 70, 78, 84, 90.\n- Crowd analysis shows people count stable at 1 throughout the incident.\n- VLM analysis requested but no answer provided.\n\n### Assessment\nThe incident involves a persistent smoke plume lasting the full duration (228 frames). A single fire detection occurred early (frame 40) with low confidence. A person is present near the fire source. The smoke track and single fire event, combined with the presence of a person, satisfy the policy escalation criteria \"fire persists\" and \"people near the fire\". The default severity is high, and the risk policy triggers immediate alarm and evacuation actions.\n\n### Actions taken\n- Triggered fire alarm for the zone.\n- Notified fire services (101).\n- Started evacuation of nearby people.\n- Kept camera on the area for spread monitoring.",
+  "incident_id": 60,
+  "incident_type": "fire",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 25.9,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 4842,
+    "completion_tokens": 1417,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #60: fire on fire_2.webm (peak conf 0.73)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire incident confirmed in fire_2.webm. Smoke detected across 228 frames with increasing confidence up to 0.732. One person observed near the fire source. Immediate fire service notification required."
+    }
+  ]
+}

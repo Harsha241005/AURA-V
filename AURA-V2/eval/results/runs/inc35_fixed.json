@@ -1,0 +1,323 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Monitor for any change in fire behavior or containment status.",
+    "Keep camera on the area for spread."
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "fire-safety",
+    "actions": [
+      "Monitor for any change in fire behavior or containment status.",
+      "Keep camera on the area for spread."
+    ],
+    "alert_text": "Fire verified as contained fireplace fire; no emergency alert raised.",
+    "rationale": "Verification refuted the incident as an uncontrolled fire, identifying it as a contained flame inside a stone fireplace with a mesh screen. No uncontrolled fire spread, no people nearby, and no emergency response activity observed.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A fire event is detected across 204 frames of a video showing a fireplace. Multiple fire tracks appear and persist, with track 9 being the most frequently observed. No people are detected in the scene, and the fire appears contained within a stone hearth throughout the recording.",
+      "timeline": [
+        "frame 0: Fire track 1 begins at bbox [253.7, 279.9, 340.0, 422.1] with confidence 0.71",
+        "frame 12: Fire track 9 appears at bbox [248.1, 256.5, 342.7, 424.5] with confidence 0.529",
+        "frame 20: Fire track 3 appears at bbox [398.8, 416.4, 429.0, 443.7] with confidence 0.417",
+        "frame 30: Fire track 10 appears at bbox [308.8, 277.0, 430.9, 397.0] with confidence 0.675",
+        "frame 38: Fire track 2 appears at bbox [172.3, 357.0, 201.2, 411.4] with confidence 0.591",
+        "frame 46: Fire track 2 bbox updated to [176.7, 367.1, 203.4, 416.9] with confidence 0.357",
+        "frame 54: Fire track 9 bbox updated to [239.2, 277.3, 328.7, 423.6] with confidence 0.669",
+        "frame 62: Fire track 19 appears at bbox [310.1, 244.5, 421.6, 396.6] with confidence 0.74",
+        "frame 72: Fire track 10 bbox updated to [227.2, 245.1, 408.4, 420.1] with confidence 0.363",
+        "frame 84: Fire track 9 bbox updated to [242.6, 282.5, 333.1, 435.4] with confidence 0.436",
+        "frame 94: Fire track 27 appears at bbox [189.5, 370.1, 219.5, 427.1] with confidence 0.729",
+        "frame 102: Fire track 7 appears at bbox [188.4, 401.0, 255.4, 468.1] with confidence 0.462",
+        "frame 112: Fire track 40 appears at bbox [446.8, 377.2, 468.6, 399.3] with confidence 0.476",
+        "frame 118: Fire track 9 bbox updated to [234.6, 270.4, 338.7, 447.0] with confidence 0.544",
+        "frame 124: Fire track 9 bbox [232.0, 306.3, 318.2, 451.6] with confidence 0.794",
+        "frame 134: Fire track 9 bbox [221.9, 285.0, 320.1, 450.6] with confidence 0.788",
+        "frame 144: Fire track 27 bbox [170.1, 400.1, 193.0, 441.6] with confidence 0.634",
+        "frame 152: Fire track 51 appears at bbox [374.6, 447.4, 407.6, 477.6] with confidence 0.543",
+        "frame 158: Fire track 10 bbox [223.9, 296.5, 397.2, 461.8] with confidence 0.45",
+        "frame 164: Fire track 54 appears at bbox [430.6, 402.5, 451.6, 423.4] with confidence 0.516",
+        "frame 174: Fire track 19 bbox [317.8, 300.3, 406.9, 429.8] with confidence 0.666",
+        "frame 180: Fire track 54 bbox [439.5, 398.6, 459.6, 419.0] with confidence 0.443",
+        "frame 190: Fire track 9 bbox [240.8, 316.5, 327.7, 455.9] with confidence 0.51",
+        "frame 196: Fire track 9 bbox [234.5, 295.1, 333.0, 457.4] with confidence 0.726",
+        "frame 204: Fire track 36 bbox [208.5, 449.6, 252.1, 487.3] with confidence 0.376"
+      ],
+      "findings": [
+        {
+          "claim": "Fire is present throughout the video duration (frames 0-204).",
+          "evidence": [
+            "event 6632 frame 0",
+            "event 7015 frame 204"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "Track 9 is the most frequently observed fire track, appearing in events at frames 12, 54, 84, 118, 124, 134, 190, 196.",
+          "evidence": [
+            "event 6648 frame 12",
+            "event 6728 frame 54",
+            "event 6776 frame 84",
+            "event 6839 frame 118",
+            "event 6855 frame 124",
+            "event 6871 frame 134",
+            "event 6983 frame 190",
+            "event 6999 frame 196"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "No people are detected in the scene (people_max: 0).",
+          "evidence": [
+            "crowd people_max: 0",
+            "crowd people_start: 0",
+            "crowd people_end: 0"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "Fire detections persist across all frames with varying confidence scores.",
+          "evidence": [
+            "384 fire detections total",
+            "max_conf 0.855",
+            "all frames 0-204 have fire cls detections"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "strong",
+      "persistence": "fire in 103 of 103 processed frames (1.0 ratio); best 10/10 consecutive frames in window frames 0-18",
+      "best_frames": [
+        "event 6632 (frame 0)",
+        "event 6642 (frame 8)",
+        "event 6652 (frame 16)",
+        "event 6661 (frame 20)",
+        "event 6671 (frame 26)",
+        "event 6681 (frame 30)",
+        "event 6691 (frame 36)",
+        "event 6701 (frame 42)",
+        "event 6711 (frame 46)",
+        "event 6720 (frame 50)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected throughout the entire incident duration (frames 0\u2013204).",
+          "evidence": [
+            "event 6632 (frame 0, conf 0.71)",
+            "event 6691 (frame 36, conf 0.781)",
+            "event 6976 (frame 186, conf 0.743)",
+            "event 7005 (frame 200, conf 0.493)"
+          ],
+          "confidence": 0.96
+        },
+        {
+          "claim": "Fire size and position vary across frames; track 9 shows sustained movement across the scene.",
+          "evidence": [
+            "track 9 points from frame 158 to 204 (89 points, avg speed 2.56 px/frame)",
+            "event 6691 (frame 36, conf 0.781, bbox [228.0, 264.5, 323.3, 423.5])",
+            "event 7015 (frame 204, conf 0.376, bbox [208.5, 449.6, 252.1, 487.3])"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "Several detections have confidence below 0.5, especially in later frames.",
+          "evidence": [
+            "event 7015 (frame 204, conf 0.376)",
+            "event 6917 (frame 158, conf 0.44)",
+            "event 6887 (frame 144, conf 0.634)"
+          ],
+          "confidence": 0.71
+        }
+      ],
+      "gaps": [
+        "No visible smoke or flame spread beyond the fire class detections; evidence is limited to fire pixels only.",
+        "Later-frame confidences drop below 0.5 (e.g. frame 204 conf 0.376), which may indicate occlusion, smoke obscuration, or detector decay."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Fire persists across 198 frames (from frame 6 to 204)",
+        "Fire area is growing as indicated by increasing detection count (384 fire detections)",
+        "Peak confidence 0.855 indicates strong detection reliability"
+      ],
+      "findings": [
+        {
+          "claim": "Fire incident detected in video ABOedit2015-Video-Fire.webm",
+          "evidence": [
+            "event 35",
+            "frames 6-204",
+            "384 fire detections"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Fire has persisted for the duration of the clip (198 frames)",
+          "evidence": [
+            "event 35",
+            "first_frame: 6, last_frame: 204"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "No people detected in the vicinity during the incident",
+          "evidence": [
+            "crowd: people_max: 0, people_start: 0, people_end: 0, trend: no people detected"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Vision-language model clearly identifies the detected fire as a contained flame inside a stone fireplace with a mesh screen.",
+      "Bounding boxes highlight flames and burning logs within a fireplace structure, not an uncontrolled fire.",
+      "No signs of spreading fire, fireballs, smoke plumes, or emergency response activity visible in any frames.",
+      "The detector's fire classification is consistent with a contained fireplace fire rather than an uncontrolled incident."
+    ],
+    "alternative_explanation": "Fire contained within a stone fireplace with mesh screen",
+    "evidence": [
+      "event 6691",
+      "frame 36",
+      "event 6679",
+      "frame 30",
+      "event 6639",
+      "frame 6"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fire was detected across 204 frames of a video showing a contained fireplace fire in ABOedit2015-Video-Fire.webm. The verification agent refuted the incident as an uncontrolled fire, identifying it as a contained flame inside a stone fireplace with a mesh screen, resulting in a final severity of low and no emergency alert raised.\n\n### Timeline\n- frame 6: Fire event begins (first_frame: 6)\n- frame 36: Fire track 9 appears with confidence 0.781\n- frame 204: Fire track 36 bbox [208.5, 449.6, 252.1, 487.3] with confidence 0.376 (last_frame: 204)\n- frame 12: Fire track 9 appears (event 6648)\n- frame 54: Fire track 9 bbox updated (event 6728)\n- frame 84: Fire track 9 bbox updated (event 6776)\n- frame 118: Fire track 9 bbox updated (event 6839)\n- frame 124: Fire track 9 bbox [232.0, 306.3, 318.2, 451.6] (event 6855)\n- frame 134: Fire track 9 bbox [221.9, 285.0, 320.1, 450.6] (event 6871)\n- frame 190: Fire track 9 bbox [240.8, 316.5, 327.7, 455.9] (event 6983)\n- frame 196: Fire track 9 bbox [234.5, 295.1, 333.0, 457.4] (event 6999)\n\n### Evidence\n- Fire detections persist across all 103 processed frames with a 1.0 ratio (event 35, frames 0-204)\n- 384 total fire detections with peak confidence 0.855 (event 35)\n- Track 9 is the most frequently observed fire track, appearing at frames 12, 54, 84, 118, 124, 134, 190, 196 (events 6648, 6728, 6776, 6839, 6855, 6871, 6983, 6999)\n- Vision-language model refutation: fire identified as contained flame inside a stone fireplace with mesh screen (verification verdict: refuted, confidence 0.95)\n- No people detected in the scene (people_max: 0, evidence frames: crowd people_max: 0, people_start: 0, people_end: 0)\n- Later-frame confidences drop below 0.5 (e.g., frame 204 conf 0.376, frame 158 conf 0.44), which may indicate occlusion or detector decay\n- Best 10/10 consecutive frames in window frames 0-18 show sustained fire presence (events 6632, 6642, 6652, 6661, 6671, 6681, 6691, 6701, 6711, 6720)\n\n### Assessment\n- Final severity: low\n- Confidence: high (verification refutation confidence 0.95)\n- Main uncertainty: Later-frame confidences dropping below 0.5 may indicate occlusion, smoke obscuration, or detector decay rather than actual fire reduction\n\n### Actions taken\n- Alert raised: Fire incident detected (peak confidence 0.85)\n- Recommended actions: Monitor for any change in fire behavior or containment status; Keep camera on the area for spread\n- Final decision: LOW / alert: none - Fire verified as contained fireplace fire; no emergency alert raised\n\n### Team\n- **analysis**: Detected fire across 204 frames in a fireplace setting; noted track 9 as most frequent; confirmed no people present\n- **evidence**: Strong persistence (fire in 103 of 103 processed frames, 1.0 ratio); verified sustained fire presence\n- **risk**: Initially assessed as high due to policy default for fire incidents and 198-frame persistence\n- **verification**: Refuted the incident as uncontrolled fire (confidence 0.95), identifying it as contained fireplace fire with mesh screen\n- **Disagreement**: Risk team initially assigned high severity based on fire persistence and policy defaults; verification team refuted as contained fireplace fire\n- **Resolution**: Verification evidence (VLM analysis showing contained flame in stone fireplace) overrode initial risk assessment, resulting in final severity of low and no alert raised\n\n### Reality check\n109 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 35\" - event 35 is not evidence of incident #35",
+  "incident_id": 35,
+  "incident_type": "fire",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 52.9,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 23556,
+    "completion_tokens": 6249,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 16,
+    "a2a_calls": 1,
+    "messages": 14,
+    "agent_failures": 0,
+    "rc_checks": 109,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #35: fire on ABOedit2015-Video-Fire.webm (peak conf 0.85)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.85). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.9): Policy default severity is high for fire incidents; Fire persists across 198 frames (from frame 6 to 204)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 103 of 103 processed frames (1.0 ratio); best 10/10 consecutive frames in window frames 0-18"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): Vision-language model clearly identifies the detected fire as a contained flame inside a stone fireplace with a mesh screen.; Bounding boxes highlight flames and burning logs within a fireplace structure, not an uncontrolled fire."
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A fire event is detected across 204 frames of a video showing a fireplace. Multiple fire tracks appear and persist, with track 9 being the most frequently observed. No people are detected in the scene"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Fire verified as contained fireplace fire; no emergency alert raised."
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "107 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

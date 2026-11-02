@@ -1,0 +1,317 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "fire-safety",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire confirmed in warehouse smoke_3.webm - persistent fire track 892 growing from frame 12 to 46, smoke tracks 889/891 shifting leftward, no people detected nearby",
+    "rationale": "Verification confirmed fire with 0.92 confidence. Fire track 892 persists from frame 12 to 46 with peak confidence 0.785, smoke tracks 889/891 persist throughout. Policy escalates fire persisting >5s and growing area to high severity. No people detected but fire area expanding over 74 frames.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "Smoke first appears across multiple locations in the warehouse. A fire track begins at frame 12 on the right side of the structure, grows in confidence and size through frame 34, and smoke tracks persist and shift leftward through frame 82, the final frame. No people are detected at any point.",
+      "timeline": [
+        "frame 2: Smoke track 889 starts at bbox [255.2, 0.6, 404.2, 396.5]",
+        "frame 4: Smoke track 891 starts at bbox [273.7, 273.2, 405.2, 398.0]; smoke track 889 continues",
+        "frame 6: Smoke track 891 continues expanding downward",
+        "frame 8: Smoke track 891 at [270.1, 270.1, 408.0, 401.6]; smoke track 890 starts at [179.3, 0.5, 408.0, 395.2]",
+        "frame 10: Smoke track 890 visible across top width",
+        "frame 12: Fire track 892 first appears at [285.7, 383.2, 406.8, 609.3]",
+        "frame 14: Fire track 892 bbox expands to [285.8, 385.0, 407.2, 611.7]",
+        "frame 16: Smoke track 890 bbox shifts left to [166.0, 0.6, 398.5, 391.4]",
+        "frame 18: Smoke track 890 continues leftward at [169.5, 0.7, 401.7, 391.5]",
+        "frame 20: Smoke track 890 at [166.7, 0.6, 399.4, 391.4]",
+        "frame 22: Smoke track 889 moves lower to [272.6, 1.3, 408.0, 387.8]",
+        "frame 24: Smoke track 889 at [273.4, 1.4, 408.0, 387.0]",
+        "frame 26: Smoke track 889 at [274.6, 1.1, 408.0, 382.4]",
+        "frame 28: Smoke track 889 at [274.1, 0.6, 407.4, 380.3]",
+        "frame 30: Fire track 892 bbox at [283.1, 374.3, 407.6, 610.1]",
+        "frame 32: Fire track 892 at peak confidence 0.785, bbox [283.2, 371.8, 407.5, 608.0]",
+        "frame 34: Fire track 892 at [282.5, 370.0, 407.6, 608.3]",
+        "frame 38: Smoke track 889 at [252.4, 0.3, 390.5, 375.1]",
+        "frame 40: Fire track 892 at [282.8, 373.1, 407.5, 612.7]; smoke track 890 at [162.1, 0.0, 389.9, 374.8]",
+        "frame 42: Smoke track 891 at [243.5, 176.1, 408.0, 383.3]",
+        "frame 44: Smoke track 891 at [246.7, 184.0, 408.0, 390.4]",
+        "frame 46: Smoke track 890 at [135.0, 0.0, 379.9, 393.1]",
+        "frame 82: Final frame, smoke track 890 at [87.8, 0.2, 323.9, 306.7]"
+      ],
+      "findings": [
+        {
+          "claim": "Two distinct smoke tracks (889, 891) and one fire track (892) are present throughout the clip.",
+          "evidence": [
+            "event 16475 (frame 2, smoke track 889)",
+            "event 16483 (frame 6, smoke track 891)",
+            "event 16491 (frame 12, fire track 892)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Fire track 892 grows from first detection at frame 12 to peak confidence 0.785 by frame 32, then slightly reduces in later frames.",
+          "evidence": [
+            "event 16515 (frame 30)",
+            "event 16518 (frame 32, conf 0.785)",
+            "event 16520 (frame 34)"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Smoke track 890 starts across the top of the frame (frame 10) and gradually moves leftward, narrowing from width 408.0 to ~323.9 by frame 82.",
+          "evidence": [
+            "event 16488 (frame 10, bbox [179.3, 0.5, 408.0, 395.2])",
+            "event 16539 (frame 82, bbox [87.8, 0.2, 323.9, 306.7])"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "No people are detected in any frame; crowd data reports people_max=0, people_start=0, people_end=0.",
+          "evidence": [
+            "crowd people_max: 0",
+            "crowd people_start: 0",
+            "crowd people_end: 0"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fire in 17 of last 24 processed frames (overall ratio 0.71); best 10/10 frames seen in window frames 12-30",
+      "best_frames": [
+        "event 16518 (frame 32, fire conf 0.785)",
+        "event 16524 (frame 38, fire conf 0.773)",
+        "event 16522 (frame 36, fire conf 0.71)",
+        "event 16511 (frame 26, fire conf 0.75)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected across multiple frames with a persistent track (track_id 892) from frame 12 to frame 46.",
+          "evidence": [
+            "event 16491 (frame 12, conf 0.582)",
+            "event 16518 (frame 32, conf 0.785)",
+            "event 16524 (frame 38, conf 0.773)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Smoke is present throughout the incident, with 47 detections and peak confidence 0.788.",
+          "evidence": [
+            "event 16539 (frame 82, conf 0.788)",
+            "event 16501 (frame 20, conf 0.643)",
+            "event 16535 (frame 44, conf 0.618)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Fire confidence rises from ~0.375 at frame 18 to a peak of 0.785 at frame 32, then remains above 0.6 for the remainder of the tracked window.",
+          "evidence": [
+            "event 16500 (frame 18, conf 0.375)",
+            "event 16518 (frame 32, conf 0.785)",
+            "event 16524 (frame 38, conf 0.773)"
+          ],
+          "confidence": 0.82
+        }
+      ],
+      "gaps": [
+        "No detections of people or other objects near the fire; the track only includes the fire/smoke bounding box.",
+        "Confidence drops below 0.5 in frames 14 (0.432), 16 (0.481), 18 (0.375), 20 (fire conf 0.599 but smoke conf 0.643), and 46 (0.494), indicating intermittent detection reliability.",
+        "The last window (frames 30-82) shows 8/10 fire detections, but confidence varies and some frames have low confidence (< 0.5)."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "default severity high",
+        "fire detected with smoke",
+        "fire persists > 5 s (74 frames)",
+        "fire area growing (frames 8-82)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire incident detected in smoke_3.webm",
+          "evidence": [
+            "event 82",
+            "frames 8-82",
+            "peak_conf 0.788"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "No people detected nearby",
+          "evidence": [
+            "crowd: people_max 0, people_start 0, people_end 0, trend no people detected"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Fire area growing over 74 frames",
+          "evidence": [
+            "frames 8-82",
+            "peak_conf 0.788"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.92,
+    "visibility": "good",
+    "reasons": [
+      "Fire class detected persistently across 17/24 frames (71% overall, 10/10 in best window frames 12-30)",
+      "Fire boxes clearly visible in multiple frames (frames 32, 38, 26) with box area 9.96%-24.58% of frame",
+      "VLM confirms uncontrolled industrial fire with large flames and heavy smoke on elevated platform near storage tanks",
+      "Fire and flames described as clear in VLM's second and third images with orange boxes"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 16539 frame 82",
+      "event 16518 frame 32",
+      "event 16524 frame 38",
+      "event 16511 frame 26"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fire incident was confirmed in warehouse camera feed smoke_3.webm, where a persistent fire track (892) grew from frame 12 to frame 46 with peak confidence 0.785, while two smoke tracks (889, 891) shifted leftward across the frame. The verification step confirmed the fire with 0.92 confidence, and the team escalated severity to high due to the persistent fire growing over 74 frames with no nearby people detected.\n\n### Timeline\n- Frame 2: Smoke track 889 starts at bbox [255.2, 0.6, 404.2, 396.5]\n- Frame 4: Smoke track 891 starts at bbox [273.7, 273.2, 405.2, 398.0]; smoke track 889 continues\n- Frame 6: Smoke track 891 continues expanding downward\n- Frame 8: Smoke track 891 at [270.1, 270.1, 408.0, 401.6]; smoke track 890 starts at [179.3, 0.5, 408.0, 395.2]\n- Frame 10: Smoke track 890 visible across top width\n- Frame 12: Fire track 892 first appears at [285.7, 383.2, 406.8, 609.3]\n- Frame 14: Fire track 892 bbox expands to [285.8, 385.0, 407.2, 611.7]\n- Frame 16: Smoke track 890 bbox shifts left to [166.0, 0.6, 398.5, 391.4]\n- Frame 18: Smoke track 890 continues leftward at [169.5, 0.7, 401.7, 391.5]\n- Frame 32: Fire track 892 at peak confidence 0.785, bbox [283.2, 371.8, 407.5, 608.0]\n- Frame 34: Fire track 892 at [282.5, 370.0, 407.6, 608.3]\n- Frame 38: Smoke track 889 at [252.4, 0.3, 390.5, 375.1]\n- Frame 46: Smoke track 890 at [135.0, 0.0, 379.9, 393.1]\n- Frame 82: Final frame, smoke track 890 at [87.8, 0.2, 323.9, 306.7]\n\n### Evidence\n- Fire track 892 detected persistently from frame 12 to frame 46; 17 of last 24 processed frames contain fire detections (overall ratio 0.71), with best 10/10 frames in window frames 12-30 (evidence: event 16491 frame 12 conf 0.582, event 16518 frame 32 conf 0.785, event 16524 frame 38 conf 0.773) (confidence 0.85).\n- Smoke present throughout the incident with 47 detections and peak confidence 0.788; smoke tracks 889 and 891 persist and shift leftward (evidence: event 16539 frame 82 conf 0.788, event 16501 frame 20 conf 0.643, event 16535 frame 44 conf 0.618) (confidence 0.78).\n- Fire confidence rises from ~0.375 at frame 18 to peak 0.785 at frame 32, then remains above 0.6 for remainder of tracked window (evidence: event 16500 frame 18 conf 0.375, event 16518 frame 32 conf 0.785, event 16524 frame 38 conf 0.773) (confidence 0.82).\n- No people detected in any frame; crowd data reports people_max=0, people_start=0, people_end=0 (evidence: crowd people_max: 0, people_start: 0, people_end: 0) (confidence 1.0).\n- Verification verdict: confirmed with confidence 0.92; fire class detected persistently across 17/24 frames (71% overall, 10/10 in best window frames 12-30); fire boxes clearly visible in multiple frames (frames 32, 38, 26) with box area 9.96%-24.58% of frame (evidence: event 16539 frame 82, event 16518 frame 32, event 16524 frame 38, event 16511 frame 26).\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.92\n- **Main uncertainty**: Intermittent detection reliability; confidence drops below 0.5 in frames 14 (0.432), 16 (0.481), 18 (0.375), 20 (fire conf 0.599 but smoke conf 0.643), and 46 (0.494), and the last window (frames 30-82) shows 8/10 fire detections with varying confidence some frames < 0.5.\n\n### Actions taken\n- Alert raised: high severity fire confirmed in warehouse smoke_3.webm - persistent fire track 892 growing from frame 12 to 46, smoke tracks 889/891 shifting leftward, no people detected nearby\n- Recommended actions: Trigger fire alarm for the zone; Notify fire services (101); Start evacuation of nearby people; Keep camera on the area for spread\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification, orchestrator, response\n- **Disagreement**: The analysis agent described smoke first appearing across multiple locations and smoke tracks persisting, while the risk agent noted default severity high and fire persisting >5s; the verification agent confirmed fire with 0.92 confidence. Resolution: The orchestrator synthesized all findings, confirming the fire track persistence and growing area, and escalated to high severity per policy for fires persisting >5s with growing area, despite intermittent low-confidence frames.\n\n### Reality check\n105 automatic checks against the incident data and decision rules: **2 issue(s)**, 0 correction(s).\n- **evidence** (number): \"10 fire detections\" - database has 18 fire detections\n- **risk** (citation): \"event 82\" - event 82 is not evidence of incident #82",
+  "incident_id": 82,
+  "incident_type": "fire",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 41.9,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 21441,
+    "completion_tokens": 7354,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 105,
+    "rc_issues": 2,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #82: fire on smoke_3.webm (peak conf 0.79)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.79). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): default severity high; fire detected with smoke"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 17 of last 24 processed frames (overall ratio 0.71); best 10/10 frames seen in window frames 12-30"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.92): Fire class detected persistently across 17/24 frames (71% overall, 10/10 in best window frames 12-30); Fire boxes clearly visible in multiple frames (frames 32, 38, 26) with box area 9.96%-24.58% of frame"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "Smoke first appears across multiple locations in the warehouse. A fire track begins at frame 12 on the right side of the structure, grows in confidence and size through frame 34, and smoke tracks pers"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Fire confirmed in warehouse smoke_3.webm - persistent fire track 892 growing from frame 12 to 46, smoke tracks 889/891 shifting leftward, no people detected nearby"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "104 checks on claims and rules: 2 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire confirmed in warehouse smoke_3.webm - persistent fire track 892 growing from frame 12 to 46, smoke tracks 889/891 shifting leftward, no people detected nearby"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

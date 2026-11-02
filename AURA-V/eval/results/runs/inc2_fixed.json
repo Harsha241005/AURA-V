@@ -1,0 +1,269 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "No emergency action required. Monitor for any changes in the scene."
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "traffic",
+    "actions": [
+      "No emergency action required. Monitor for any changes in the scene."
+    ],
+    "alert_text": "Verification refuted accident: scene shows train passage, no collision present",
+    "rationale": "Verification verdict 'refuted' with high confidence (0.98). VLM states no collision, visible damage, overturned vehicle, or injured person present. Bounding boxes labeled 'accident' are automated tags on pedestrian/train context, not actual accident. Frames show a freight train passing through a railroad crossing with a pedestrian walking nearby.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A person (track 4) and a vehicle/object (track 60) interact from frame 474 to 548. The person enters the scene from the right, moves leftward, and appears to approach or pass the larger object. The object's bounding box shifts and shrinks over time, while the person's box moves left and drops in Y. By the final frame the person is lower and further left than at the start.",
+      "timeline": [
+        "frame 472: accident track 60 appears with bbox [541.5, 770.7, 706.8, 968.2] (conf 0.467)",
+        "frame 474: accident track 60 bbox [535.4, 767.9, 701.5, 966.9] (conf 0.647); person track 4 appears with bbox [494.8, 743.4, 725.9, 1073.2] (conf 0.868)",
+        "frame 476: person track 4 bbox [501.0, 745.9, 683.4, 1007.7] (conf 0.528)",
+        "frame 484: accident track 60 bbox [492.8, 753.1, 640.7, 933.5] (conf 0.736); person track 4 bbox [469.7, 724.8, 641.8, 978.0] (conf 0.815)",
+        "frame 490: accident track 60 bbox [474.1, 758.0, 610.0, 926.2] (conf 0.736); person track 4 bbox [455.5, 724.2, 620.5, 972.0] (conf 0.778)",
+        "frame 492: accident track 60 bbox [476.8, 763.3, 602.6, 918.3] (conf 0.84); person track 4 bbox [443.1, 724.0, 595.8, 969.5] (conf 0.795)",
+        "frame 520: accident track 60 bbox [422.7, 726.7, 586.9, 969.1] (conf 0.469); person track 4 bbox [421.4, 721.2, 558.9, 970.4] (conf 0.74)",
+        "frame 528: accident track 60 bbox [424.4, 733.2, 561.4, 957.9] (conf 0.737); person track 4 bbox [421.7, 726.1, 552.8, 968.7] (conf 0.698)",
+        "frame 530: accident track 60 bbox [425.2, 729.2, 559.9, 955.0] (conf 0.543); person track 4 bbox [418.2, 723.3, 541.6, 962.8] (conf 0.766)",
+        "frame 548: accident track 60 bbox [431.8, 732.8, 560.7, 950.8] (conf 0.49); person track 4 bbox [415.8, 723.3, 515.2, 930.1] (conf 0.649)"
+      ],
+      "findings": [
+        {
+          "claim": "Two distinct tracks (accident class track 60 and person class track 4) are present from the earliest frames and persist through the end.",
+          "evidence": [
+            "event 385 frame 472",
+            "event 388 frame 474"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "The accident track 60's bounding box shifts leftward and shrinks between frame 472 and frame 548.",
+          "evidence": [
+            "event 385 frame 472",
+            "event 425 frame 548"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Person track 4 moves leftward and its bounding box Y-position decreases (person appears to lower or crouch) from frame 474 to 548.",
+          "evidence": [
+            "event 388 frame 474",
+            "event 425 frame 548"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "The person and the accident track 60 come into closer proximity over time, with overlapping X-ranges by frame 492.",
+          "evidence": [
+            "event 400 frame 492",
+            "event 425 frame 548"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "accident in 21 of 22 frames (frame 472 to 548, track 60)",
+      "best_frames": [
+        "event 400",
+        "event 416",
+        "event 422"
+      ],
+      "findings": [
+        {
+          "claim": "A vehicle collision (accident) is visible from frame 472 to frame 548",
+          "evidence": [
+            "event 385 (frame 472, conf 0.467)",
+            "event 400 (frame 492, conf 0.84)",
+            "event 416 (frame 526, conf 0.793)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "The accident object moves leftwards and slightly downward across the frames",
+          "evidence": [
+            "track 60 bbox progression: frame 472 bbox [541.5, 770.7, 706.8, 968.2] to frame 548 bbox [422.6, 727.5, 534.9, 922.0]"
+          ],
+          "confidence": 0.71
+        }
+      ],
+      "gaps": [
+        "No person detections reported in the provided frames, despite 20 person-class detections in the incident metadata",
+        "Confidence drops below 0.5 in several frames (e.g. event 391 conf 0.496, event 422 conf 0.49, event 424 conf 0.418)"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is high for accident type",
+        "Vehicle crash detected with 21 accident class detections and max confidence 0.84",
+        "Two vehicles involved as per accident classification",
+        "No people on the road or vehicle fire observed",
+        "Crowd trend is stable with only 1 person present",
+        "Past incident 2 had same source and was classified as high severity"
+      ],
+      "findings": [
+        {
+          "claim": "Accident event detected in video 2ES6_car_crash.webm",
+          "evidence": [
+            "event 2",
+            "frames 482-548",
+            "accident class detections (n=21, max_conf=0.84)"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Two vehicles involved in collision",
+          "evidence": [
+            "accident classification with 21 detections"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "No immediate life-threatening conditions (no fire, no people on road)",
+          "evidence": [
+            "crowd trend stable with people_max=1",
+            "no vehicle overturned or on fire signals"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.98,
+    "reasons": [
+      "VLM answer explicitly states no vehicle accident visible: no collision, visible damage, overturned vehicle, or injured person present.",
+      "Frames show a freight train passing through a railroad crossing with a pedestrian walking nearby.",
+      "Bounding boxes labeled \"accident\" overlaid on the pedestrian, indicating automated detection tag rather than actual accident.",
+      "No vehicle damage or collision visible in any of the provided frames (event 416 frame 526, event 402 frame 496, event 391 frame 482)."
+    ],
+    "alternative_explanation": "Automated detection tagged the pedestrian or train context as \"accident\" class, but visually the scene is a normal train passage with no accident.",
+    "evidence": [
+      "event 416 frame 526",
+      "event 402 frame 496",
+      "event 391 frame 482"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nAn automated detector flagged an \"accident\" in video 2ES6_car_crash.webm based on 21 frame-level detections, but verification confirmed the scene is a freight train passing a railroad crossing with a pedestrian; the accident labels are false positives on the train/pedestrian context. The incident is resolved as low severity with no emergency action required.\n\n### Timeline\n- Frame 472: Accident track 60 appears (bbox [541.5, 770.7, 706.8, 968.2], conf 0.467).\n- Frame 474: Accident track 60 bbox updates; person track 4 appears from the right (conf 0.868).\n- Frame 492: Both tracks have overlapping X-ranges, increasing proximity.\n- Frame 526\u2013548: Track 60 and person 4 continue leftward motion; person box lowers/crouches.\n- Frame 548: Final frames show track 60 bbox [431.8, 732.8, 560.7, 950.8] and person 4 bbox [415.8, 723.3, 515.2, 930.1].\n- Frame 526: Verification event checks frames, finding no collision visible.\n\n### Evidence\n- **Detection persistence**: Accident class track 60 detected in 21 of 22 frames (472\u2013548); person class track 4 detected in 20 frames, persisting throughout.\n- **Visual content**: Frames show a freight train passing through a railroad crossing with a pedestrian walking nearby; bounding boxes labeled \"accident\" are automated tags on the train/pedestrian context, not actual collision damage.\n- **Verification verdict**: \"refuted\" with confidence 0.98. VLM explicitly states no vehicle accident visible: no collision, damage, overturned vehicle, or injured person present. Bounding boxes are tags, not visual reality.\n- **Key frames**: Event 385 (frame 472, conf 0.467); Event 400 (frame 492, conf 0.84); Event 416 (frame 526, conf 0.793); Event 425 (frame 548, conf 0.49). Confidence drops below 0.5 in several frames (e.g., event 424 conf 0.418).\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification refuted accident with 0.98 confidence)\n- **Main uncertainty**: Whether any hidden vehicle damage or injury exists outside the visible frames; however, the VLM review of provided frames found no accident indicators.\n\n### Actions taken\n- Alert raised: automatic detector flagged accident (peak conf 0.84).\n- Recommended actions: No emergency action required. Monitor for any changes in the scene. Alert level: none; channel: traffic.\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification.\n- **Disagreement**: risk assigned high severity based on policy default for accident type and 21 detections; verification refuted the accident with high confidence, identifying the scene as a train passage with automated false-positive tags.\n- **Resolution**: The orchestrator synthesized the findings, prioritizing the verification verdict (refuted, 0.98 confidence) over the raw detection count. The final decision set severity to low and closed the alert.",
+  "incident_id": 2,
+  "incident_type": "accident",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 45.7,
+    "llm_calls": 6,
+    "vlm_calls": 3,
+    "prompt_tokens": 29999,
+    "completion_tokens": 4410,
+    "providers": [
+      "gemini",
+      "nim"
+    ],
+    "tool_calls": 16,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #2: accident on 2ES6_car_crash.webm (peak conf 0.84)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a accident incident (peak confidence 0.84). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.9): Policy default severity is high for accident type; Vehicle crash detected with 21 accident class detections and max confidence 0.84"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "accident in 21 of 22 frames (frame 472 to 548, track 60)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.98): VLM answer explicitly states no vehicle accident visible: no collision, visible damage, overturned vehicle, or injured person present.; Frames show a freight train passing through a railroad crossing with a pedestrian walking nearby."
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A person (track 4) and a vehicle/object (track 60) interact from frame 474 to 548. The person enters the scene from the right, moves leftward, and appears to approach or pass the larger object. The ob"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted accident: scene shows train passage, no collision present"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

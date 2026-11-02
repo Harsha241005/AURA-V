@@ -1,0 +1,274 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "fire-safety",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire confirmed at HOTEL DE VILLE building - smoke and flames spreading across roof",
+    "rationale": "Verification confirmed fire with thick smoke on roof, persisting across 89% of processed frames. Fire truck present. 28 people detected near fire area. Severity set to high per policy default for fire incidents with persistent smoke and flame.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "{\n  \"summary\": \"A fire breaks out at a building identified as HOTEL DE VILLE, starting with smoke and small fire detections before larger fire tracks appear. Firefighting resources (a white fire truck ladder) are present and spraying water, but the fire spreads across the roof throughout the clip. A single person is detected in the scene, and smoke expands significantly over time.\",\n  \"timeline\": [\n    \"frame 8: Smoke detected (event 9092, track 132) at the building facade.\",\n    \"frame 154: First fire detected (event 9241, track 228) near the right side of the building.\",\n    \"frame 264: Seco",
+      "parse_error": true,
+      "asks": []
+    },
+    "evidence": {
+      "strength": "strong",
+      "persistence": "fire in 953 of last 1068 processed frames (overall ratio 0.89); best 10/10 consecutive frames (frames 84-102); smoke seen in 6 of last 7 frames (events 9112, 9105, 9119, 9099, 9108, 9116)",
+      "best_frames": [
+        "event 9371 (frame 254, fire conf 0.446)",
+        "event 9735 (frame 472, fire conf 0.775)",
+        "event 9112 (frame 44, smoke conf 0.855)",
+        "event 9105 (frame 32, smoke conf 0.846)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire is continuously detected across the majority of processed frames",
+          "evidence": [
+            "event 9112 (frame 44, smoke conf 0.855)",
+            "event 9105 (frame 32, smoke conf 0.846)",
+            "event 9119 (frame 56, smoke conf 0.839)",
+            "event 9099 (frame 20, smoke conf 0.831)",
+            "event 9108 (frame 38, smoke conf 0.822)",
+            "event 9116 (frame 50, smoke conf 0.801)",
+            "event 9371 (frame 254, fire conf 0.446)",
+            "event 9735 (frame 472, fire conf 0.775)",
+            "event 12477 (frame 2044, fire conf 0.745)"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "Smoke is present in early frames and persists alongside fire",
+          "evidence": [
+            "event 9112 (frame 44, smoke conf 0.855)",
+            "event 9105 (frame 32, smoke conf 0.846)",
+            "event 9119 (frame 56, smoke conf 0.839)",
+            "event 9099 (frame 20, smoke conf 0.831)",
+            "event 9108 (frame 38, smoke conf 0.822)",
+            "event 9116 (frame 50, smoke conf 0.801)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Fire track 407 moves horizontally across the frame from frame 1010 to 1076",
+          "evidence": [
+            "track 407 points frames 1010-1076, avg speed 3.66 px/frame, cx increasing from 1325 to 1370"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Peak fire confidence 0.901 recorded in the incident metadata but not observed in the provided events list",
+          "evidence": [
+            "incident metadata peak_conf 0.901 for class fire",
+            "no event in events list has conf >= 0.9"
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "gaps": [
+        "No person detections after frame 138 (event 9207, conf 0.419); only 28 person detections total across 2136 frames, suggesting person is not central to the fire scene",
+        "Confidence values for fire events drop below 0.4 after frame 1500 (e.g. event 11608 conf 0.412, event 11696 conf 0.443)",
+        "The peak fire confidence of 0.901 from incident metadata is not present in the events list; source of that value is unclear"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.95,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Fire detected with smoke (classes_seen: [fire, smoke])",
+        "Fire has persisted across 2136 frames (from frame 14 to 2150)",
+        "Peak confidence 0.901 indicates strong detection reliability",
+        "28 persons detected near the fire area",
+        "Crowd trend is stable with people_max of 1",
+        "Evidence frames: 8 key frames captured"
+      ],
+      "findings": [
+        {
+          "claim": "Fire incident detected in fire_1.webm",
+          "evidence": [
+            "event 59",
+            "frame 14",
+            "frame 2150"
+          ],
+          "confidence": 0.98
+        },
+        {
+          "claim": "Smoke present alongside fire",
+          "evidence": [
+            "event 59 detections_by_class: smoke n=1051"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "People near the fire area",
+          "evidence": [
+            "event 59 detections_by_class: person n=28, max_conf 0.768"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.98,
+    "visibility": "good",
+    "reasons": [
+      "Fire and thick black smoke clearly visible on roof of HOTEL DE VILLE building across multiple frames",
+      "Persistence: 953/1068 frames (89%) classified as fire, best 10/10 window (frames 84-102)",
+      "Evidence frames 9112, 9105, 9119, 9099 show smoke boxes covering 24-45% of 1920x1080 frames",
+      "VLM independently confirms: uncontrolled fire on roof, flames widespread, no people near fire, fire truck ladder present"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 9112 frame 44",
+      "event 9105 frame 32",
+      "event 9119 frame 56",
+      "event 9099 frame 20"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fire incident was confirmed at the HOTEL DE VILLE building, originating from smoke and small fire detections that spread across the roof throughout the 2136-frame video clip. Verification confirmed persistent fire and thick smoke covering 89% of processed frames, with firefighting resources present and 28 people detected in the vicinity. The team set the final severity to high per policy default for persistent fire incidents.\n\n### Timeline\n- frame 14: Incident start (first fire detection)\n- frame 20: Smoke detected (event 9099, smoke conf 0.831)\n- frame 32: Smoke detected (event 9105, smoke conf 0.846)\n- frame 44: Smoke detected (event 9112, smoke conf 0.855)\n- frame 56: Smoke detected (event 9119, smoke conf 0.839)\n- frame 84-102: Best 10/10 consecutive frames with fire detection\n- frame 154: First fire detected (event 9241, track 228) near right side of building\n- frame 254: Fire event 9371 (fire conf 0.446)\n- frame 472: Fire event 9735 (fire conf 0.775)\n- frame 2044: Fire event 12477 (fire conf 0.745)\n- frame 2150: Incident end (last frame)\n\n### Evidence\n- Fire detected across 953 of last 1068 processed frames (overall ratio 0.89), demonstrating strong persistence (evidence: event 59 metadata; analysis finding on frame continuity)\n- Smoke present in early frames and persists alongside fire: events 9112 (frame 44, smoke conf 0.855), 9105 (frame 32, smoke conf 0.846), 9119 (frame 56, smoke conf 0.839), 9099 (frame 20, smoke conf 0.831), 9108 (frame 38, smoke conf 0.822), 9116 (frame 50, smoke conf 0.801) (evidence: analysis findings on smoke persistence)\n- Fire track 407 moves horizontally across frame from frame 1010 to 1076, avg speed 3.66 px/frame, cx increasing from 1325 to 1370 (evidence: analysis timeline claim)\n- Peak fire confidence 0.901 recorded in incident metadata but not observed in the provided events list (evidence: verification finding on confidence discrepancy; gaps section note)\n- 28 person detections total across 2136 frames, max conf 0.768 (evidence: risk findings; detections_by_class)\n- Firefighting resources (white fire truck ladder) present and spraying water (evidence: analysis summary)\n- VLM independently confirms: uncontrolled fire on roof, flames widespread, no people near fire, fire truck ladder present (evidence: verification reasons)\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.98 (verification confirmed)\n- **Main uncertainty**: The peak fire confidence of 0.901 from incident metadata is not present in the events list; the source of that value is unclear and could affect confidence in the exact confidence scoring\n\n### Actions taken\n- Alert raised: [high] Fire confirmed at HOTEL DE VILLE building - smoke and flames spreading across roof\n- Recommended actions: Trigger fire alarm for the zone, Notify fire services (101), Start evacuation of nearby people, Keep camera on the area for spread\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification\n- **Disagreement/resolution**: The verification agent confirmed the fire as real with confidence 0.98, while the analysis agent noted the peak confidence 0.901 from metadata was not in the events list. This was resolved by the verification agent's independent VLM confirmation of fire on roof, and the team ultimately accepted the high severity per policy default for fire incidents with persistent smoke and flame. The confidence discrepancy remains as the main uncertainty.\n\n### Reality check\n74 automatic checks against the incident data and decision rules: **2 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 59\" - event 59 is not evidence of incident #59\n- **verification** (citation): \"frames 9112\" - frame 9112 is outside the incident (frames 14-2150)",
+  "incident_id": 59,
+  "incident_type": "fire",
+  "mode": "fixed",
+  "backend": "direct+direct+unparsed",
+  "metrics": {
+    "wall_s": 54.0,
+    "llm_calls": 7,
+    "vlm_calls": 2,
+    "prompt_tokens": 30344,
+    "completion_tokens": 6724,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 74,
+    "rc_issues": 2,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #59: fire on fire_1.webm (peak conf 0.90)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.90). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.95): Policy default severity is high for fire incidents; Fire detected with smoke (classes_seen: [fire, smoke])"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 953 of last 1068 processed frames (overall ratio 0.89); best 10/10 consecutive frames (frames 84-102); smoke seen in 6 of last 7 frames (events 9112, 9105, 9119, 9099, 9108, 9116)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.98): Fire and thick black smoke clearly visible on roof of HOTEL DE VILLE building across multiple frames; Persistence: 953/1068 frames (89%) classified as fire, best 10/10 window (frames 84-102)"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "{\n  \"summary\": \"A fire breaks out at a building identified as HOTEL DE VILLE, starting with smoke and small fire detections before larger fire tracks appear. Firefighting resources (a white fire truck"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Fire confirmed at HOTEL DE VILLE building - smoke and flames spreading across roof"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "73 checks on claims and rules: 2 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire confirmed at HOTEL DE VILLE building - smoke and flames spreading across roof"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

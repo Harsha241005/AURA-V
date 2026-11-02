@@ -1,0 +1,81 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "low",
+  "alert_level": "medium",
+  "actions": [
+    "Monitor until person leaves frame",
+    "Log incident for review"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "low",
+    "alert_level": "medium",
+    "actions": [
+      "Monitor until person leaves frame",
+      "Log incident for review"
+    ],
+    "alert_text": "Low-confidence fall detected; person remains seated and appears unharmed. No immediate action required.",
+    "report_markdown": "### Summary\nIncident ID 70 from video fall_1.mp4 shows a person falling and sitting on the ground at a skate park. The fall was detected across 160 frames (244\u2013404) with a peak confidence of 0.648. The person is seen smiling and staying seated, indicating no serious injury.\n\n### Evidence\n- Fall class detections span frames 238\u2013404 (event IDs 13801\u201313997).\n- Peak detection at frame 268 (pose_down, conf 0.886) and frame 330 (fall, conf 0.568).\n- Track 276 consistently shows person pose_down and fall tags throughout the window.\n- VLM description confirms person smiling, unharmed, sitting after a fall.\n- Crowd analysis shows only 1 person, stable trend.\n\n### Assessment\nThe fall is confirmed by multiple frame-level detections (pose_down and fall classes). The person quickly recovered to a seated position, smiled at the camera, and remained there for the rest of the clip. No signs of distress, injury, or need for help were observed. The overall ratio of fall/pose_down detections is 1.0 (84/84 frames), but the low peak confidence (0.648) and the person's immediate recovery suggest a minor incident.\n\n### Actions taken\n- Monitor the scene until the person leaves the frame.\n- Log the incident for review and pattern analysis.\n- No emergency services called; no staff dispatched as the person appears unharmed.",
+    "asks": [],
+    "reality_check_correction": "confirmed_below_policy"
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 70 from video fall_1.mp4 shows a person falling and sitting on the ground at a skate park. The fall was detected across 160 frames (244\u2013404) with a peak confidence of 0.648. The person is seen smiling and staying seated, indicating no serious injury.\n\n### Evidence\n- Fall class detections span frames 238\u2013404 (event IDs 13801\u201313997).\n- Peak detection at frame 268 (pose_down, conf 0.886) and frame 330 (fall, conf 0.568).\n- Track 276 consistently shows person pose_down and fall tags throughout the window.\n- VLM description confirms person smiling, unharmed, sitting after a fall.\n- Crowd analysis shows only 1 person, stable trend.\n\n### Assessment\nThe fall is confirmed by multiple frame-level detections (pose_down and fall classes). The person quickly recovered to a seated position, smiled at the camera, and remained there for the rest of the clip. No signs of distress, injury, or need for help were observed. The overall ratio of fall/pose_down detections is 1.0 (84/84 frames), but the low peak confidence (0.648) and the person's immediate recovery suggest a minor incident.\n\n### Actions taken\n- Monitor the scene until the person leaves the frame.\n- Log the incident for review and pattern analysis.\n- No emergency services called; no staff dispatched as the person appears unharmed.\n\n### Reality check\n7 automatic checks against the incident data and decision rules: **1 issue(s)**, 1 correction(s).\n- **response** (rule): \"alert=none, verification=confirmed\" - a confirmed fall incident cannot be below the policy default (medium) \u2192 *alert_level none -> medium*",
+  "incident_id": 70,
+  "incident_type": "fall",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 20.4,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 15336,
+    "completion_tokens": 1422,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 7,
+    "rc_issues": 1,
+    "rc_corrections": 1
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #70: fall on fall_1.mp4 (peak conf 0.65)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / low / alert: none"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "7 checks on claims and rules: 1 issue(s); corrected: confirmed_below_policy -> alert medium"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Low-confidence fall detected; person remains seated and appears unharmed. No immediate action required."
+    }
+  ]
+}

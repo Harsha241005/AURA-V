@@ -1,0 +1,294 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher"
+    ],
+    "alert_text": "Persistent smoke detected in forest area, medium severity confirmed",
+    "rationale": "Verification confirmed persistent smoke across all 32 frames with peak confidence 0.632. No people detected. Smoke persists >10s and meets medium-severity criteria. No flames observed but smoke plume expanding.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A smoke event was detected in a forest setting from frame 2 to frame 76, with a single smoke track (track_id 1036) spanning the entire duration. The smoke appears to originate from a ground-level fire that spreads from the background toward the foreground, with the bounding box shifting slightly over time. No people were detected at any point in the footage.",
+      "timeline": [
+        "frame 2: Smoke detected at conf 0.563, track 1036, bbox [3.1, 17.9, 1911.1, 743.9]",
+        "frame 4: Smoke detected at conf 0.446, track 1036, bbox [0.0, 16.1, 1920.0, 749.6]",
+        "frame 8: Smoke detected at conf 0.565, track 1036, bbox [0.0, 15.6, 1920.0, 757.5]",
+        "frame 10: Smoke detected at conf 0.496, track 1036, bbox [0.0, 15.1, 1920.0, 761.4]",
+        "frame 12: Smoke detected at conf 0.489, track 1036, bbox [0.0, 15.0, 1920.0, 766.2]",
+        "frame 14: Smoke detected at conf 0.507, track 1036, bbox [0.0, 14.9, 1920.0, 768.8]",
+        "frame 18: Smoke detected at conf 0.533, track 1036, bbox [0.0, 16.4, 1920.0, 758.9]",
+        "frame 20: Smoke detected at conf 0.498, track 1036, bbox [0.0, 17.0, 1920.0, 759.1]",
+        "frame 22: Smoke detected at conf 0.59, track 1036, bbox [0.0, 17.1, 1920.0, 761.3]",
+        "frame 28: Smoke detected at conf 0.462, track 1036, bbox [0.0, 17.8, 1920.0, 758.8]",
+        "frame 30: Smoke detected at conf 0.429, track 1036, bbox [0.0, 16.1, 1920.0, 769.1]",
+        "frame 32: Smoke detected at conf 0.632, track 1036, bbox [0.0, 15.2, 1920.0, 774.0]",
+        "frame 36: Smoke detected at conf 0.486, track 1036, bbox [0.0, 15.0, 1920.0, 766.8]",
+        "frame 38: Smoke detected at conf 0.39, track 1036, bbox [8.3, 16.3, 1916.6, 755.3]",
+        "frame 40: Smoke detected at conf 0.427, track 1036, bbox [7.3, 16.7, 1915.0, 755.0]",
+        "frame 44: Smoke detected at conf 0.422, track 1036, bbox [0.0, 14.9, 1920.0, 764.7]",
+        "frame 50: Smoke detected at conf 0.418, track 1036, bbox [6.1, 14.2, 1920.0, 754.9]",
+        "frame 52: Smoke detected at conf 0.588, track 1036, bbox [13.0, 15.4, 1909.7, 747.2]",
+        "frame 54: Smoke detected at conf 0.494, track 1036, bbox [17.6, 15.7, 1903.2, 741.3]",
+        "frame 60: Smoke detected at conf 0.475, track 1036, bbox [10.4, 16.2, 1909.5, 745.0]",
+        "frame 62: Smoke detected at conf 0.45, track 1036, bbox [5.1, 16.3, 1914.7, 748.8]",
+        "frame 64: Smoke detected at conf 0.39, track 1036, bbox [4.1, 16.3, 1915.8, 749.3]",
+        "frame 66: Smoke detected at conf 0.43, track 1036, bbox [0.0, 16.2, 1920.0, 753.4]",
+        "frame 70: Smoke detected at conf 0.383, track 1036, bbox [8.3, 16.7, 1911.6, 745.6]",
+        "frame 76: Smoke detected at conf 0.377, track 1036, bbox [0.0, 22.0, 1920.0, 887.5]"
+      ],
+      "findings": [
+        {
+          "claim": "A single smoke track (track_id 1036) persists from frame 2 to frame 76 across the entire footage.",
+          "evidence": [
+            "event 17227 (frame 2)",
+            "event 17258 (frame 76)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "The smoke bounding box shifts position over time, with x-coordinate varying between 0.0 and 13.0 and y-coordinate between 14.2 and 22.0, while width remains at 1920.0 and height grows from ~744 to ~888.",
+          "evidence": [
+            "event 17227 (frame 2) bbox width 1911.1",
+            "event 17258 (frame 76) bbox height 887.5"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "No people were detected at any frame in the footage.",
+          "evidence": [
+            "crowd.people_max: 0",
+            "crowd.people_start: 0",
+            "crowd.people_end: 0",
+            "crowd.trend: no people detected"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "32/32 processed frames (1.0 ratio); smoke seen in every processed frame; best 10-frame window: 10/10 (frames 2-20); last 10-frame window: 10/10 (frames 52-76)",
+      "best_frames": [
+        "event 17249 (frame 52)",
+        "event 17230 (frame 8)",
+        "event 17233 (frame 14)",
+        "event 17242 (frame 34)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke is present throughout the entire 68-frame duration (frames 2\u201376).",
+          "evidence": [
+            "event 17230 (frame 8)",
+            "event 17233 (frame 14)",
+            "event 17242 (frame 34)",
+            "event 17249 (frame 52)"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "A single smoke track (track_id 1036) spans all 32 detected frames.",
+          "evidence": [
+            "event 17227 (frame 2) through event 17258 (frame 76)"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No visible flame or fire pixels reported; only smoke class detected.",
+        "Confidence values drop below 0.5 after frame 44 (e.g. frame 66: 0.43, frame 76: 0.377).",
+        "The track bbox widens over time (e.g. frame 76 h=887 vs frame 2 h=743), suggesting possible detection drift or expanding smoke plume."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.7,
+      "factors": [
+        "default severity medium",
+        "smoke persists > 10s (68 frames)",
+        "no people detected",
+        "peak confidence 0.632 below fire-detection threshold"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected in smoke_5.webm from frame 8 to frame 76.",
+          "evidence": [
+            "event 91, frames 8-76"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "No people detected in the scene.",
+          "evidence": [
+            "crowd: people_max 0, people_start 0, people_end 0"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Smoke density and duration meet policy medium-severity criteria.",
+          "evidence": [
+            "68 frames open, peak_conf 0.632"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Smoke detected across 32 of 32 processed frames (1.0 ratio), indicating persistent detection",
+      "Best 10-frame window shows 10/10 frames with smoke (frames 2-20)",
+      "VLM confirms clear, pervasive smoke from a fire, not steam/fog/dust/cooking/exhaust",
+      "All evidence frames show large smoke boxes covering ~67-70% of 1920x1080 frames"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 17249 frame 52",
+      "event 17230 frame 8",
+      "event 17233 frame 14",
+      "event 17242 frame 34"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA smoke detection event was identified in the forest footage `smoke_5.webm` spanning frames 2 to 76, with a single persistent smoke track (track_id 1036) observed across all 32 processed frames. Verification confirmed the detection is real and pervasive, and the incident was classified as medium severity due to the sustained smoke duration and absence of people, though no visible flames were reported.\n\n### Timeline\n- **frame 2**: Smoke first detected (conf 0.563, track 1036)\n- **frame 8**: Smoke detected (conf 0.565, track 1036)\n- **frame 14**: Smoke detected (conf 0.507, track 1036)\n- **frame 32**: Peak confidence 0.632 recorded (track 1036)\n- **frame 44**: Last frame with confidence above 0.5 (conf 0.422)\n- **frame 52**: Smoke detected (conf 0.588, track 1036)\n- **frame 76**: Smoke last detected (conf 0.377, track 1036)\n\n### Evidence\n- Smoke class detected in **32 of 32 processed frames** (1.0 persistence ratio), with the best 10-frame window showing 10/10 frames positive (frames 2\u201320) and the last window 10/10 (frames 52\u201376).\n- Single smoke track **track_id 1036** spans from **event 17227 (frame 2)** through **event 17258 (frame 76)**.\n- Bounding box shifts over time: x varies 0.0\u201313.0, y varies 14.2\u201322.0, width remains ~1920.0, height grows from ~744 to ~887.5.\n- **No people detected** at any frame (`crowd.people_max: 0`, `crowd.people_start: 0`, `crowd.people_end: 0`).\n- Verification verdict: **confirmed** (confidence 0.95); VLM confirms clear, pervasive smoke from a fire, not steam/fog/dust/cooking/exhaust.\n- Gaps: Confidence drops below 0.5 after frame 44; no visible flame or fire pixels reported; bbox height expansion may indicate detection drift.\n\n### Assessment\n- **Severity**: medium\n- **Confidence**: 0.95 (verification confirmed), 0.7 (risk assessment)\n- **Main uncertainty**: The expanding bounding box and declining confidence after frame 44 could indicate detection drift or a naturally expanding smoke plume; without flame confirmation, the exact source remains ambiguous.\n\n### Actions taken\n- Alert raised at **medium** level on channel `fire-safety`.\n- Recommended actions: Send a guard to check the source; Prepare fire extinguisher.\n- Alert text: \"Persistent smoke detected in forest area, medium severity confirmed\"\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification.\n- **Disagreement**: None significant; all specialists concurred on persistent smoke detection and medium severity.\n- **Resolution**: Verification confirmed the detection across all frames; the orchestrator consolidated findings and issued the final medium-severity alert.\n\n### Reality check\n84 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 91\" - event 91 is not evidence of incident #91",
+  "incident_id": 91,
+  "incident_type": "smoke",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 36.9,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 37441,
+    "completion_tokens": 5836,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 84,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #91: smoke on smoke_5.webm (peak conf 0.63)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.63). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.7): default severity medium; smoke persists > 10s (68 frames)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "32/32 processed frames (1.0 ratio); smoke seen in every processed frame; best 10-frame window: 10/10 (frames 2-20); last 10-frame window: 10/10 (frames 52-76)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Smoke detected across 32 of 32 processed frames (1.0 ratio), indicating persistent detection; Best 10-frame window shows 10/10 frames with smoke (frames 2-20)"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A smoke event was detected in a forest setting from frame 2 to frame 76, with a single smoke track (track_id 1036) spanning the entire duration. The smoke appears to originate from a ground-level fire"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Persistent smoke detected in forest area, medium severity confirmed"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "83 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Persistent smoke detected in forest area, medium severity confirmed"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

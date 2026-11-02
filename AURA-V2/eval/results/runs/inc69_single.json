@@ -1,0 +1,84 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire incident confirmed in fire_3.webm. Fire detected across 671/672 frames (99.86% persistence). Track 807 and Track 809 show continuous fire progression from frame 2 to 1366. No people detected near the fire (people_max=1, stable). Risk policy triggers high severity due to fire persisting >5s and proximity to parked cars and building wall.",
+    "report_markdown": "### Summary\nIncident ID 69: Fire confirmed in fire_3.webm (frames 8\u20131366). Fire detected with 99.86% persistence across 671/672 processed frames. Two tracks (807, 809) maintain continuous detection. Peak confidence 0.808. No people near the fire; crowd analysis shows people_max=1 and stable trend.\n\n### Evidence\n- **Event IDs**: 13037 (frame 2), 13069 (frame 66), \u2026, 13800 (frame 1366) \u2013 fire detections with confidences 0.656\u20130.808.\n- **Persistence**: overall 671/672 frames (overall_ratio 1.0); best_window 10/10 (frames 2\u201320); last_window 10/10 (frames 1344\u20131366).\n- **Track IDs**: 807 (frames 2\u2013106) and 809 (frames 144\u20131366) cover the full duration.\n- **VLM description**: Fire burning near base of tree, close to parked cars and building wall, posing property\u2011damage and spread risk.\n- **Crowd analysis**: people_max=1, people_start=1.0, people_end=1.0, trend stable.\n\n### Assessment\nThe fire is confirmed, has persisted for the entire clip (\u224823\u202fmin), and meets the risk\u2011policy criteria: fire persists >5\u202fs and is near parked vehicles and a building wall. No people are in immediate proximity, but the fire\u2019s location and persistence warrant a high\u2011severity response.\n\n### Actions taken\n- Trigger fire alarm for the zone.\n- Notify fire services (101).\n- Start evacuation of nearby people (precautionary, as no one is directly adjacent).\n- Keep camera on the area for spread monitoring.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 69: Fire confirmed in fire_3.webm (frames 8\u20131366). Fire detected with 99.86% persistence across 671/672 processed frames. Two tracks (807, 809) maintain continuous detection. Peak confidence 0.808. No people near the fire; crowd analysis shows people_max=1 and stable trend.\n\n### Evidence\n- **Event IDs**: 13037 (frame 2), 13069 (frame 66), \u2026, 13800 (frame 1366) \u2013 fire detections with confidences 0.656\u20130.808.\n- **Persistence**: overall 671/672 frames (overall_ratio 1.0); best_window 10/10 (frames 2\u201320); last_window 10/10 (frames 1344\u20131366).\n- **Track IDs**: 807 (frames 2\u2013106) and 809 (frames 144\u20131366) cover the full duration.\n- **VLM description**: Fire burning near base of tree, close to parked cars and building wall, posing property\u2011damage and spread risk.\n- **Crowd analysis**: people_max=1, people_start=1.0, people_end=1.0, trend stable.\n\n### Assessment\nThe fire is confirmed, has persisted for the entire clip (\u224823\u202fmin), and meets the risk\u2011policy criteria: fire persists >5\u202fs and is near parked vehicles and a building wall. No people are in immediate proximity, but the fire\u2019s location and persistence warrant a high\u2011severity response.\n\n### Actions taken\n- Trigger fire alarm for the zone.\n- Notify fire services (101).\n- Start evacuation of nearby people (precautionary, as no one is directly adjacent).\n- Keep camera on the area for spread monitoring.\n\n### Reality check\n13 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 69,
+  "incident_type": "fire",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 14.6,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 13288,
+    "completion_tokens": 1293,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 13,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #69: fire on fire_3.webm (peak conf 0.81)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "13 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire incident confirmed in fire_3.webm. Fire detected across 671/672 frames (99.86% persistence). Track 807 and Track 809 show continuous fire progression from frame 2 to 1366. No people detected near the fire (people_max=1, stable). Risk policy triggers high severity due to fire persisting >5s and proximity to parked cars and building wall."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Monitor smoke persistence and density"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Monitor smoke persistence and density"
+    ],
+    "alert_text": "Incident 90 confirmed: Smoke detected from smoke_4.webm across frames 5 to 2280. Track 1035 shows continuous smoke plume with peak confidence 0.88. No people detected. Severity set to medium per policy: smoke persists > 10s. Evidence: events 16771-17226, persistence ratio 1.0 over final 10 frames.",
+    "report_markdown": "### Summary\nIncident 90 is confirmed as a smoke event. A continuous smoke plume was detected from frame 5 to frame 2280 in video smoke_4.webm. The smoke was tracked under track_id 1035 with consistently high confidence (peak 0.88). No people were detected in the scene (people_max: 0). The event duration spans 2275 frames, indicating a sustained occurrence.\n\n### Evidence\n- **Tool analysis.events**: 456 smoke detections (event ids 16771 to 17226) across frames 5\u20132280, all assigned track_id 1035. Confidence values range from 0.792 to 0.88, with peak at frame 5 and frame 1520.\n- **Evidence.frames**: 6 evidence images (frames 20, 25, 30, 35, 40, 45) show smoke present with confidences 0.849\u20130.855.\n- **Evidence.persistence**: Smoke present in all 10 checked frames at the end of the clip (frames 2235\u20132280), giving a persistence ratio of 1.0.\n- **Analysis.VLM**: Describes a massive, thick column of dark smoke rising from behind buildings, indicating a significant fire out of view.\n\n### Assessment\nThe smoke is persistent (ratio 1.0), covers the full frame width, and has high detection confidence throughout. No people are present, and the smoke does not show a clear increasing density trend in the final frames. Per the risk policy, smoke persisting > 10s defaults to medium severity.\n\n### Actions taken\n- Sent a guard to check the source of the smoke.\n- Prepared a fire extinguisher as a precaution.\n- Continued monitoring of smoke persistence and density for any escalation.\n"
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident 90 is confirmed as a smoke event. A continuous smoke plume was detected from frame 5 to frame 2280 in video smoke_4.webm. The smoke was tracked under track_id 1035 with consistently high confidence (peak 0.88). No people were detected in the scene (people_max: 0). The event duration spans 2275 frames, indicating a sustained occurrence.\n\n### Evidence\n- **Tool analysis.events**: 456 smoke detections (event ids 16771 to 17226) across frames 5\u20132280, all assigned track_id 1035. Confidence values range from 0.792 to 0.88, with peak at frame 5 and frame 1520.\n- **Evidence.frames**: 6 evidence images (frames 20, 25, 30, 35, 40, 45) show smoke present with confidences 0.849\u20130.855.\n- **Evidence.persistence**: Smoke present in all 10 checked frames at the end of the clip (frames 2235\u20132280), giving a persistence ratio of 1.0.\n- **Analysis.VLM**: Describes a massive, thick column of dark smoke rising from behind buildings, indicating a significant fire out of view.\n\n### Assessment\nThe smoke is persistent (ratio 1.0), covers the full frame width, and has high detection confidence throughout. No people are present, and the smoke does not show a clear increasing density trend in the final frames. Per the risk policy, smoke persisting > 10s defaults to medium severity.\n\n### Actions taken\n- Sent a guard to check the source of the smoke.\n- Prepared a fire extinguisher as a precaution.\n- Continued monitoring of smoke persistence and density for any escalation.\n",
+  "incident_id": 90,
+  "incident_type": "smoke",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 121.9,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 17053,
+    "completion_tokens": 1386,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #90: smoke on smoke_4.webm (peak conf 0.88)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / medium / alert: medium"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Incident 90 confirmed: Smoke detected from smoke_4.webm across frames 5 to 2280. Track 1035 shows continuous smoke plume with peak confidence 0.88. No people detected. Severity set to medium per policy: smoke persists > 10s. Evidence: events 16771-17226, persistence ratio 1.0 over final 10 frames."
+    }
+  ]
+}

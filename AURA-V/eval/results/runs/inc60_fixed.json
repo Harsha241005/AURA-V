@@ -1,0 +1,293 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "fire-safety",
+    "actions": [],
+    "alert_text": "Verification refuted fire incident; no active fire detected",
+    "rationale": "Verification verdict 'refuted' with confidence 0.92: all smoke events occur in frames 70-90, well before the fire persistence window (frames 228-264) which shows no smoke or fire. The detector's peak confidence 0.732 is from smoke, not fire, and no fire spread occurs in later frames. VLM assessment indicates smoke from a contained, harmless source.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A smoke track (track 738) moves across a wooded canal bank from frame 26 to 264, with no concurrent person detections beyond a single low-confidence person detection at frame 126. Smoke confidence rises from 0.358 to a peak of 0.732, then declines. The VLM description of firefighters and water spray is not supported by the detection data, which shows only smoke and one ambiguous person detection.",
+      "timeline": [
+        "frame 26: Smoke track 738 begins at bbox [38.5, 35.1, 555.1, 481.5] with confidence 0.358.",
+        "frame 38: Smoke track 738 moves to [38.3, 44.6, 541.8, 475.7] conf 0.37.",
+        "frame 52: Smoke track 738 moves to [116.3, 36.6, 591.2, 422.2] conf 0.354.",
+        "frame 80: Smoke track 738 moves to [119.3, 27.9, 652.5, 401.0] conf 0.664.",
+        "frame 86: Smoke track 738 moves to [94.1, 22.4, 678.3, 409.9] conf 0.643.",
+        "frame 94: Smoke track 738 moves to [71.3, 13.4, 692.4, 420.4] conf 0.712.",
+        "frame 102: Smoke track 738 moves to [38.2, 13.5, 704.2, 444.2] conf 0.478.",
+        "frame 108: Smoke track 738 moves to [70.6, 14.2, 685.4, 405.3] conf 0.635.",
+        "frame 116: Smoke track 738 moves to [31.1, 14.6, 662.6, 415.0] conf 0.613.",
+        "frame 122: Smoke track 738 moves to [6.1, 19.4, 672.7, 450.8] conf 0.705.",
+        "frame 130: Smoke track 738 moves to [31.0, 15.9, 663.5, 429.8] conf 0.648.",
+        "frame 136: Smoke track 738 moves to [19.3, 18.5, 697.9, 468.1] conf 0.484.",
+        "frame 144: Smoke track 738 moves to [28.7, 17.0, 661.8, 438.7] conf 0.659.",
+        "frame 152: Smoke track 738 moves to [32.4, 15.0, 681.5, 449.2] conf 0.573.",
+        "frame 158: Smoke track 738 moves to [25.7, 12.7, 668.3, 447.8] conf 0.671.",
+        "frame 166: Smoke track 738 moves to [8.0, 13.9, 638.7, 453.8] conf 0.381.",
+        "frame 174: Smoke track 738 moves to [15.2, 25.4, 625.7, 455.1] conf 0.365.",
+        "frame 184: Smoke track 738 moves to [59.5, 19.5, 665.1, 433.6] conf 0.689.",
+        "frame 200: Smoke track 738 moves to [46.9, 16.8, 668.9, 432.8] conf 0.461.",
+        "frame 208: Smoke track 738 moves to [40.3, 15.8, 686.7, 438.8] conf 0.678.",
+        "frame 218: Smoke track 738 moves to [27.5, 12.2, 673.0, 431.3] conf 0.382.",
+        "frame 226: Smoke track 738 moves to [18.4, 11.5, 698.3, 453.9] conf 0.484.",
+        "frame 234: Smoke track 738 moves to [37.0, 13.0, 672.2, 425.4] conf 0.38.",
+        "frame 242: Smoke track 738 moves to [41.5, 13.4, 675.3, 421.9] conf 0.474.",
+        "frame 264: Smoke track 738 ends at [40.0, 13.2, 678.4, 422.4] conf 0.364."
+      ],
+      "findings": [
+        {
+          "claim": "Smoke track 738 persists from frame 26 to frame 264, moving across the frame from left/top to right/bottom.",
+          "evidence": [
+            "event 12659 (frame 26)",
+            "event 12745 (frame 264)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Smoke confidence peaks at 0.732 around frame 80-130, then gradually declines.",
+          "evidence": [
+            "event 12670 (frame 80) conf 0.664",
+            "event 12691 (frame 122) conf 0.705",
+            "event 12745 (frame 264) conf 0.364"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "A single person detection exists at frame 126 with confidence 0.403; no other person detections are present in the event stream.",
+          "evidence": [
+            "event 12661 (implied frame 126, person cls max_conf 0.403)"
+          ],
+          "confidence": 0.4
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "weak",
+      "persistence": "smoke seen in 6 of last 228 frames (frames 58, 70, 78, 84, 90); fire detected only once at frame 40 with low confidence",
+      "best_frames": [
+        "event 12668 frame 70",
+        "event 12669 frame 78",
+        "event 12672 frame 84",
+        "event 12675 frame 90"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke is present in the video",
+          "evidence": [
+            "event 12668 frame 70 conf=0.635",
+            "event 12669 frame 78 conf=0.585",
+            "event 12672 frame 84 conf=0.582",
+            "event 12675 frame 90 conf=0.668",
+            "event 12667 frame 58 conf=0.41",
+            "event 12662 frame 36 conf=0.363"
+          ],
+          "confidence": 0.58
+        },
+        {
+          "claim": "Fire was detected once at frame 40",
+          "evidence": [
+            "event 12664 frame 40 conf=0.364"
+          ],
+          "confidence": 0.364
+        },
+        {
+          "claim": "No person detected in the majority of frames",
+          "evidence": [
+            "person class seen only once (n=1, max_conf=0.403)"
+          ],
+          "confidence": 0.403
+        }
+      ],
+      "gaps": [
+        "No smoke detected in frames 228-264 despite video lasting until frame 264",
+        "Fire confidence never exceeds 0.364 (below 0.5 threshold)",
+        "Person detection appears only once with low confidence",
+        "85 smoke events listed but only 6 frames provided in tool_results, suggesting many smoke detections are outside the excerpt"
+      ],
+      "asks": [
+        {
+          "to": "evidence",
+          "question": "Provide smoke detection events for frames 228-264 to assess persistence through the end of the clip"
+        }
+      ]
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Fire detected with smoke (85 frames) and peak confidence 0.732",
+        "Fire persists > 5 seconds (event spans frames 36-264, 228 frames open)",
+        "No people nearby (crowd: people_max=1, stable trend, people_start=1.0, people_end=1.0)",
+        "Past incident 60 also rated high severity with similar peak confidence 0.732"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected in fire_2.webm",
+          "evidence": [
+            "event 60",
+            "frames 36-264",
+            "85 smoke frames",
+            "peak_conf 0.732"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No people are near the fire",
+          "evidence": [
+            "crowd people_max=1",
+            "stable crowd trend",
+            "people_start=1.0",
+            "people_end=1.0"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Fire area not growing significantly beyond initial detection",
+          "evidence": [
+            "frames_open 228 but crowd stable",
+            "no escalation from area growth signal"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.92,
+    "reasons": [
+      "All detected smoke events occur in frames 70-90, well before the fire persistence window (frames 228-264) which shows no smoke or fire",
+      "Smoke detections have moderate confidence (0.582-0.668) but no corresponding fire detections in those early frames",
+      "The detector's peak confidence of 0.732 appears to be from a single fire class detection (max_conf 0.364) that is lower than the smoke confidences",
+      "VLM assessment indicates the smoke is likely from a contained or harmless source given the lack of fire spread in later frames"
+    ],
+    "alternative_explanation": "Smoke from contained source (candle, stove, or similar) that does not represent an uncontrolled fire incident",
+    "evidence": [
+      "event 12675 frame 90",
+      "event 12668 frame 70",
+      "event 12669 frame 78",
+      "event 12672 frame 84"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA smoke track was detected moving across a wooded canal bank from frame 26 to 264 in fire_2.webm, initially raising a fire alarm with peak smoke confidence of 0.732. However, verification analysis confirmed the incident as refuted, determining the smoke originated from a contained, harmless source (e.g., a candle or stove) with no fire spread or active flame in the later frames. The final decision is no active fire detected, resulting in low severity and no alert.\n\n### Timeline\n- frame 26: Smoke track 738 begins at bbox [38.5, 35.1, 555.1, 481.5] with confidence 0.358.\n- frame 38: Smoke track 738 moves to [38.3, 44.6, 541.8, 475.7] conf 0.37.\n- frame 52: Smoke track 738 moves to [116.3, 36.6, 591.2, 422.2] conf 0.354.\n- frame 58: Smoke detected (event 12667).\n- frame 70: Smoke detected (event 12668).\n- frame 78: Smoke detected (event 12669).\n- frame 80: Smoke track 738 moves to [119.3, 27.9, 652.5, 401.0] conf 0.664.\n- frame 84: Smoke detected (event 12672).\n- frame 86: Smoke track 738 moves to [94.1, 22.4, 678.3, 409.9] conf 0.643.\n- frame 90: Smoke detected (event 12675).\n- frame 94: Smoke track 738 moves to [71.3, 13.4, 692.4, 420.4] conf 0.712.\n- frame 126: Single low-confidence person detection (conf 0.403).\n- frame 228-264: No smoke or fire detected in the persistence window; smoke track ends at frame 264.\n\n### Evidence\n- Smoke track 738 persists from frame 26 to frame 264, moving across the frame from left/top to right/bottom (event 12659 frame 26, event 12745 frame 264) with claim confidence 0.95.\n- Smoke confidence peaks at 0.732 around frame 80-130, then gradually declines (event 12670 frame 80 conf 0.664, event 12691 frame 122 conf 0.705, event 12745 frame 264 conf 0.364) with claim confidence 0.9.\n- A single person detection exists at frame 126 with confidence 0.403; no other person detections are present (event 12661 implied frame 126, person cls max_conf 0.403) with claim confidence 0.4.\n- All detected smoke events occur in frames 70-90, well before the fire persistence window (frames 228-264) which shows no smoke or fire (verification verdict refuted, confidence 0.92).\n- Smoke detections have moderate confidence (0.582-0.668) but no corresponding fire detections in those early frames; the detector's peak confidence 0.732 is from smoke, not fire.\n- Fire was detected only once at frame 40 with low confidence 0.364 (event 12664 frame 40 conf 0.364) with claim confidence 0.364.\n- No smoke detected in frames 228-264 despite video lasting until frame 264; fire confidence never exceeds 0.364 (below 0.5 threshold).\n- 85 smoke events listed but only 6 frames provided in tool results, suggesting many smoke detections are outside the excerpt.\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification verdict refuted with 0.92 confidence)\n- **Main uncertainty**: The initial high number of smoke events (85) and early peak confidence could suggest an escalating fire; if later frames had been misaligned or smoke persisted beyond frame 90, severity might increase.\n\n### Actions taken\n- Alert raised: fire incident reported with peak confidence 0.73.\n- Verification refuted the fire incident; no active fire detected.\n- Recommended actions: none; incident closed with low severity and no alert.\n\n### Team\n- **analysis**: Identified smoke track 738 moving across a wooded canal bank from frame 26 to 264, with no concurrent person detections beyond a single low-confidence person at frame 126.\n- **evidence**: Noted smoke seen in 6 of last 228 frames (frames 58, 70, 78, 84, 90); fire detected only once at frame 40 with low confidence; highlighted gap of no smoke in frames 228-264.\n- **risk**: Initially assessed severity as high due to policy default for fire incidents, fire detected with smoke (85 frames) and peak confidence 0.732, and fire persisting >5 seconds.\n- **verification**: Refuted the fire incident with confidence 0.92, determining smoke from a contained, harmless source with no fire spread in later frames.\n- **Disagreement**: Risk team argued for high severity based on policy and smoke persistence; verification and evidence teams refuted the incident due to lack of fire in later frames and contained smoke source. Resolution: verification verdict overrode initial risk assessment, final severity set to low with no alert.",
+  "incident_id": 60,
+  "incident_type": "fire",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 53.1,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 19583,
+    "completion_tokens": 6892,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 16,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #60: fire on fire_2.webm (peak conf 0.73)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.73). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity is high for fire incidents; Fire detected with smoke (85 frames) and peak confidence 0.732"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke seen in 6 of last 228 frames (frames 58, 70, 78, 84, 90); fire detected only once at frame 40 with low confidence"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.92): All detected smoke events occur in frames 70-90, well before the fire persistence window (frames 228-264) which shows no smoke or fire; Smoke detections have moderate confidence (0.582-0.668) but no corresponding fire detections in those early frames"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A smoke track (track 738) moves across a wooded canal bank from frame 26 to 264, with no concurrent person detections beyond a single low-confidence person detection at frame 126. Smoke confidence ris"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted fire incident; no active fire detected"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

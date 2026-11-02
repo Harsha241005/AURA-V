@@ -1,0 +1,238 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "fire-safety",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire confirmed in smoke_3.webm; high severity; fire persists across 74 frames with smoke and flame detections",
+    "rationale": "Verification confirmed fire with 0.92 confidence; 18 fire detections and 47 smoke detections; fire persisted 74 frames without extinguishing; no people detected but policy default severity is high for persistent fire",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fire in 17 of last 24 processed frames (overall ratio 0.71); best 10-frame window frames 12-30 with consistent track 892",
+      "best_frames": [
+        "event 16518 (frame 32, fire conf 0.785)",
+        "event 16524 (frame 38, fire conf 0.773)",
+        "event 16511 (frame 26, fire conf 0.75)",
+        "event 16539 (frame 82, smoke conf 0.788)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected across multiple frames with a persistent track (track 892) from frame 12 to frame 46.",
+          "evidence": [
+            "event 16491 (frame 12, conf 0.582)",
+            "event 16518 (frame 32, conf 0.785)",
+            "event 16524 (frame 38, conf 0.773)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Smoke was also present, with the highest-confidence smoke detection at frame 82 (event 16539, conf 0.788).",
+          "evidence": [
+            "event 16539 (frame 82, conf 0.788)",
+            "event 16501 (frame 20, conf 0.643)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Fire confidence peaked at 0.785 in frame 32 and remained above 0.6 for most of the tracked period.",
+          "evidence": [
+            "event 16518 (frame 32, conf 0.785)",
+            "event 16524 (frame 38, conf 0.773)",
+            "event 16511 (frame 26, conf 0.75)"
+          ],
+          "confidence": 0.82
+        }
+      ],
+      "gaps": [
+        "No detections between frame 46 and frame 82 for the fire track 892; the track ends at frame 46. Smoke detections exist later (e.g. frame 82) but without a linked fire track.",
+        "Several fire-frame events have confidence below 0.5 (e.g. frame 18 conf 0.375, frame 46 conf 0.494), which weakens per-frame certainty."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Detector confidence 0.788 exceeds the 0.7 threshold for reliable fire detection",
+        "Evidence shows both smoke and fire classes detected across 74 frames",
+        "No people detected in the area (people_max: 0, trend: no people detected)",
+        "Fire has persisted for 74 frames without extinguishing"
+      ],
+      "findings": [
+        {
+          "claim": "Fire incident detected in smoke_3.webm",
+          "evidence": [
+            "event 82",
+            "frames 8-82",
+            "fire class 18 detections",
+            "smoke class 47 detections"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Fire has persisted for 74 frames (from frame 8 to frame 82)",
+          "evidence": [
+            "event 82 time range"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No people detected near the fire",
+          "evidence": [
+            "crowd: people_max 0, trend no people detected"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.92,
+    "visibility": "good",
+    "reasons": [
+      "Fire class detected in 18/24 frames with peak confidence 0.785",
+      "Best window of 10/10 frames (12-30) consistently shows fire",
+      "Smoke detected in 47 frames indicating active burning",
+      "Vision-language model confirms uncontrolled fire on industrial structure with bright orange flames visible in images 2 and 3",
+      "Fire box sizes (124-236px width) are clearly visible above 40px threshold"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 16539 frame 82",
+      "event 16518 frame 32",
+      "event 16524 frame 38"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fire incident was confirmed in the video `smoke_3.webm` spanning frames 8 to 82, with persistent detections of both smoke and fire across 74 frames. The verification agent confirmed the fire with 0.92 confidence, citing consistent detection in a 10-frame window and vision-language model validation. The final decision set severity to high, triggering a fire alarm, notification of fire services, evacuation, and continued monitoring.\n\n### Timeline\n- Frame 8: Fire incident begins in `smoke_3.webm`.\n- Frame 12: First fire detection (event 16491, conf 0.582) within track 892.\n- Frame 20: Smoke detection recorded (event 16501, conf 0.643).\n- Frame 26: Fire detection (event 16511, conf 0.75).\n- Frame 32: Peak fire confidence (event 16518, conf 0.785).\n- Frame 38: Fire detection (event 16524, conf 0.773).\n- Frame 46: Fire track 892 ends; no further fire detections linked to this track until frame 82.\n- Frame 82: Final smoke detection (event 16539, conf 0.788); fire track not re-linked.\n- Frame 82: Verification confirms fire incident; decision sets high severity and alerts fire services.\n\n### Evidence\n- Fire class detected in 18 of 24 processed frames; peak confidence 0.785 (event 16518, frame 32).\n- Smoke class detected in 47 frames; peak confidence 0.788 (event 16539, frame 82).\n- Best 10-frame window (frames 12-30) consistently shows fire with consistent track 892 (events 16491, 16518, 16524).\n- Fire confidence remained above 0.6 for most of the tracked period; dropped below 0.5 in some frames (e.g., frame 18 conf 0.375, frame 46 conf 0.494).\n- No fire detections between frame 46 and frame 82 for track 892; smoke detections exist later (e.g., frame 82) without a linked fire track.\n- Vision-language model confirms uncontrolled fire on industrial structure with bright orange flames visible in images 2 and 3.\n- Fire box sizes (124-236px width) clearly visible above 40px threshold.\n- Detection persistence: fire present in 17 of last 24 processed frames (overall ratio 0.71); smoke persistent across 74 frames.\n- Verification verdict: confirmed with 0.92 confidence; reasons include fire class in 18/24 frames, best window of 10/10 frames consistently showing fire, and smoke in 47 frames indicating active burning.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.92\n- **Main uncertainty**: The gap in fire track 892 from frame 46 to frame 82, where smoke detections persist but without a linked fire track; also, some fire-frame events have confidence below 0.5, which weakens per-frame certainty.\n\n### Actions taken\n- Alert raised: high severity fire confirmed in `smoke_3.webm`; persists across 74 frames with smoke and flame detections.\n- Recommended actions: Trigger fire alarm for the zone, Notify fire services (101), Start evacuation of nearby people, Keep camera on the area for spread.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: The evidence agent noted gaps in fire track persistence (track ends at frame 46, smoke later at frame 82 without linked fire) and lower-confidence fire frames. The risk agent assigned high severity based on policy default and detector confidence exceeding 0.7. The verification agent independently confirmed the fire with 0.92 confidence.\n- **Resolution**: The verification agent's confirmed verdict (0.92 confidence) and the consistent 10-frame window of fire detections overrode the evidence gaps, leading to the final high severity decision and alert.\n\n### Reality check\n56 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 82\" - event 82 is not evidence of incident #82",
+  "incident_id": 82,
+  "incident_type": "fire",
+  "mode": "dynamic",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 35.2,
+    "llm_calls": 8,
+    "vlm_calls": 2,
+    "prompt_tokens": 15302,
+    "completion_tokens": 4566,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0,
+    "rc_checks": 56,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #82: fire on smoke_3.webm (peak conf 0.79)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. Confirmed fire incident with smoke and flame detections across 74 frames. Evidence agent to verify detection persistence and collect key frames. Risk agent to assess severity against safety policy given indoor setting and potential crowd exposure. Verification agent essential to independently re-check frames and distinguish real fire from false positives like fireplaces."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames contain highest-confidence fire/smoke detections and how persistently was the object detected across the 74-frame window?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Estimated severity of incident based on safety policy, indoor location, and detector confidence of 0.788?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.79). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.9): Policy default severity is high for fire incidents; Detector confidence 0.788 exceeds the 0.7 threshold for reliable fire detection"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 17 of last 24 processed frames (overall ratio 0.71); best 10-frame window frames 12-30 with consistent track 892"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.92): Fire class detected in 18/24 frames with peak confidence 0.785; Best window of 10/10 frames (12-30) consistently shows fire"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Fire confirmed in smoke_3.webm; high severity; fire persists across 74 frames with smoke and flame detections"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "55 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire confirmed in smoke_3.webm; high severity; fire persists across 74 frames with smoke and flame detections"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

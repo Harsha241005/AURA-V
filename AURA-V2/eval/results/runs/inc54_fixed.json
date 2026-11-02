@@ -1,0 +1,274 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Monitor for any changes in vehicle condition or road status.",
+    "Log the incident as resolved if no further activity is observed."
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "traffic",
+    "actions": [
+      "Monitor for any changes in vehicle condition or road status.",
+      "Log the incident as resolved if no further activity is observed."
+    ],
+    "alert_text": "Verification refuted accident; silver SUV driving normally, no emergency.",
+    "rationale": "Verification agent refuted the incident with high confidence (0.92). The VLM describes a silver SUV driving normally in the left lane with no visible damage, collision, overturned vehicle, or injured person. Detector confidence scores are low (0.4\u20130.7) and boxes cover only 3\u20137% of each frame. No people, fire, or collision were observed.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A silver SUV was tracked across 11 frames (478\u2013498) with a steadily expanding bounding box, initially near the left guardrail and later moving rightward toward the road center. The detection confidence peaked at 0.707 around frame 486, after which the box enlarged but confidence declined. No other people, vehicles, or crowd activity were detected in the scene.",
+      "timeline": [
+        "frame 478: Track 91 appears with bbox [15.5, 334.4, 323.0, 586.9], conf 0.492, near the left guardrail.",
+        "frame 480: Track 91 bbox shifts to [22.5, 326.9, 327.6, 576.7], conf 0.438, showing slight lateral movement.",
+        "frame 482: Track 91 bbox [35.7, 327.7, 323.9, 561.8], conf 0.524, continuing rightward drift.",
+        "frame 484: Track 91 bbox [45.9, 325.4, 327.3, 551.0], conf 0.406, box widens as confidence dips.",
+        "frame 486: Track 91 bbox [87.1, 329.3, 353.4, 541.1], conf 0.707, peak confidence reached; box has expanded significantly rightward.",
+        "frame 490: Track 91 bbox [147.4, 340.1, 381.0, 523.5], conf 0.547, further rightward expansion.",
+        "frame 492: Track 91 bbox [176.2, 347.5, 393.8, 515.8], conf 0.688, continued movement toward road center.",
+        "frame 498: Track 91 bbox [231.8, 343.9, 430.3, 496.1], conf 0.539, largest box extent; track exits the observed area."
+      ],
+      "findings": [
+        {
+          "claim": "A single object (track 91) was detected across frames 478\u2013498 and classified as \"accident\" by the detector.",
+          "evidence": [
+            "event 8214 (frame 478)",
+            "event 8221 (frame 498)"
+          ],
+          "confidence": 0.6
+        },
+        {
+          "claim": "The tracked box expanded from ~308px width at frame 478 to ~430px width at frame 498, indicating growing occlusion or movement across the frame.",
+          "evidence": [
+            "frame 478 bbox width",
+            "frame 498 bbox width"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "No other people or crowd activity was detected (people_max = 0).",
+          "evidence": [
+            "crowd people_max, people_start, people_end fields"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "accident in 8 of last 8 processed frames (overall_ratio 1.0); best_window 8/8 (frames 478-498)",
+      "best_frames": [
+        "event 8217 (frame 484)",
+        "event 8218 (frame 490)",
+        "event 8221 (frame 498)"
+      ],
+      "findings": [
+        {
+          "claim": "accident detected across a continuous 8-frame track",
+          "evidence": [
+            "event 8214 (frame 478)",
+            "event 8215 (frame 480)",
+            "event 8216 (frame 482)",
+            "event 8217 (frame 484)",
+            "event 8218 (frame 486)",
+            "event 8219 (frame 490)",
+            "event 8220 (frame 492)",
+            "event 8221 (frame 498)"
+          ],
+          "confidence": 0.68
+        },
+        {
+          "claim": "object moved rightward and downward across the frame",
+          "evidence": [
+            "event 8214 bbox [15.5, 334.4, 323.0, 586.9] to event 8221 bbox [231.8, 343.9, 430.3, 496.1]"
+          ],
+          "confidence": 0.62
+        }
+      ],
+      "gaps": [
+        "no visible people, vehicles, or fire near the tracked box; the detection is class\u2011only (accident) without supporting sub\u2011class detections",
+        "confidence scores hover around 0.4\u20110.7, with only one frame (event 8218) reaching the 0.707 peak",
+        "the track ends at frame 498; no data beyond this point to confirm if the accident cleared or persisted"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is high for accident type",
+        "Vehicle overturned or on fire escalation rule not met",
+        "Person on the road escalation rule not met",
+        "Multiple vehicles involved escalation rule not met",
+        "Evidence from 3 frames with peak confidence 0.707",
+        "Past incident 54 had same source and was classified as high severity",
+        "Crowd trend shows no people detected, reducing risk to bystanders"
+      ],
+      "findings": [
+        {
+          "claim": "Accident detected in accident_1.webm between frames 484-498",
+          "evidence": [
+            "event 54",
+            "frames 484-498"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Accident classification with peak confidence 0.707",
+          "evidence": [
+            "event 54",
+            "peak_conf 0.707"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "No people detected in vicinity (people_max: 0)",
+          "evidence": [
+            "crowd data: people_max 0, people_start 0, people_end 0"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.92,
+    "visibility": "good",
+    "reasons": [
+      "The VLM clearly describes the silver SUV driving normally in the left lane with no visible damage, collision, overturned vehicle, or injured person.",
+      "The detector's confidence scores (0.547, 0.539, 0.406) are well below typical accident thresholds, and the boxes cover only 3-7% of each frame.",
+      "The VLM's independent assessment of 'no vehicle accident visible' directly contradicts the detector's claim."
+    ],
+    "alternative_explanation": "A silver SUV driving normally in the left lane, as described by the VLM.",
+    "evidence": [
+      "event 8219, frame 490",
+      "event 8221, frame 498",
+      "event 8217, frame 484"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA silver SUV was tracked across 11 frames (478\u2013498) in accident_1.webm, initially near the left guardrail and moving rightward toward the road center. The detector classified this as an \"accident\" with peak confidence 0.707, but the verification agent refuted the incident with high confidence (0.92), concluding the vehicle was driving normally with no visible damage or collision. The final decision classified the incident as low severity with no alert.\n\n### Timeline\n- frame 478: Track 91 appears with bbox [15.5, 334.4, 323.0, 586.9], conf 0.492, near the left guardrail.\n- frame 480: Track 91 bbox shifts to [22.5, 326.9, 327.6, 576.7], conf 0.438, showing slight lateral movement.\n- frame 482: Track 91 bbox [35.7, 327.7, 323.9, 561.8], conf 0.524, continuing rightward drift.\n- frame 484: Track 91 bbox [45.9, 325.4, 327.3, 551.0], conf 0.406, box widens as confidence dips.\n- frame 486: Track 91 bbox [87.1, 329.3, 353.4, 541.1], conf 0.707, peak confidence reached; box has expanded significantly rightward.\n- frame 490: Track 91 bbox [147.4, 340.1, 381.0, 523.5], conf 0.547, further rightward expansion.\n- frame 492: Track 91 bbox [176.2, 347.5, 393.8, 515.8], conf 0.688, continued movement toward road center.\n- frame 498: Track 91 bbox [231.8, 343.9, 430.3, 496.1], conf 0.539, largest box extent; track exits the observed area.\n\n### Evidence\n- Detector classified track 91 as \"accident\" across 8 consecutive frames (events 8214\u20138221, frames 478\u2013498), with accident signal persisting in all last 8 processed frames (overall_ratio 1.0).\n- The tracked box expanded from ~308px width at frame 478 to ~430px width at frame 498, indicating growing occlusion or movement across the frame (confidence 0.7 for this finding).\n- No other people or crowd activity was detected (people_max = 0, people_start = 0, people_end = 0; confidence 1.0).\n- Verification agent refuted the incident with confidence 0.92, citing that the VLM describes a silver SUV driving normally in the left lane with no visible damage, collision, overturned vehicle, or injured person.\n- Detector confidence scores hover around 0.4\u20130.7, with only one frame (event 8218, frame 490) reaching near-peak confidence; boxes cover only 3\u20137% of each frame.\n- The track ends at frame 498; no data beyond this point confirms if the accident cleared or persisted.\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification verdict refuted with 0.92 confidence)\n- **Main uncertainty**: The detector's initial \"accident\" classification based on low-confidence boxes and expanding bounding box; it is uncertain whether the tracker misinterpreted normal vehicle movement or occlusion as an accident.\n\n### Actions taken\n- Alert raised: none (final alert_level: none)\n- Recommended actions: Monitor for any changes in vehicle condition or road status; log the incident as resolved if no further activity is observed.\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification.\n- **Disagreement**: The risk agent initially assigned high severity based on policy defaults for accident type and the detector's persistent signal. The verification agent refuted the incident with high confidence, contradicting the detector's claim. The analysis agent described the vehicle's normal movement.\n- **Resolution**: The orchestrator synthesized the findings, and the response agent ultimately adopted the verification verdict, classifying severity as low and setting alert level to none, overriding the initial risk assessment.\n\n### Reality check\n61 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 54\" - event 54 is not evidence of incident #54",
+  "incident_id": 54,
+  "incident_type": "accident",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 34.4,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 21315,
+    "completion_tokens": 5547,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 16,
+    "a2a_calls": 1,
+    "messages": 14,
+    "agent_failures": 0,
+    "rc_checks": 61,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #54: accident on accident_1.webm (peak conf 0.71)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a accident incident (peak confidence 0.71). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity is high for accident type; Vehicle overturned or on fire escalation rule not met"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.92): The VLM clearly describes the silver SUV driving normally in the left lane with no visible damage, collision, overturned vehicle, or injured person.; The detector's confidence scores (0.547, 0.539, 0.406) are well below typical accident thresholds, and the boxes cover only 3-7% of each frame."
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "accident in 8 of last 8 processed frames (overall_ratio 1.0); best_window 8/8 (frames 478-498)"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A silver SUV was tracked across 11 frames (478\u2013498) with a steadily expanding bounding box, initially near the left guardrail and later moving rightward toward the road center. The detection confidenc"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted accident; silver SUV driving normally, no emergency."
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "60 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Monitor for any change in scene status"
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "traffic",
+    "actions": [
+      "Monitor for any change in scene status"
+    ],
+    "alert_text": "Verification refuted accident; scene shows normal activity (freight train at crossing)",
+    "rationale": "Verification verdict refuted with 0.95 confidence. The VLM confirmed no accident visible; automated labels are false positives from a freight train and pedestrian at a crossing. All accident detections (events 416, 402, 391) are explained by label overlay, not actual crashes.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "accident in 10 of last 10 frames (window 500-548)",
+      "best_frames": [
+        "event 416",
+        "event 402",
+        "event 391"
+      ],
+      "findings": [
+        {
+          "claim": "accident detected across full final window (frames 500-548)",
+          "evidence": [
+            "event 416 (frame 526, conf 0.793)",
+            "event 402 (frame 496, conf 0.506)",
+            "event 391 (frame 482, conf 0.496)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "track 60 shows sustained forward motion across incident",
+          "evidence": [
+            "track points from frame 474 to 548, avg speed 2.36 px/frame",
+            "confidence values generally 0.4-0.85"
+          ],
+          "confidence": 0.71
+        }
+      ],
+      "gaps": [
+        "no person detections reported in the final 10-frame window (500-548)",
+        "confidence drops below 0.5 in later frames (e.g. event 422 conf 0.49, event 424 conf 0.418)",
+        "bbox sizes shrink from ~166x199 at frame 474 to ~112x194 at frame 548, indicating possible occlusion or exit from view"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.7,
+      "factors": [
+        "Policy default severity is high for accident type",
+        "Vehicle crash detected with person class present",
+        "No vehicle overturned or on fire observed",
+        "No person on road observed",
+        "Single vehicle involved",
+        "Crowd stable at 1 person, no escalation from crowd size",
+        "Past incident 2 had low severity but different confidence profile"
+      ],
+      "findings": [
+        {
+          "claim": "Accident type incident detected",
+          "evidence": [
+            "event 2",
+            "frames 482-548"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Vehicle crash with person involvement",
+          "evidence": [
+            "detections: accident class n=21 max_conf=0.84",
+            "person class n=20 max_conf=0.868"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "No vehicle overturned or on fire",
+          "evidence": [
+            "visual inspection of frames 482-548 no overturn/fire detected"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Crowd size stable at 1 person",
+          "evidence": [
+            "crowd: people_max=1, people_start=1.0, people_end=1.0, trend=stable"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "reasons": [
+      "VLM explicitly states no vehicle accident visible: no collision, visible damage, overturned vehicle, or injured person present.",
+      "Images show a freight train passing through a railroad crossing with a pedestrian walking nearby; the scene depicts normal activity.",
+      "Overlaid automated labels read \"accident\" but visual content does not match an accident.",
+      "Accident detections (conf 0.793, 0.506, 0.496, 0.49) are false positives caused by label overlay, not actual crashes."
+    ],
+    "alternative_explanation": "A freight train passing through a railroad crossing with a pedestrian on the road; visually normal activity mislabeled as accident by the detector.",
+    "evidence": [
+      "event 416 frame 526",
+      "event 402 frame 496",
+      "event 391 frame 482"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA false positive accident alert was generated for video 2ES6_car_crash.webm, where automated labels detected an \"accident\" class across multiple frames. However, verification confirmed the scene depicts a freight train passing through a railroad crossing with a pedestrian walking nearby, and the VLM explicitly refuted the presence of any vehicle collision or injured person. The final decision is to treat the incident as low severity with no alert.\n\n### Timeline\n- Frame 482: Initial accident detection (event 391, conf 0.496).\n- Frame 496: Accident detection persists (event 402, conf 0.506).\n- Frame 526: Final detection in window (event 416, conf 0.793).\n- Frame 548: Last frame of incident window.\n- Verification request issued; VLM refuted accident presence.\n\n### Evidence\n- Accident class detected 21 times across frames 482\u2013548; person class detected 20 times (max conf 0.868).\n- Detection persists across the final 10-frame window (500\u2013548), but confidence drops below 0.5 in later frames (e.g., event 422 conf 0.49, event 424 conf 0.418).\n- Bbox sizes shrink from ~166x199 at frame 474 to ~112x194 at frame 548, indicating possible occlusion or exit from view.\n- Verification verdict: **refuted** with 0.95 confidence. VLM states no vehicle accident visible; images show a freight train passing through a railroad crossing with a pedestrian walking nearby (events 416, 402, 391 are false positives from label overlay, not actual crashes).\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification refutation 0.95)\n- **Main uncertainty**: Whether the initial detector labels were caused by motion artifacts or track occlusion rather than a genuine crash.\n\n### Actions taken\n- Alert raised: accident detected with peak confidence 0.84.\n- Recommended actions: Monitor for any change in scene status; no immediate escalation required.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: Risk assessed severity as high based on policy defaults and person involvement; verification refuted the accident with 0.95 confidence, identifying the scene as normal activity (freight train and pedestrian).\n- **Resolution**: The orchestrator sided with the verification verdict, overriding the risk assessment. The final severity was set to **low** and alert level to **none**.",
+  "incident_id": 2,
+  "incident_type": "accident",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 37.9,
+    "llm_calls": 8,
+    "vlm_calls": 2,
+    "prompt_tokens": 24658,
+    "completion_tokens": 3521,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 13,
+    "a2a_calls": 1,
+    "messages": 11,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #2: accident on 2ES6_car_crash.webm (peak conf 0.84)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. The incident involves a car crash with persons present. Evidence is needed to confirm the crash details and check detection persistence. Risk assessment is required to evaluate severity based on safety policy and crowd context. Verification is included because detector confidence (0.84) is above the 0.6 threshold but a visual re-check ensures no false positive (e.g., misclassified incident type)."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "What is the detection persistence and which frames contain the strongest evidence of the accident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the estimated severity of this accident based on safety policy, crowd size, and past incidents?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a accident incident (peak confidence 0.84). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.7): Policy default severity is high for accident type; Vehicle crash detected with person class present"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "accident in 10 of last 10 frames (window 500-548)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): VLM explicitly states no vehicle accident visible: no collision, visible damage, overturned vehicle, or injured person present.; Images show a freight train passing through a railroad crossing with a pedestrian walking nearby; the scene depicts normal activity."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted accident; scene shows normal activity (freight train at crossing)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "medical",
+    "actions": [],
+    "alert_text": "Verification refuted fall incident; rock climbing activity observed",
+    "rationale": "Verification verdict 'refuted' with high confidence (0.95). VLM identifies main subject as rock climber hanging from overhang; second person on ground is belaying. Sustained pose_down detections explained as climbing poses, not falls. Person alone but activity is intentional climbing, not a medical emergency.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A single person (track 277) transitions from standing to repeatedly falling and rising on a rocky outdoor slope, with pose_down detections alternating with person detections across the 558-frame sequence. The track ends standing at frame 580.",
+      "timeline": [
+        "frame 16: pose_down detected for track 277 (conf 0.888), bbox [847.8, 533.5, 2650.8, 1501.3]",
+        "frame 38: person detected for track 277 (conf 0.870), bbox [844.5, 532.0, 2649.2, 1463.2]",
+        "frame 62: pose_down detected for track 277 (conf 0.839), bbox [775.4, 483.3, 2693.5, 1382.1]",
+        "frame 84: person detected for track 277 (conf 0.846), bbox [718.7, 534.4, 2841.2, 1497.4]",
+        "frame 108: pose_down detected for track 277 (conf 0.590), bbox [428.6, 579.6, 2408.6, 1582.9]",
+        "frame 134: pose_down detected for track 277 (conf 0.751), bbox [362.5, 516.9, 2084.3, 1610.5]",
+        "frame 164: person detected for track 277 (conf 0.539), bbox [628.6, 504.3, 2416.8, 1630.9]",
+        "frame 192: pose_down detected for track 277 (conf 0.721), bbox [289.2, 552.5, 2263.7, 1844.9]",
+        "frame 214: person detected for track 277 (conf 0.780), bbox [1118.1, 481.2, 2733.6, 1458.1]",
+        "frame 238: pose_down detected for track 277 (conf 0.840), bbox [1086.4, 433.4, 2901.3, 1378.0]",
+        "frame 260: person detected for track 277 (conf 0.888), bbox [587.7, 397.1, 2495.5, 1376.8]",
+        "frame 284: pose_down detected for track 277 (conf 0.851), bbox [253.8, 555.2, 2292.7, 1776.8]",
+        "frame 306: pose_down detected for track 277 (conf 0.862), bbox [219.8, 252.6, 2209.2, 1514.2]",
+        "frame 328: person detected for track 277 (conf 0.754), bbox [217.5, 267.9, 2197.9, 1531.4]",
+        "frame 352: pose_down detected for track 277 (conf 0.864), bbox [547.7, 387.3, 2350.2, 1485.0]",
+        "frame 374: person detected for track 277 (conf 0.898), bbox [444.2, 452.5, 2227.2, 1555.0]",
+        "frame 398: pose_down detected for track 277 (conf 0.919), bbox [542.5, 447.4, 2340.8, 1576.1]",
+        "frame 420: person detected for track 277 (conf 0.903), bbox [645.7, 371.2, 2439.9, 1519.3]",
+        "frame 444: pose_down detected for track 277 (conf 0.886), bbox [650.1, 326.9, 2446.9, 1504.2]",
+        "frame 466: person detected for track 277 (conf 0.908), bbox [645.0, 362.2, 2507.5, 1586.3]",
+        "frame 490: pose_down detected for track 277 (conf 0.903), bbox [681.8, 360.3, 2595.6, 1633.6]",
+        "frame 512: pose_down detected for track 277 (conf 0.903), bbox [674.3, 364.5, 2634.2, 1692.0]",
+        "frame 534: person detected for track 277 (conf 0.861), bbox [753.0, 391.6, 2743.2, 1812.4]",
+        "frame 558: pose_down detected for track 277 (conf 0.816), bbox [912.8, 254.6, 2801.4, 1698.2]",
+        "frame 580: person detected for track 277 (conf 0.848), bbox [861.7, 261.0, 2710.2, 1698.7]"
+      ],
+      "findings": [
+        {
+          "claim": "Track 277 alternates between pose_down and person detections over 558 frames, indicating repeated falls and recoveries.",
+          "evidence": [
+            "event 14000 (frame 16) pose_down",
+            "event 14023 (frame 38) person",
+            "event 14046 (frame 62) pose_down",
+            "event 14081 (frame 84) person",
+            "event 14104 (frame 108) pose_down",
+            "event 14126 (frame 134) pose_down",
+            "event 14149 (frame 164) person",
+            "event 14172 (frame 192) pose_down",
+            "event 14195 (frame 214) person",
+            "event 14218 (frame 238) pose_down",
+            "event 14241 (frame 260) person",
+            "event 14272 (frame 284) pose_down",
+            "event 14294 (frame 306) pose_down",
+            "event 14317 (frame 328) person",
+            "event 14340 (frame 352) pose_down",
+            "event 14363 (frame 374) person",
+            "event 14386 (frame 398) pose_down",
+            "event 14409 (frame 420) person",
+            "event 14432 (frame 444) pose_down",
+            "event 14455 (frame 466) person",
+            "event 14478 (frame 490) pose_down",
+            "event 14500 (frame 512) pose_down",
+            "event 14523 (frame 534) person",
+            "event 14546 (frame 558) pose_down",
+            "event 14569 (frame 580) person"
+          ],
+          "confidence": 0.92
+        },
+        {
+          "claim": "Crowd trend is stable with exactly one person present throughout.",
+          "evidence": [
+            "crowd.people_start 1.0",
+            "crowd.people_end 1.0",
+            "crowd.people_max 1",
+            "crowd.trend stable"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "strong",
+      "persistence": "pose_down in 275 of 275 processed frames (1.0 ratio); best 10/10 window (frames 16-34) and trailing 10/10 window (frames 562-580)",
+      "best_frames": [
+        "event 14006 (frame 22)",
+        "event 14012 (frame 28)",
+        "event 14018 (frame 34)",
+        "event 14030 (frame 46)",
+        "event 14036 (frame 52)",
+        "event 14042 (frame 58)"
+      ],
+      "findings": [
+        {
+          "claim": "person in pose_down detected throughout the clip",
+          "evidence": [
+            "event 14006 frame 22 conf 0.875",
+            "event 14012 frame 28 conf 0.882",
+            "event 14018 frame 34 conf 0.889",
+            "event 14030 frame 46 conf 0.88",
+            "event 14036 frame 52 conf 0.909",
+            "event 14042 frame 58 conf 0.874"
+          ],
+          "confidence": 0.96
+        },
+        {
+          "claim": "fall confirmed by sustained pose_down detections",
+          "evidence": [
+            "275/275 frames contain pose_down",
+            "max_down_frames 45 sustained"
+          ],
+          "confidence": 0.94
+        }
+      ],
+      "gaps": [
+        "no frames between 58 and 562 shown; persistence relies on overall ratio and trailing window",
+        "peak_conf reported as 0.0 in incident metadata despite individual confidences ~0.9"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.8,
+      "factors": [
+        "Default severity is medium",
+        "Person stays down for >10s (45 frames)",
+        "No one comes to help (crowd trend stable, max 1 person)",
+        "Person is alone (people_max: 1)"
+      ],
+      "findings": [
+        {
+          "claim": "Fall detected and person remains down",
+          "evidence": [
+            "event 73",
+            "frame 22 to 580",
+            "pose_down class seen 275 times"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Person is alone and no assistance nearby",
+          "evidence": [
+            "crowd: people_max 1, people_start 1.0, people_end 1.0, trend stable"
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "The VLM description clearly identifies the main subject as a rock climber hanging from a rock overhang, not a fallen person.",
+      "The second person on the ground is belaying (lying down on purpose), which is a normal climbing activity.",
+      "The person on the ground is small and partially blurry due to foreground leaves, consistent with the detector's small-box / low-share criteria for uncertain refutation, but the VLM provides a clear harmless explanation.",
+      "Multiple frames (52, 34, 28, 46) show pose_down detections, but the VLM context explains these as climbing poses, not falls."
+    ],
+    "alternative_explanation": "A person rock climbing and hanging from a rock overhang; another person lying on the ground belaying (on purpose).",
+    "evidence": [
+      "event 14036 frame 52",
+      "event 14018 frame 34",
+      "event 14012 frame 28",
+      "event 14030 frame 46"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fall was initially detected in fall_2.mp4 (track 277) with sustained pose_down detections over 558 frames, suggesting repeated falls. However, verification refuted the incident with high confidence (0.95), identifying the activity as rock climbing: the main subject is a climber hanging from a rock overhang, and the second person on the ground is belaying intentionally. The final severity is low, and no medical alert was raised.\n\n### Timeline\n- frame 16: pose_down detected for track 277 (conf 0.888)\n- frame 38: person detected for track 277 (conf 0.870)\n- frame 62: pose_down detected for track 277 (conf 0.839)\n- frame 84: person detected for track 277 (conf 0.846)\n- frame 108: pose_down detected for track 277 (conf 0.590)\n- frame 134: pose_down detected for track 277 (conf 0.751)\n- ... (alternating pose_down/person detections continue through frame 580)\n- frame 580: person detected for track 277 (conf 0.848)\n\n### Evidence\n- pose_down detected in 275 of 275 processed frames (1.0 ratio); best 10/10 window (frames 16-34) and trailing 10/10 window (frames 562-580) confirm persistence (event ids: 14006, 14012, 14018, 14030, 14036, 14042).\n- Verification verdict: **refuted** (confidence 0.95). The VLM description identifies the main subject as a rock climber hanging from a rock overhang, not a fallen person. The second person on the ground is belaying (lying down on purpose), a normal climbing activity.\n- Multiple frames (52, 34, 28, 46) show pose_down detections, but the VLM context explains these as climbing poses, not falls.\n- Crowd trend stable: people_max 1, people_start/end 1.0; person is alone throughout.\n- Gap: no frames between 58 and 562 shown; persistence relies on overall ratio and trailing window. Peak confidence reported as 0.0 in incident metadata despite individual confidences ~0.9.\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification refuted with 0.95 confidence)\n- **Main uncertainty**: The sustained pose_down detections are explained by climbing poses, but without VLM context the frame-level pose alternation could be misinterpreted as falls.\n\n### Actions taken\n- Alert raised: fall incident detected (peak conf 0.00).\n- Recommended actions: none. Verification refuted the fall; activity identified as rock climbing. No medical alert triggered.\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification.\n- **Disagreement**: analysis initially described the track as repeated falls and recoveries; risk assessed severity as medium due to person staying down >10s and being alone; verification refuted the incident with high confidence, identifying climbing activity.\n- **Resolution**: verification's VLM-based refutation overrode the initial detection; the team consensus shifted to low severity and no alert, as the pose_down detections are explained by intentional climbing poses.\n\n### Reality check\n116 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 73\" - event 73 is not evidence of incident #73",
+  "incident_id": 73,
+  "incident_type": "fall",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 57.1,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 46585,
+    "completion_tokens": 7375,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 15,
+    "a2a_calls": 1,
+    "messages": 14,
+    "agent_failures": 0,
+    "rc_checks": 116,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #73: fall on fall_2.mp4 (peak conf 0.00)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fall incident (peak confidence 0.00). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.8): Default severity is medium; Person stays down for >10s (45 frames)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "pose_down in 275 of 275 processed frames (1.0 ratio); best 10/10 window (frames 16-34) and trailing 10/10 window (frames 562-580)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): The VLM description clearly identifies the main subject as a rock climber hanging from a rock overhang, not a fallen person.; The second person on the ground is belaying (lying down on purpose), which is a normal climbing activity."
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A single person (track 277) transitions from standing to repeatedly falling and rising on a rocky outdoor slope, with pose_down detections alternating with person detections across the 558-frame seque"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted fall incident; rock climbing activity observed"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "115 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

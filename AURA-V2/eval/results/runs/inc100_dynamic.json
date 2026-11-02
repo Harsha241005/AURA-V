@@ -1,0 +1,161 @@
+{
+  "team": [
+    "evidence",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "security",
+    "actions": [],
+    "alert_text": "No emergency: gun detection refuted as smartphone",
+    "rationale": "Verification agent refuted the incident with 0.95 confidence, identifying the object as a smartphone. Gun detector signals present but VLM assessment overrides the label. No weapon visible; no people nearby threatened.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "gun in 4 of last 4 processed frames (overall ratio 1.0); best 4/4 window frames 3-6",
+      "best_frames": [
+        "event 18992",
+        "event 18994",
+        "event 18996",
+        "event 18998"
+      ],
+      "findings": [
+        {
+          "claim": "Gun detected across all processed frames",
+          "evidence": [
+            "event 18992 (frame 3, conf 0.795)",
+            "event 18994 (frame 4, conf 0.792)",
+            "event 18996 (frame 5, conf 0.748)",
+            "event 18998 (frame 6, conf 0.773)"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Gun track moves horizontally across frames 3-6",
+          "evidence": [
+            "event 18992 bbox [206.6, 387.5, 381.4, 479.2]",
+            "event 18998 bbox [214.2, 391.2, 383.7, 479.6]"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No person detected in frames 3-6 despite gun presence; person class seen in 4 frames but not linked to gun track",
+        "No frames beyond 6 available to assess persistence decay"
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "The VLM clearly identifies the object in the hand as a smartphone, not a firearm.",
+      "The gun detector's bounding box (170x88 px, 4.87% of frame) is consistent with a small handheld object rather than a firearm.",
+      "Persistence is strong: 4/4 frames over the best window frames 3-6.",
+      "The VLM's assessment that the object is clearly visible enough to identify as a phone overrides the gun label."
+    ],
+    "alternative_explanation": "A person holding a smartphone in their hand.",
+    "evidence": [
+      "event 18998",
+      "frame 6"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA gun alert was triggered on webcam-0 at frame 6 with peak confidence 0.795, but verification refuted the incident with 0.95 confidence, identifying the detected object as a smartphone. The final decision is low severity with no alert, as the object poses no weapon threat.\n\n### Timeline\n- Frame 6: Initial gun detection event (event 18998, peak conf 0.795).\n- Evidence agent reports gun present in 4 of last 4 processed frames (frames 3-6).\n- Verification agent refutes the incident, identifying the object as a smartphone.\n- Final decision: low severity, no alert.\n\n### Evidence\n- Gun detector triggered on webcam-0; peak confidence 0.795 across 4 detections (events 18992\u201318998).\n- Detection persistence: gun present in 4 of last 4 processed frames (overall ratio 1.0); best window frames 3-6.\n- Verification verdict: refuted with 0.95 confidence.\n- VLM assessment: the object in the hand is clearly a smartphone, not a firearm; bounding box (170x88 px, 4.87% of frame) is consistent with a small handheld object.\n- Alternative explanation: a person holding a smartphone.\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification confidence 0.95)\n- **Main uncertainty**: None significant; the VLM's clear identification of the object as a smartphone overrides the gun detector label.\n\n### Actions taken\n- Alert raised: initial gun detection on webcam-0.\n- Recommended actions: none; incident closed as no emergency.\n\n### Team\n- **Agents involved**: evidence and verification.\n- **Disagreement**: evidence agent noted strong persistence (4/4 frames) and gun track movement; verification agent refuted based on VLM identification of smartphone.\n- **Resolution**: verification agent's assessment overrode the gun label; team consensus to close the incident with low severity and no alert.\n\n### Reality check\n25 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 100,
+  "incident_type": "gun",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 20.7,
+    "llm_calls": 15,
+    "vlm_calls": 5,
+    "prompt_tokens": 22023,
+    "completion_tokens": 6532,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 10,
+    "a2a_calls": 1,
+    "messages": 10,
+    "agent_failures": 0,
+    "rc_checks": 25,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #100: gun on webcam-0 (peak conf 0.80)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, verification. A confirmed gun detection at peak confidence 0.795 with 4 total detections warrants investigation. The evidence agent will verify detection persistence and frame quality, while the verification agent independently re-checks the frames to rule out false positives (e.g. toy or replica) given the high cost of a missed weapon."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistent are the gun detections across frames and what is the detection confidence trend?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a gun incident (peak confidence 0.80). Is it real?"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "gun in 4 of last 4 processed frames (overall ratio 1.0); best 4/4 window frames 3-6"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): The VLM clearly identifies the object in the hand as a smartphone, not a firearm.; The gun detector's bounding box (170x88 px, 4.87% of frame) is consistent with a small handheld object rather than a firearm."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - No emergency: gun detection refuted as smartphone"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "24 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "team": [
+    "evidence",
+    "analysis",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "fire-safety",
+    "actions": [],
+    "alert_text": "Verification refuted smoke incident; no fire or emergency detected",
+    "rationale": "Verification verdict 'refuted' with confidence 0.95 states there is no real smoke from a fire; sky is bright blue, no haze or plumes, no flames, and buildings are clear. The 'smoke' label is a false positive or metadata overlay error. Since verification refuted the incident, no emergency alert is raised.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "smoke in 14 of last 15 frames (frames 446\u2013500)",
+      "best_frames": [
+        "event 7064",
+        "event 7076"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke is continuously detected across the full 54-frame clip",
+          "evidence": [
+            "event 7064 (frame 446)",
+            "event 7076 (frame 500)"
+          ],
+          "confidence": 0.86
+        },
+        {
+          "claim": "Track 17 maintains consistent bounding box from frame 440 to 500",
+          "evidence": [
+            "event 7058 (frame 440)",
+            "event 7076 (frame 500)"
+          ],
+          "confidence": 0.82
+        }
+      ],
+      "gaps": [
+        "No smoke detections reported between frame 470 and 480 in the provided frame list",
+        "Only 10 of 15 checked frames (448, 482\u2013500) contain smoke events; frames 470\u2013481 are unaccounted for",
+        "Person detections are sparse (5 instances, max conf 0.807) and do not form a consistent track"
+      ],
+      "asks": []
+    },
+    "analysis": {
+      "summary": "Smoke appears from frame 440 near the right edge of the view, initially overlapping a person (track 24) standing on the sidewalk. Over the next ~60 frames the smoke track expands rightwards across the frame bottom while the person remains standing in the same position. By frame 500 the smoke covers the lower third of the scene and the person is still visible within it, upright and stationary.",
+      "timeline": [
+        "frame 440: Smoke track 17 starts near x=971, y=42 (right side). Person track 24 at x\u22481546, y\u2248651 (mid-right sidewalk).",
+        "frame 442: Smoke bbox shifts right and down (x=1000, y=33). Person track 24 bbox shifts slightly right (x\u22481598, y\u2248631).",
+        "frame 444: Smoke continues rightward (x=1014, y=34). Person track 24 remains at x\u22481598, y\u2248631.",
+        "frame 446: Smoke bbox (x=1018, y=39) overlaps the person's standing area. Person track 24 at x\u22481686, y\u2248628 (still upright).",
+        "frame 482: Smoke track 17 bbox expands to x=1039, y=54, spanning a wider lower area. Person track 24 still at x\u22481686, y\u2248628.",
+        "frame 490-500: Smoke confidences peak then decline; bbox drifts leftward (x\u22481043 at frame 500). Person track 24 remains at x\u22481686, y\u2248628 throughout, standing on the sidewalk."
+      ],
+      "findings": [
+        {
+          "claim": "Smoke track 17 originates on the right side of the frame near the bottom and moves rightward and downward over time.",
+          "evidence": [
+            "event 7058 frame 440",
+            "event 7062 frame 444",
+            "event 7066 frame 448",
+            "event 7068 frame 482",
+            "event 7075 frame 498"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Person track 24 stays standing in the mid-right part of the frame (x\u22481550\u20111690, y\u2248630) from frame 440 to 500.",
+          "evidence": [
+            "event 7059 frame 440",
+            "event 7065 frame 446",
+            "event 7076 frame 500"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "The person is within the smoke region from frame 446 onward, but remains upright and stationary.",
+          "evidence": [
+            "event 7064 frame 446 smoke bbox overlaps person bbox",
+            "event 7076 frame 500 person inside widened smoke area"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.75,
+      "factors": [
+        "Policy default severity is medium for smoke incidents.",
+        "Smoke detected persists for 54 frames (approx. 9 seconds at 6fps), approaching the 10-second escalation threshold.",
+        "Multiple people (n=5) are present but crowd is stable with max 1 person concurrently visible in the field of view.",
+        "Peak confidence of 0.865 supports the smoke detection but does not indicate fire.",
+        "Past incident 37 had low severity with similar parameters."
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected in source gun_1.webm between frames 446 and 500.",
+          "evidence": [
+            "event 37",
+            "frames 446\u2013500"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "5 people detected in the scene, but crowd density is stable with a maximum of 1 person visible at any time.",
+          "evidence": [
+            "event 37 detections_by_class person n=5",
+            "crowd people_max 1"
+          ],
+          "confidence": 0.6
+        },
+        {
+          "claim": "Smoke density is not reported as increasing; peak confidence 0.865 sustained over 5 evidence frames.",
+          "evidence": [
+            "event 37 peak_conf 0.865",
+            "evidence_frames 5"
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "reasons": [
+      "VLM analysis explicitly states there is no real smoke from a fire in the frames",
+      "Sky is bright blue with no haze or plumes visible",
+      "No flames or burning objects are visible in the scene",
+      "Background buildings and street are sharp and clear without smoke obscuration",
+      "The 'smoke' label appears to be a false positive or metadata overlay error rather than actual visual smoke"
+    ],
+    "alternative_explanation": "Automated detection tag error or metadata overlay - the 'smoke' is likely not a visual element in the video but a system artifact",
+    "evidence": [
+      "event 7071",
+      "event 7064",
+      "event 7076"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nIncident #37 reported smoke in gun_1.webm (frames 446\u2013500), but verification refuted the detection with 0.95 confidence, concluding the 'smoke' is a false positive or metadata overlay given the bright blue sky, absence of haze/plumes, and clear background. The final decision set severity to low and closed the alert with no emergency action.\n\n### Timeline\n- Frame 440: Smoke track 17 starts near right edge; person track 24 on sidewalk.\n- Frame 446: Smoke overlaps person 24; initial detection event 7064.\n- Frame 482: Smoke bbox expands; person 24 still stationary.\n- Frame 500: Peak conf 0.865; smoke bbox at x\u22481043; person 24 at x\u22481686.\n- Frame 7071/7076: Verification events confirming refutation.\n\n### Evidence\n- **Detection persistence**: Smoke detected in 14 of last 15 frames (446\u2013500); evidence frames 7064, 7076 show bbox overlap with person (event 7064 frame 446, event 7076 frame 500).\n- **Verification verdict**: Refuted with confidence 0.95; VLM states no real smoke, sky bright blue, no haze or plumes, buildings clear (events 7071, 7064, 7076).\n- **Spatial findings**: Smoke track 17 moves rightward/downward from frame 440; person track 24 remains standing at x\u22481550\u20111690, y\u2248630 throughout (events 7059, 7065, 7076). Person within smoke region from frame 446 onward but upright and stationary.\n- **Person detections**: 5 instances, max conf 0.807; sparse and no consistent track; maximum 1 person visible at any time.\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification refutation 0.95)\n- **Main uncertainty**: Whether the 'smoke' label stems from a system artifact/metadata error versus an unobserved environmental factor (e.g., distant haze outside frame); however, the VLM's explicit refutation and clear visual conditions make a false positive the most likely explanation.\n\n### Actions taken\n- Alert raised for smoke incident (peak conf 0.86) on channel fire-safety.\n- Verification refuted the incident; no fire or emergency detected.\n- Recommended actions: none; alert closed with low severity.\n\n### Team\n- **Investigators**: evidence, analysis, risk, verification agents.\n- **Disagreement**: risk assigned medium severity based on policy default and 54\u2011frame persistence; verification refuted with high confidence, concluding false positive.\n- **Resolution**: Orchestrator synthesized findings; verification's refutation (0.95) overrode risk's medium call, resulting in final severity low and no alert.",
+  "incident_id": 37,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 129.4,
+    "llm_calls": 9,
+    "vlm_calls": 3,
+    "prompt_tokens": 30784,
+    "completion_tokens": 5397,
+    "providers": [
+      "gemini",
+      "nim"
+    ],
+    "tool_calls": 16,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #37: smoke on gun_1.webm (peak conf 0.86)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, analysis, risk, verification. Smoke detection requires verification to rule out false positives (e.g., steam, vape, or environmental haze) since fire/smoke incidents carry high risk, while evidence, analysis, and risk agents are needed to assess persistence, timeline, and crowd safety."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistent and consistent is the smoke track across the 54 frames?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What is the sequence of events and spatial relationship between the 5 detected persons and the smoke?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the severity and threat level given the presence of multiple people near the detected smoke?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.86). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.75): Policy default severity is medium for smoke incidents.; Smoke detected persists for 54 frames (approx. 9 seconds at 6fps), approaching the 10-second escalation threshold."
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke in 14 of last 15 frames (frames 446\u2013500)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): VLM analysis explicitly states there is no real smoke from a fire in the frames; Sky is bright blue with no haze or plumes visible"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "Smoke appears from frame 440 near the right edge of the view, initially overlapping a person (track 24) standing on the sidewalk. Over the next ~60 frames the smoke track expands rightwards across the"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted smoke incident; no fire or emergency detected"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

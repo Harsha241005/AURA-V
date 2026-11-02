@@ -1,0 +1,75 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire incident confirmed in fire_3.webm. Fire detected across 1358 frames with persistent smoke and heat signatures. Peak confidence 0.808. Evidence shows fire spreading from frame 8 to 1366 with consistent track IDs 807 and 809. No people observed near the fire (people_max=1, stable trend).",
+    "report_markdown": "### Summary\nIncident ID 69: Fire detected in source fire_3.webm. Fire confirmed across 1358 frames (frame 8 to 1366) with persistent detection. Peak confidence 0.808. Two tracks (807, 809) show fire spreading from left to right across the scene.\n\n### Evidence\n- Analysis events: 682 fire detections (track 807: frames 2-66; track 809: frames 132-1366), 66 person detections (max conf 0.633), 16 smoke detections (max conf 0.541).\n- Evidence frames: frames 8, 14, 20, 26, 32, 38 confirmed fire presence.\n- Evidence persistence: fire present in last 10 checked frames (1344-1366), ratio 1.0.\n- VLM description: fire actively burning in outdoor parking/street area at night.\n- Risk policy: default severity high; escalate if fire persists >5s, people near fire, or fire area growing.\n\n### Assessment\nVerdict: confirmed. Fire is persistent and spreading across the full video duration. Track 809 dominates from frame 132 onward, indicating sustained fire growth. No people in proximity (people_max=1, stable trend). Peak confidence 0.808 exceeds typical alarm thresholds.\n\n### Actions taken\n- Trigger fire alarm for the zone\n- Notify fire services (101)\n- Start evacuation of nearby people\n- Keep camera on the area for spread monitoring",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 69: Fire detected in source fire_3.webm. Fire confirmed across 1358 frames (frame 8 to 1366) with persistent detection. Peak confidence 0.808. Two tracks (807, 809) show fire spreading from left to right across the scene.\n\n### Evidence\n- Analysis events: 682 fire detections (track 807: frames 2-66; track 809: frames 132-1366), 66 person detections (max conf 0.633), 16 smoke detections (max conf 0.541).\n- Evidence frames: frames 8, 14, 20, 26, 32, 38 confirmed fire presence.\n- Evidence persistence: fire present in last 10 checked frames (1344-1366), ratio 1.0.\n- VLM description: fire actively burning in outdoor parking/street area at night.\n- Risk policy: default severity high; escalate if fire persists >5s, people near fire, or fire area growing.\n\n### Assessment\nVerdict: confirmed. Fire is persistent and spreading across the full video duration. Track 809 dominates from frame 132 onward, indicating sustained fire growth. No people in proximity (people_max=1, stable trend). Peak confidence 0.808 exceeds typical alarm thresholds.\n\n### Actions taken\n- Trigger fire alarm for the zone\n- Notify fire services (101)\n- Start evacuation of nearby people\n- Keep camera on the area for spread monitoring",
+  "incident_id": 69,
+  "incident_type": "fire",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 50.4,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 12912,
+    "completion_tokens": 1328,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #69: fire on fire_3.webm (peak conf 0.81)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire incident confirmed in fire_3.webm. Fire detected across 1358 frames with persistent smoke and heat signatures. Peak confidence 0.808. Evidence shows fire spreading from frame 8 to 1366 with consistent track IDs 807 and 809. No people observed near the fire (people_max=1, stable trend)."
+    }
+  ]
+}

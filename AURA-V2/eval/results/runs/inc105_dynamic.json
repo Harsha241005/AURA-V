@@ -1,0 +1,214 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Log the incident as a false positive.",
+    "Monitor the scene for any new smoke detections."
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "fire-safety",
+    "actions": [
+      "Log the incident as a false positive.",
+      "Monitor the scene for any new smoke detections."
+    ],
+    "alert_text": "Smoke incident refuted: VLM confirms clear blue sky, no smoke visible.",
+    "rationale": "Verification verdict 'refuted' with high confidence (0.92). VLM reports sky is clear and blue, no smoke plume or particulate matter visible. All detector frames show boxed regions but VLM states these do not represent actual smoke in the environment.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "smoke in 14 of last 14 processed frames (1.0 ratio); track 31 persisted across frames 440-500 with 14 points",
+      "best_frames": [
+        "event 20328 (frame 488, conf 0.808)",
+        "event 20332 (frame 498, conf 0.865)",
+        "event 20333 (frame 500, conf 0.688)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke was detected consistently from frame 446 through frame 500, with track 31 showing continuous movement across the field of view.",
+          "evidence": [
+            "event 20321 (frame 446, conf 0.704)",
+            "event 20323 (frame 448, conf 0.558)",
+            "event 20325 (frame 482, conf 0.651)",
+            "event 20330 (frame 494, conf 0.573)"
+          ],
+          "confidence": 0.92
+        },
+        {
+          "claim": "Peak confidence of 0.865 occurred at frame 498 (event 20332), indicating a strong detection near the end of the observed window.",
+          "evidence": [
+            "event 20332 (frame 498, conf 0.865)"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "gaps": [
+        "No detections between frame 450 and frame 482 (32-frame gap); the track resumes at frame 482, which may indicate a brief occlusion or processing skip."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.7,
+      "factors": [
+        "Policy default severity is medium",
+        "Smoke detected with peak confidence 0.793 over 3 frames (446-448)",
+        "5 persons present in scene",
+        "Past incident 37 (smoke from gun_1.webm) was classified low severity with peak_conf 0.865",
+        "Crowd trend stable with max 1 person"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke event detected in gun_1.webm",
+          "evidence": [
+            "event 105, frames 446-448",
+            "peak_conf 0.793"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "5 persons detected in the scene",
+          "evidence": [
+            "detections_by_class: person n=5, max_conf 0.807"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Crowd trend stable, max 1 person continuously present",
+          "evidence": [
+            "crowd: people_max 1, people_start 1.0, people_end 1.0, trend stable"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.92,
+    "visibility": "poor",
+    "reasons": [
+      "VLM reports sky is clear and blue, no smoke plume, haze or particulate matter visually distinct",
+      "All 4 detector frames show boxed regions but VLM states no actual smoke visible in sky/street environment",
+      "Frames are 1920x1080 with boxes covering ~20% of area, but VLM indicates these do not represent actual smoke"
+    ],
+    "alternative_explanation": "clear blue sky - no fire/smoke source visible",
+    "evidence": [
+      "event 20328 frame 488",
+      "event 20321 frame 446",
+      "event 20333 frame 500",
+      "event 20325 frame 482"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA smoke detection incident on gun_1.webm (frames 446-448, peak confidence 0.793) was initially flagged but ultimately refuted. Despite evidence of consistent smoke-like track 31 across many frames and 5 persons present, the verification agent's VLM analysis confirmed a clear blue sky with no visible smoke, leading to a final decision of low severity and no alert.\n\n### Timeline\n- **Frame 446**: First smoke detection (event 20321, conf 0.704).\n- **Frames 446-448**: Initial detector peaks (events 20321, 20323, 20325).\n- **Frame 482**: Track 31 resumes after gap (event 20325, conf 0.651).\n- **Frames 488-500**: Persistent detections (events 20328, 20332, 20333).\n- **Verification**: VLM analysis confirms clear sky, no smoke visible.\n- **Decision**: Incident refuted, severity set to low.\n\n### Evidence\n- **Detector claims**: Smoke detected in events 20321\u201320333 across frames 446\u2013500; track 31 persisted with 14 points (evidence [evidence].\n- **Persistence**: Smoke detected in 14 of last 14 processed frames (1.0 ratio); track 31 moved continuously across the field of view (evidence [evidence].\n- **Verification verdict**: Refuted with 0.92 confidence. VLM reports sky is clear and blue, no smoke plume, haze, or particulate matter visible. All detector frames show boxed regions but VLM states these do not represent actual smoke (evidence [verification].\n- **Gaps**: 32-frame gap between frame 450 and 482; track resumes at 482, possibly indicating occlusion or processing skip (evidence [evidence].\n- **Personnel**: 5 persons detected in scene, max confidence 0.807 (evidence [risk].\n\n### Assessment\n- **Severity**: Low\n- **Confidence**: High (verification refutation at 0.92)\n- **Main uncertainty**: Whether the detector's boxed regions could represent a non-visual smoke source (e.g., obscured fire, chemical plume) that the VLM cannot see, or if the detections are entirely artifact/occlusion.\n\n### Actions taken\n- Alert raised: Smoke incident detected (peak conf 0.793, frames 446-448).\n- Recommended actions: Log the incident as a false positive; monitor the scene for any new smoke detections.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: Evidence and risk argued for medium severity based on persistent smoke track and 5 persons present; verification refuted the incident with high confidence citing VLM clear-sky analysis.\n- **Resolution**: The orchestrator sided with the verification verdict, overriding the initial risk assessment. The final severity was set to low and the alert was cleared, as the VLM's visual confirmation of a clear blue sky was deemed conclusive evidence against a real smoke event.\n\n### Reality check\n41 automatic checks against the incident data and decision rules: **3 issue(s)**, 0 correction(s).\n- **risk** (number): \"peak confidence 0.793\" - peak confidence is 0.865\n- **risk** (logic): \"0.793 over 3\" - 0.793 is not over 3\n- **risk** (citation): \"event 105\" - event 105 is not evidence of incident #105",
+  "incident_id": 105,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 67.0,
+    "llm_calls": 52,
+    "vlm_calls": 17,
+    "prompt_tokens": 161466,
+    "completion_tokens": 30195,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 13,
+    "a2a_calls": 1,
+    "messages": 12,
+    "agent_failures": 0,
+    "rc_checks": 41,
+    "rc_issues": 3,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #105: smoke on gun_1.webm (peak conf 0.79)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. The incident involves smoke detection with low persistence (0.1) and only 2 frames open. A small team is needed to assess whether this is a real fire, evaluate severity, and independently verify the detections to rule out false positives like a fireplace."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames contain the smoke detections and how persistently was it detected across frames 446-448?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Based on the 5 persons detected and the smoke, what is the estimated severity and potential threat level?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.79). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.7): Policy default severity is medium; Smoke detected with peak confidence 0.793 over 3 frames (446-448)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke in 14 of last 14 processed frames (1.0 ratio); track 31 persisted across frames 440-500 with 14 points"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.92): VLM reports sky is clear and blue, no smoke plume, haze or particulate matter visually distinct; All 4 detector frames show boxed regions but VLM states no actual smoke visible in sky/street environment"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Smoke incident refuted: VLM confirms clear blue sky, no smoke visible."
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "40 checks on claims and rules: 3 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

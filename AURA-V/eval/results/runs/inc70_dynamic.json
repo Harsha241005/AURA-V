@@ -1,0 +1,201 @@
+{
+  "team": [
+    "evidence",
+    "risk"
+  ],
+  "verdict": "not_verified",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send nearest staff to the person",
+    "Call medical help (108) if the person does not get up",
+    "Do not move the person if a head or spine injury is suspected"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "medical",
+    "actions": [
+      "Send nearest staff to the person",
+      "Call medical help (108) if the person does not get up",
+      "Do not move the person if a head or spine injury is suspected"
+    ],
+    "alert_text": "Fall detected in fall_1.mp4: person on ground, stable crowd, duration exceeds 10s escalation trigger",
+    "rationale": "Team found fall confirmed across 160 frames (event 13895-13916). Peak confidence 0.648 below high-severity threshold. Crowd stable at 1 person, reducing risk of delayed help. Fall duration exceeds 10s escalation but stable crowd mitigates severity. Person stayed down 45 max_down_frames indicating prolonged time on ground.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fall in 11 of last 23 frames (48%)",
+      "best_frames": [
+        "event 13895",
+        "event 13913",
+        "event 13916"
+      ],
+      "findings": [
+        {
+          "claim": "Fall detected across the 160-frame window",
+          "evidence": [
+            "event 13895 (frame 322, conf 0.407)",
+            "event 13913 (frame 334, conf 0.648)",
+            "event 13916 (frame 336, conf 0.604)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Confidence drops below 0.6 in many frames",
+          "evidence": [
+            "event 13895 (conf 0.407)",
+            "event 13904 (conf 0.457)",
+            "event 13907 (conf 0.568)",
+            "event 13910 (conf 0.561)",
+            "event 13919 (conf 0.506)",
+            "event 13922 (conf 0.471)",
+            "event 13925 (conf 0.419)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Pose-down class seen in 84 frames with zero confidence",
+          "evidence": [
+            "events 13807-13837 (frames 244-274, conf 0.0)"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "gaps": [
+        "No pose-down detection after frame 274 within the fall window",
+        "Confidence trend downward from 0.648 peak to 0.419 by frame 342",
+        "Only 11 fall detections in final 23 frames despite 160-frame duration"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.7,
+      "factors": [
+        "Policy default severity is medium",
+        "Peak confidence 0.648 is below the 0.8 threshold for high severity",
+        "84 person detections with stable crowd trend (people_max: 1) reduce risk of delayed help",
+        "Fall lasted 160 frames (approx. 8 seconds at 20fps) exceeding the 10-second escalation trigger, but stable crowd mitigates severity",
+        "Person stayed down for 45 max_down_frames indicating prolonged time on ground"
+      ],
+      "findings": [
+        {
+          "claim": "Fall detected in fall_1.mp4",
+          "evidence": [
+            "event 70 first_frame 244 last_frame 404",
+            "frame 244-404 fall classification",
+            "peak_conf 0.648",
+            "84 person detections",
+            "pose_fall max_down_frames 45",
+            "frames_open 160"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Crowd is stable with only 1 person visible throughout",
+          "evidence": [
+            "crowd.people_max 1",
+            "crowd.people_start 1.0",
+            "crowd.people_end 1.0",
+            "crowd.trend stable"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Fall duration exceeds 10-second escalation trigger",
+          "evidence": [
+            "frames_open 160 at 20fps = ~8 seconds",
+            "pose_fall max_down_frames 45"
+          ],
+          "confidence": 0.7
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": null,
+  "report": "### Summary\nA fall was detected in video fall_1.mp4 spanning frames 244 to 404 (approx. 8 seconds), with a peak confidence of 0.648. The evidence team confirmed the fall persisted across 160 frames, though confidence fluctuated and dropped below 0.6 in many instances. The risk team assessed severity as medium due to the stable crowd of one person and the fall duration exceeding the 10-second escalation trigger, despite the moderate confidence. The final decision was to send the nearest staff and call medical help if the person does not recover.\n\n### Timeline\n- Frame 244: First fall detection (event 70).\n- Frame 322: Fall detection event 13895 (confidence 0.407).\n- Frame 334: Fall detection event 13913 (confidence 0.648, peak).\n- Frame 336: Fall detection event 13916 (confidence 0.604).\n- Frame 342: Confidence drops to 0.419.\n- Frame 404: Last fall detection (event 70 last_frame).\n\n### Evidence\n- Fall detection persisted across 160 frames (event 70), with 11 fall detections in the final 23 frames (48% persistence).\n- Peak confidence of 0.648 observed at event 13913 (frame 334); confidence fell below 0.6 in events 13895 (0.407), 13904 (0.457), 13907 (0.568), 13910 (0.561), 13919 (0.506), 13922 (0.471), and 13925 (0.419).\n- Pose-down class was seen in 84 frames (events 13807\u201313837, frames 244\u2013274) with zero confidence, indicating pose tracking rather than fall classification.\n- Only 11 fall detections occurred in the final 23 frames of the 160-frame window, despite the continuous duration.\n- Evidence gaps: No pose-down detection after frame 274 within the fall window; confidence trend downward from 0.648 peak to 0.419 by frame 342.\n\n### Assessment\n- **Severity**: Medium\n- **Confidence**: 0.7\n- **Main uncertainty**: The moderate peak confidence (0.648) and the declining confidence trend could indicate a less severe incident or a detection artifact; the stable crowd of one person reduces the risk of delayed help, but the fall duration exceeding the 10-second trigger and the person staying down for 45 max_down_frames are contributing factors.\n\n### Actions taken\n- Alert raised at medium level, channel: medical.\n- Recommended actions: Send nearest staff to the person; Call medical help (108) if the person does not get up; Do not move the person if a head or spine injury is suspected.\n\n### Team\n- **Agents involved**: evidence and risk.\n- **Disagreement/Resolution**: The evidence agent highlighted detection persistence issues and confidence drops below 0.6, while the risk agent emphasized the stable crowd and duration trigger. The team resolved this by confirming the fall was detected across the full 160-frame window with moderate confidence, resulting in a medium severity decision that balanced the detection quality with the operational context of a stable crowd and exceeded escalation duration.",
+  "incident_id": 70,
+  "incident_type": "fall",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 37.4,
+    "llm_calls": 5,
+    "vlm_calls": 0,
+    "prompt_tokens": 7749,
+    "completion_tokens": 1958,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 10,
+    "a2a_calls": 0,
+    "messages": 10,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #70: fall on fall_1.mp4 (peak conf 0.65)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident involves a fall detection with moderate confidence (0.648) and 160 frames of data. The evidence agent should verify detection persistence and frame quality across the long event, while the risk agent should assess severity given the family classification and crowd context. Both are essential for determining next steps."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistently was the fall detected across the 160 frames, and are there any frames where the detection confidence drops below 0.6?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given the fall classification with peak confidence 0.648 and 84 person detections, what is the estimated severity and should an alert be triggered?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.7): Policy default severity is medium; Peak confidence 0.648 is below the 0.8 threshold for high severity"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fall in 11 of last 23 frames (48%)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Fall detected in fall_1.mp4: person on ground, stable crowd, duration exceeds 10s escalation trigger"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Fall detected in fall_1.mp4: person on ground, stable crowd, duration exceeds 10s escalation trigger"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

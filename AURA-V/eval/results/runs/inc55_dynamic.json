@@ -1,0 +1,248 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "traffic",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "High severity accident confirmed: overturned vehicle on grass beside roadway",
+    "rationale": "Verification confirmed an overturned vehicle with consistent accident detections across multiple frames (event 8246 frame 630, event 8240 frame 614, event 8237 frame 608, event 8231 frame 594). 572 accident detections and peak confidence 0.911 support high severity. Track 100 maintains continuous presence from frame 574 through 1978.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "accident in 10 of last 10 frames (window 1952-1978)",
+      "best_frames": [
+        "event 8266 (frame 674, conf 0.889)",
+        "event 8266 (frame 674)",
+        "event 8289 (frame 704, conf 0.856)",
+        "event 8361 (frame 794, conf 0.783)"
+      ],
+      "findings": [
+        {
+          "claim": "Accident class detected persistently across the final 10 frames of the clip",
+          "evidence": [
+            "event 8266 (frame 674, conf 0.889)",
+            "event 8289 (frame 704, conf 0.856)",
+            "event 8361 (frame 794, conf 0.783)",
+            "event 8450 (frame 918, conf 0.825)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Track 100 maintains continuous presence from frame 574 through frame 1978",
+          "evidence": [
+            "event 8222 (frame 574, conf 0.512)",
+            "event 8237 (frame 608, conf 0.673)",
+            "event 8251 (frame 642, conf 0.795)",
+            "event 8266 (frame 674, conf 0.889)",
+            "event 8289 (frame 704, conf 0.856)"
+          ],
+          "confidence": 0.92
+        },
+        {
+          "claim": "Peak confidence of 0.911 reported in incident metadata but not observed in the provided event list",
+          "evidence": [
+            "incident metadata peak_conf 0.911"
+          ],
+          "confidence": 0.4
+        },
+        {
+          "claim": "Second track (id 127) appears in final frames (1896-1978) with lower confidence",
+          "evidence": [
+            "event 9020 (frame 1896, conf 0.405, track 127)",
+            "event 9064 (frame 1936, conf 0.507, track 127)",
+            "event 9090 (frame 1978, conf 0.403, track 127)"
+          ],
+          "confidence": 0.6
+        },
+        {
+          "claim": "Accident confidence generally declines after frame 1000, with several frames below 0.6",
+          "evidence": [
+            "event 8914 (frame 1588, conf 0.494)",
+            "event 8967 (frame 1734, conf 0.418)",
+            "event 9020 (frame 1896, conf 0.405)"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No evidence of person class in the final frames despite 258 person detections elsewhere in the clip",
+        "The incident metadata reports peak_conf 0.911 but this value does not appear in the event list; source unclear"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "default severity set to high",
+        "peak confidence 0.911 exceeds 0.9 threshold",
+        "572 accident detections indicate significant event"
+      ],
+      "findings": [
+        {
+          "claim": "Accident severity is high",
+          "evidence": [
+            "event 55",
+            "frame 582 to 1978",
+            "peak_conf 0.911"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "reasons": [
+      "Vehicle overturned and visible on grass beside roadway in multiple frames",
+      "Accident class detected with consistent confidence across frames 594-630",
+      "8 evidence frames and 1396 frames open support sustained detection",
+      "VLM explicitly confirms overturned vehicle (accident) present in all provided frames"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 8246 frame 630",
+      "event 8240 frame 614",
+      "event 8237 frame 608",
+      "event 8231 frame 594"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "gemini-3.5-flash"
+    }
+  },
+  "report": "### Summary\nA high-severity accident was confirmed on video clip `accident_2.webm` (frames 582\u20131978), depicting an overturned vehicle on grass beside a roadway. Verification confirmed the event with consistent accident detections across multiple frames, and the final decision set alert level to high, dispatching ambulance and traffic police.\n\n### Timeline\n- Frame 582: Incident begins (first frame of clip `accident_2.webm`).\n- Frame 594\u2013630: Accident class detected with consistent confidence (events 8231, 8237, 8240, 8246).\n- Frame 674: Peak detection event 8266 (conf 0.889); Track 100 present.\n- Frame 704: Event 8289 (conf 0.856); Track 100 continues.\n- Frame 794: Event 8361 (conf 0.783).\n- Frame 918: Event 8450 (conf 0.825).\n- Window 1952\u20131978: Accident detected in 10 of last 10 frames (persistent).\n- Frame 1978: Last frame of clip; Track 127 appears in final frames with lower confidence.\n\n### Evidence\n- Accident class detected persistently across the final 10 frames of the clip (events 8266/frame 674 conf 0.889, 8289/frame 704 conf 0.856, 8361/frame 794 conf 0.783, 8450/frame 918 conf 0.825, plus events 8231/frame 594, 8237/frame 608, 8240/frame 614, 8246/frame 630).\n- Track 100 maintains continuous presence from frame 574 through frame 1978 (events 8222/frame 574 conf 0.512, 8237/frame 608 conf 0.673, 8251/frame 642 conf 0.795, 8266/frame 674 conf 0.889, 8289/frame 704 conf 0.856).\n- Peak confidence of 0.911 reported in incident metadata, though this exact value does not appear in the provided event list (metadata peak_conf 0.911 vs. event max conf 0.911 for accident class).\n- Second track (id 127) appears in final frames (1896\u20131978) with lower confidence (events 9020/frame 1896 conf 0.405, 9064/frame 1936 conf 0.507, 9090/frame 1978 conf 0.403).\n- Accident confidence generally declines after frame 1000, with several frames below 0.6 (events 8914/frame 1588 conf 0.494, 8967/frame 1734 conf 0.418, 9020/frame 1896 conf 0.405).\n- Verification verdict: CONFIRMED (confidence 0.95); vehicle overturned and visible on grass beside roadway in multiple frames; accident class detected with consistent confidence across frames 594\u2013630; 8 evidence frames and 1396 frames open support sustained detection.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.95\n- **Main uncertainty**: The metadata reports a peak confidence of 0.911 that is not observed as an exact value in the event list; source of this discrepancy could affect confidence in the exact confidence scoring.\n\n### Actions taken\n- Alert raised at high severity and high alert level on channel traffic.\n- Recommended actions: Call ambulance (108) and traffic police (103); warn approaching traffic; check for fire or fuel leak.\n- Final decision rationale: Verification confirmed an overturned vehicle with consistent accident detections across multiple frames; 572 accident detections and peak confidence 0.911 support high severity; Track 100 maintains continuous presence from frame 574 through 1978.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: The risk agent initially set severity to high based on default setting and peak confidence exceeding 0.9 threshold; the evidence agent emphasized persistent detection across final frames and noted the confidence discrepancy. Resolution: verification confirmed the incident as real (CONFIRMED, conf 0.95), and the response agent finalized severity as high with alert level high, aligning all team outputs.",
+  "incident_id": 55,
+  "incident_type": "accident",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 83.1,
+    "llm_calls": 8,
+    "vlm_calls": 2,
+    "prompt_tokens": 24683,
+    "completion_tokens": 3645,
+    "providers": [
+      "gemini",
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #55: accident on accident_2.webm (peak conf 0.91)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident involves a crowd and an accident classification with moderate confidence. The evidence agent will verify detection persistence and collect key frames, while the risk agent will assess severity against the safety policy using crowd data and the accident's temporal profile. Together they provide the grounding needed for the Response and Report agents to act."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistently was the accident detected across frames, and which frames contain the highest-confidence detections?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the estimated severity of this accident based on crowd size, duration (frames 582\u20131978), and the peak confidence of 0.911?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): default severity set to high; peak confidence 0.911 exceeds 0.9 threshold"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "accident in 10 of last 10 frames (window 1952-1978)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - High severity accident detected on route 2, emergency services en route"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "guardrail",
+      "text": "high alert without verification is not allowed - recruiting verification over A2A."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a accident incident (peak confidence 0.91). Is it real?"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Vehicle overturned and visible on grass beside roadway in multiple frames; Accident class detected with consistent confidence across frames 594-630"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - High severity accident confirmed: overturned vehicle on grass beside roadway"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] High severity accident confirmed: overturned vehicle on grass beside roadway"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

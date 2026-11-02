@@ -1,0 +1,83 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "low",
+  "alert_level": "high",
+  "actions": [
+    "Monitor smoke track 738 across frames 36\u2013264",
+    "Log evidence frames 36, 58, 70, 78, 84, 90 for persistence check",
+    "Keep camera on area for spread"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "low",
+    "alert_level": "high",
+    "actions": [
+      "Monitor smoke track 738 across frames 36\u2013264",
+      "Log evidence frames 36, 58, 70, 78, 84, 90 for persistence check",
+      "Keep camera on area for spread"
+    ],
+    "alert_text": "Low-severity smoke detection confirmed across 228 frames (event 12664\u201312745). No person proximity or fire growth observed. Monitor for escalation.",
+    "report_markdown": "### Summary\nIncident 60 (source: fire_2.webm) involves a long-duration smoke detection event spanning frames 36\u2013264. Smoke track 738 is persistent; fire class detected once (event 12664, frame 40, conf 0.364). No people near fire, area not growing. Severity low.\n\n### Evidence\n- Smoke detections: events 12659\u201312745, frames 26\u2013264, track 738 (conf 0.358\u20130.712).\n- Fire: event 12664, frame 40, conf 0.364, bbox [52.4, 58.9, 534.8, 470.8].\n- Persistence: overall 1/86 frames fire, best window 1/10 (frames 26\u201370).\n- Crowd: people_max 1, stable, start=end=1.0.\n- VLM description: smoke, fire haze, water spray, boat and people present but not near fire.\n\n### Assessment\nThe incident is confirmed as a smoke event with a single weak fire detection. Duration is long (228 frames) but confidence per frame is moderate (max 0.732). No escalation signals (no people near fire, area stable). Severity remains low per policy default unless fire persists >5\u202fs with people nearby \u2013 neither condition met.\n\n### Actions taken\n- Monitor smoke track 738 across frames 36\u2013264.\n- Log evidence frames 36, 58, 70, 78, 84, 90 for persistence check.\n- Keep camera on area for spread observation.\n- No immediate alarm; log for trend analysis.",
+    "asks": [],
+    "reality_check_correction": "confirmed_below_policy"
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident 60 (source: fire_2.webm) involves a long-duration smoke detection event spanning frames 36\u2013264. Smoke track 738 is persistent; fire class detected once (event 12664, frame 40, conf 0.364). No people near fire, area not growing. Severity low.\n\n### Evidence\n- Smoke detections: events 12659\u201312745, frames 26\u2013264, track 738 (conf 0.358\u20130.712).\n- Fire: event 12664, frame 40, conf 0.364, bbox [52.4, 58.9, 534.8, 470.8].\n- Persistence: overall 1/86 frames fire, best window 1/10 (frames 26\u201370).\n- Crowd: people_max 1, stable, start=end=1.0.\n- VLM description: smoke, fire haze, water spray, boat and people present but not near fire.\n\n### Assessment\nThe incident is confirmed as a smoke event with a single weak fire detection. Duration is long (228 frames) but confidence per frame is moderate (max 0.732). No escalation signals (no people near fire, area stable). Severity remains low per policy default unless fire persists >5\u202fs with people nearby \u2013 neither condition met.\n\n### Actions taken\n- Monitor smoke track 738 across frames 36\u2013264.\n- Log evidence frames 36, 58, 70, 78, 84, 90 for persistence check.\n- Keep camera on area for spread observation.\n- No immediate alarm; log for trend analysis.\n\n### Reality check\n16 automatic checks against the incident data and decision rules: **1 issue(s)**, 1 correction(s).\n- **response** (rule): \"alert=low, verification=confirmed\" - a confirmed fire incident cannot be below the policy default (high) \u2192 *alert_level low -> high*",
+  "incident_id": 60,
+  "incident_type": "fire",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 20.5,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 5643,
+    "completion_tokens": 1829,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 16,
+    "rc_issues": 1,
+    "rc_corrections": 1
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #60: fire on fire_2.webm (peak conf 0.73)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / low / alert: low"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "16 checks on claims and rules: 1 issue(s); corrected: confirmed_below_policy -> alert high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Low-severity smoke detection confirmed across 228 frames (event 12664\u201312745). No person proximity or fire growth observed. Monitor for escalation."
+    }
+  ]
+}

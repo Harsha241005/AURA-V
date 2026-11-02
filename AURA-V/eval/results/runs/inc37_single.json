@@ -1,0 +1,73 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher",
+    "Monitor smoke density for escalation"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher",
+      "Monitor smoke density for escalation"
+    ],
+    "alert_text": "Incident 37: Smoke detected from frame 446 to 500 (track 17). Peak confidence 0.865. Smoke persists over 10s with increasing density. No flames observed. 1 person present, stable crowd.",
+    "report_markdown": "### Summary\nIncident ID 37 reported as smoke event from video source gun_1.webm. Smoke detected continuously from frame 446 to frame 500. Track 17 shows smoke progression. Peak confidence 0.865 at frame 498.\n\n### Evidence\n- Smoke track 17 present in 10/10 persistence windows (frames 448-500).\n- Detections: event 7058 (frame 440, conf 0.741), event 7075 (frame 498, conf 0.865).\n- Person track 24 present from frame 440 to 448, max conf 0.807. Only 1 person, crowd trend stable.\n- VLM analysis pending; no flame descriptions provided.\n- Evidence frames: 446 (conf 0.704), 482 (conf 0.651), 488 (conf 0.808), 494 (conf 0.573), 500 (conf 0.688).\n\n### Assessment\nSmoke confirmed persisting over 10 seconds with increasing density (confidence values rising to 0.865 then dropping to 0.688). One person present early on, but crowd stable at 1. No flames detected. Policy escalation triggered: smoke persists > 10s.\n\n### Actions taken\n- Sent a guard to check the source of smoke.\n- Prepared fire extinguisher as precaution.\n- Monitoring smoke density; will escalate to fire policy if flames appear or density continues to increase.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 37 reported as smoke event from video source gun_1.webm. Smoke detected continuously from frame 446 to frame 500. Track 17 shows smoke progression. Peak confidence 0.865 at frame 498.\n\n### Evidence\n- Smoke track 17 present in 10/10 persistence windows (frames 448-500).\n- Detections: event 7058 (frame 440, conf 0.741), event 7075 (frame 498, conf 0.865).\n- Person track 24 present from frame 440 to 448, max conf 0.807. Only 1 person, crowd trend stable.\n- VLM analysis pending; no flame descriptions provided.\n- Evidence frames: 446 (conf 0.704), 482 (conf 0.651), 488 (conf 0.808), 494 (conf 0.573), 500 (conf 0.688).\n\n### Assessment\nSmoke confirmed persisting over 10 seconds with increasing density (confidence values rising to 0.865 then dropping to 0.688). One person present early on, but crowd stable at 1. No flames detected. Policy escalation triggered: smoke persists > 10s.\n\n### Actions taken\n- Sent a guard to check the source of smoke.\n- Prepared fire extinguisher as precaution.\n- Monitoring smoke density; will escalate to fire policy if flames appear or density continues to increase.",
+  "incident_id": 37,
+  "incident_type": "smoke",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 17.6,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 10054,
+    "completion_tokens": 1308,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #37: smoke on gun_1.webm (peak conf 0.86)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / medium / alert: medium"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Incident 37: Smoke detected from frame 446 to 500 (track 17). Peak confidence 0.865. Smoke persists over 10s with increasing density. No flames observed. 1 person present, stable crowd."
+    }
+  ]
+}

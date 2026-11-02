@@ -1,0 +1,278 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "uncertain",
+  "final_severity": "high",
+  "alert_level": "needs_human_review",
+  "actions": [
+    "Escalate to human operator for manual review of the ambiguous gun detection",
+    "Request higher-resolution footage or additional camera angles to confirm weapon identity",
+    "Monitor the scene for any movement or escalation while awaiting clarification"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "needs_human_review",
+    "channel": "security",
+    "actions": [
+      "Escalate to human operator for manual review of the ambiguous gun detection",
+      "Request higher-resolution footage or additional camera angles to confirm weapon identity",
+      "Monitor the scene for any movement or escalation while awaiting clarification"
+    ],
+    "alert_text": "Gun detection in gun_2.webm requires human verification - object too small/blurry to confirm firearm",
+    "rationale": "Verification returned 'uncertain' (confidence 0.45) due to low resolution (46x34 px, 2.04% of frame) and inability to definitively identify the object as a real firearm. The gun persists across 4 frames but the VLM cannot confirm it is not a harmless object. Policy requires human review when verification disagrees with the initial detection.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A gun is detected in a small indoor setting starting at frame 422, persisting through frame 428. A small group of people (2-3) is present throughout, with one individual consistently near the weapon. The situation shows no clear escalation beyond the presence of the firearm and the people's ongoing presence.",
+      "timeline": [
+        "frame 422: Gun detected (track 58, conf 0.638) near person 98 (conf 0.915) and person 94 (conf 0.743).",
+        "frame 424: Gun persists (track 58, conf 0.651); person 98 and 94 positions unchanged; new person 104 appears (conf 0.474) on the right side.",
+        "frame 426: Gun persists (track 58, conf 0.654); person 104 remains; person 98 and 94 continue.",
+        "frame 428: Gun peak confidence 0.69 (track 58); person counts at maximum of 3; all three tracked persons (98, 94, 104) present."
+      ],
+      "findings": [
+        {
+          "claim": "A gun detection (track 58) appears at frame 422 and persists through frame 428.",
+          "evidence": [
+            "event 7336",
+            "event 7339",
+            "event 7343",
+            "event 7347"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Three people are tracked across the sequence: track 98, track 94, and track 104.",
+          "evidence": [
+            "event 7337",
+            "event 7338",
+            "event 7340",
+            "event 7341",
+            "event 7344",
+            "event 7345",
+            "event 7348",
+            "event 7349"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Person 104 appears first at frame 424 and remains through frame 428.",
+          "evidence": [
+            "event 7342",
+            "event 7346",
+            "event 7350"
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "gun in 4/4 processed frames (best window 4/4, frames 422-428)",
+      "best_frames": [
+        "event 7336",
+        "event 7339",
+        "event 7343",
+        "event 7347"
+      ],
+      "findings": [
+        {
+          "claim": "A gun was detected in every processed frame from 422 to 428.",
+          "evidence": [
+            "event 7336 (frame 422, conf 0.638)",
+            "event 7339 (frame 424, conf 0.651)",
+            "event 7343 (frame 426, conf 0.654)",
+            "event 7347 (frame 428, conf 0.69)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "The gun appears as a single tracked object (track_id 58) with no movement across frames.",
+          "evidence": [
+            "track 58 bbox constant at [255.0, 139.3, 300.9, 173.7] across frames 422-428"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "11 person detections were also present, but no person is consistently near the gun across the 4-frame window.",
+          "evidence": [
+            "person class n=11, max_conf=0.915, but no person bbox listed in events 7336-7347"
+          ],
+          "confidence": 0.4
+        }
+      ],
+      "gaps": [
+        "No person detection visible near the gun in the 4-frame window; the person class has 11 total detections but none appear in events 7336-7347.",
+        "The gun box area is only 2.04% of the frame, making it a small object that could be missed or occluded.",
+        "Confidence per gun detection ranges 0.638-0.69, below the 0.5 threshold for strong individual evidence but consistent across frames."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.7,
+      "factors": [
+        "Policy default severity is critical, but reduced to high because the weapon appears in only one frame (frame 428) and is not pointed at people.",
+        "Crowd trend is increasing with 2-3 people present, which raises risk but does not meet the 'weapon in more than one frame' escalation rule.",
+        "Evidence is weak: only 1 detection frame and a low peak confidence of 0.69 for the gun class."
+      ],
+      "findings": [
+        {
+          "claim": "A gun was detected in camera source gun_2.webm.",
+          "evidence": [
+            "event 44, frame 428"
+          ],
+          "confidence": 0.69
+        },
+        {
+          "claim": "11 people were in the scene, with a maximum of 3 present at any time.",
+          "evidence": [
+            "event 44, person class detections"
+          ],
+          "confidence": 0.915
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "uncertain",
+    "confidence": 0.45,
+    "visibility": "limited",
+    "reasons": [
+      "Object labeled as gun is small (46x34 px) in a 320x240 frame, covering only 2.04% of the area; resolution is low, making it impossible to clearly identify the object or a harmless alternative",
+      "VLM explicitly states the object is small or blurry and too unclear to definitively determine if it is a real firearm, phone, tool, or toy",
+      "Persistence is reported as 4/4 frames but the single provided frame shows a small, unclear object"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 7347",
+      "frame 428"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA gun was detected in camera source gun_2.webm starting at frame 422 and persisting through frame 428, with a peak confidence of 0.69. Despite the detection persisting across four frames and three people being present in the scene, the verification agent rated the finding as uncertain due to the object's small size (46x34 px, 2.04% of frame) and low resolution, making it impossible to definitively confirm it is a real firearm. The team concluded that the ambiguity requires human review to confirm the weapon's identity and rule out harmless alternatives.\n\n### Timeline\n- frame 422: Gun detected (track 58, conf 0.638) near person 98 (conf 0.915) and person 94 (conf 0.743).\n- frame 424: Gun persists (track 58, conf 0.651); person 98 and 94 positions unchanged; new person 104 appears (conf 0.474) on the right side.\n- frame 426: Gun persists (track 58, conf 0.654); person 104 remains; person 98 and 94 continue.\n- frame 428: Gun peak confidence 0.69 (track 58); person counts at maximum of 3; all three tracked persons (98, 94, 104) present.\n\n### Evidence\n- Gun detection (track 58) appears at frame 422 and persists through frame 428 [event 7336, event 7339, event 7343, event 7347].\n- The gun appears as a single tracked object (track_id 58) with bbox constant at [255.0, 139.3, 300.9, 173.7] across frames 422-428 [evidence finding confidence 0.9].\n- 11 person detections were present in the scene, with a maximum of 3 people (tracks 98, 94, 104) present at any time [event 7337-7349].\n- Verification verdict: uncertain (confidence 0.45) \u2014 object labeled as gun is small (46x34 px) in a 320x240 frame, covering only 2.04% of the area; VLM states the object is too unclear to definitively determine if it is a real firearm, phone, tool, or toy [verification a2a_response].\n- No person bbox listed in events 7336-7347, though person class has 11 total detections with max_conf 0.915 [evidence finding confidence 0.4].\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.7 (risk agent) / 0.45 (verification agent)\n- **Main uncertainty**: The object's small size and low resolution prevent definitive identification as a real firearm; it could be a harmless object such as a phone, tool, or toy. The detection persists across frames but the VLM cannot confirm it is not a benign object.\n\n### Actions taken\n- Alert raised: [needs_human_review] Gun detection in gun_2.webm requires human verification - object too small/blurry to confirm firearm\n- Recommended actions: Escalate to human operator for manual review of the ambiguous gun detection; Request higher-resolution footage or additional camera angles to confirm weapon identity; Monitor the scene for any movement or escalation while awaiting clarification.\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification.\n- **Disagreement**: The analysis agent reported a gun persisting with people nearby, while the verification agent concluded the object was too unclear to confirm as a real firearm (uncertain, confidence 0.45). The risk agent assigned high severity based on policy defaults but noted the single-frame persistence.\n- **Resolution**: The orchestrator synthesized the findings and issued a final decision of high severity with alert_level \"needs_human_review\", acknowledging the verification uncertainty and requiring human operator intervention to resolve the ambiguity.\n\n### Reality check\n57 automatic checks against the incident data and decision rules: **2 issue(s)**, 0 correction(s).\n- **evidence** (logic): \"0.69, below the 0.5\" - 0.69 is not below 0.5\n- **risk** (citation): \"event 44\" - event 44 is not evidence of incident #44",
+  "incident_id": 44,
+  "incident_type": "gun",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 35.1,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 12828,
+    "completion_tokens": 6957,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 57,
+    "rc_issues": 2,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #44: gun on gun_2.webm (peak conf 0.69)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a gun incident (peak confidence 0.69). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.7): Policy default severity is critical, but reduced to high because the weapon appears in only one frame (frame 428) and is not pointed at people.; Crowd trend is increasing with 2-3 people present, which raises risk but does not meet the 'weapon in more than one frame' escalation rule."
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "gun in 4/4 processed frames (best window 4/4, frames 422-428)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "UNCERTAIN (confidence 0.45): Object labeled as gun is small (46x34 px) in a 320x240 frame, covering only 2.04% of the area; resolution is low, making it impossible to clearly identify the object or a harmless alternative; VLM explicitly states the object is small or blurry and too unclear to definitively determine if it is a real firearm, phone, tool, or toy"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A gun is detected in a small indoor setting starting at frame 422, persisting through frame 428. A small group of people (2-3) is present throughout, with one individual consistently near the weapon. "
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: needs_human_review - Gun detection in gun_2.webm requires human verification - object too small/blurry to confirm firearm"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "56 checks on claims and rules: 2 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[needs_human_review] Gun detection in gun_2.webm requires human verification - object too small/blurry to confirm firearm"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

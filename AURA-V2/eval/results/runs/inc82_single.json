@@ -1,0 +1,84 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire incident confirmed in smoke_3.webm. Fire detected across 17/24 frames with peak confidence 0.785. Active fire visible at base of metal tower with smoke billowing. Immediate fire service notification required.",
+    "report_markdown": "### Summary\nIncident ID 82: Fire confirmed in smoke_3.webm (frames 8\u201382). Fire and smoke detected across multiple tracks over the full duration.\n\n### Evidence\n- Fire track (track_id 892): 17/24 frames with confidences rising from 0.582 (frame 12) to peak 0.785 (frame 32) then staying above 0.68 (frames 34\u201346). Max conf 0.785 at frame 32.\n- Smoke track (track_id 890): 47 detections, peak conf 0.788 at frame 82; earlier smoke at frames 2, 4, 10, 16\u201328.\n- Earliest fire at frame 12 (conf 0.582); smoke first seen at frame 2 (conf 0.562).\n- VLM description: \"significant fire actively burning at the base and lower levels of the metal tower structure; thick black smoke rising heavily\".\n- Best persistence window: 10/10 frames (12\u201330); last window 8/10 (30\u201382).\n\n### Assessment\nFire is confirmed and persistent. Smoke precedes and accompanies the fire. No people detected (people_max=0). Fire area stable after initial growth. Peak confidence 0.785 meets critical threshold but no people in proximity, so severity is high rather than critical.\n\n### Actions taken\n- Trigger fire alarm for the zone.\n- Notify fire services (101).\n- Start evacuation of nearby people (precautionary; no people detected on camera).\n- Keep camera on the area for spread monitoring.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 82: Fire confirmed in smoke_3.webm (frames 8\u201382). Fire and smoke detected across multiple tracks over the full duration.\n\n### Evidence\n- Fire track (track_id 892): 17/24 frames with confidences rising from 0.582 (frame 12) to peak 0.785 (frame 32) then staying above 0.68 (frames 34\u201346). Max conf 0.785 at frame 32.\n- Smoke track (track_id 890): 47 detections, peak conf 0.788 at frame 82; earlier smoke at frames 2, 4, 10, 16\u201328.\n- Earliest fire at frame 12 (conf 0.582); smoke first seen at frame 2 (conf 0.562).\n- VLM description: \"significant fire actively burning at the base and lower levels of the metal tower structure; thick black smoke rising heavily\".\n- Best persistence window: 10/10 frames (12\u201330); last window 8/10 (30\u201382).\n\n### Assessment\nFire is confirmed and persistent. Smoke precedes and accompanies the fire. No people detected (people_max=0). Fire area stable after initial growth. Peak confidence 0.785 meets critical threshold but no people in proximity, so severity is high rather than critical.\n\n### Actions taken\n- Trigger fire alarm for the zone.\n- Notify fire services (101).\n- Start evacuation of nearby people (precautionary; no people detected on camera).\n- Keep camera on the area for spread monitoring.\n\n### Reality check\n15 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 82,
+  "incident_type": "fire",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 15.3,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 6494,
+    "completion_tokens": 1575,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 15,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #82: fire on smoke_3.webm (peak conf 0.79)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "15 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire incident confirmed in smoke_3.webm. Fire detected across 17/24 frames with peak confidence 0.785. Active fire visible at base of metal tower with smoke billowing. Immediate fire service notification required."
+    }
+  ]
+}

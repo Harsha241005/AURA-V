@@ -1,0 +1,74 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire confirmed in smoke_3.webm. Fire track 892 present from frame 12 to 46 with peak confidence 0.785. Smoke track 890 also present. No people detected. Severity set to high per policy default and persistent fire detection over 10-frame window.",
+    "report_markdown": "### Summary\nIncident ID 82 reported as a fire event from video source smoke_3.webm (frames 8\u201382). Analysis confirms the presence of both smoke and fire detections throughout the clip.\n\n### Evidence\n- Fire track 892 detected from frame 12 to frame 46 with 13 confirmed detections (event ids 16491\u201316538). Peak confidence 0.785 at frame 32.\n- Smoke track 890 detected from frame 2 to frame 82 with 47 detections. Peak confidence 0.788 at frame 82.\n- Evidence frames provided: frame 32 (fire, conf 0.785), frame 38 (fire, conf 0.773), frame 82 (smoke, conf 0.788).\n- No people detected in any frame (people_max=0, trend=no people detected).\n- Fire persistence: present in 8 out of 10 checked windows (ratio 0.8), windows include frames 30\u201346 and frame 82.\n\n### Assessment\nThe incident is confirmed as a fire. Fire detections are persistent across multiple frames with high confidence scores (>0.6 for most). Smoke is continuous. The fire has been ongoing from frame 12 to at least frame 46, and smoke persists to the final frame 82. The absence of people reduces immediate life-risk but the fire itself is significant. Policy default severity is \"high\" for persistent fire.\n\n### Actions taken\n- Trigger fire alarm for the zone.\n- Notify fire services (101).\n- Start evacuation of nearby people (no people detected on camera, but area evacuation recommended).\n- Keep camera on the area for spread monitoring.\n- Record incident ID 82 with severity high."
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 82 reported as a fire event from video source smoke_3.webm (frames 8\u201382). Analysis confirms the presence of both smoke and fire detections throughout the clip.\n\n### Evidence\n- Fire track 892 detected from frame 12 to frame 46 with 13 confirmed detections (event ids 16491\u201316538). Peak confidence 0.785 at frame 32.\n- Smoke track 890 detected from frame 2 to frame 82 with 47 detections. Peak confidence 0.788 at frame 82.\n- Evidence frames provided: frame 32 (fire, conf 0.785), frame 38 (fire, conf 0.773), frame 82 (smoke, conf 0.788).\n- No people detected in any frame (people_max=0, trend=no people detected).\n- Fire persistence: present in 8 out of 10 checked windows (ratio 0.8), windows include frames 30\u201346 and frame 82.\n\n### Assessment\nThe incident is confirmed as a fire. Fire detections are persistent across multiple frames with high confidence scores (>0.6 for most). Smoke is continuous. The fire has been ongoing from frame 12 to at least frame 46, and smoke persists to the final frame 82. The absence of people reduces immediate life-risk but the fire itself is significant. Policy default severity is \"high\" for persistent fire.\n\n### Actions taken\n- Trigger fire alarm for the zone.\n- Notify fire services (101).\n- Start evacuation of nearby people (no people detected on camera, but area evacuation recommended).\n- Keep camera on the area for spread monitoring.\n- Record incident ID 82 with severity high.",
+  "incident_id": 82,
+  "incident_type": "fire",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 30.9,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 6143,
+    "completion_tokens": 1354,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #82: fire on smoke_3.webm (peak conf 0.79)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire confirmed in smoke_3.webm. Fire track 892 present from frame 12 to 46 with peak confidence 0.785. Smoke track 890 also present. No people detected. Severity set to high per policy default and persistent fire detection over 10-frame window."
+    }
+  ]
+}

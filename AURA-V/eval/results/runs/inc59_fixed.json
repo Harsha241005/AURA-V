@@ -1,0 +1,316 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "fire-safety",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "High severity fire incident confirmed at hotel building with sustained fire and smoke across 2136 frames",
+    "rationale": "Verification confirmed an uncontrolled structural fire on a hotel roof with bright orange flames and thick black smoke. Fire persisted for 2136 frames with 2488 fire detections and 1051 smoke detections. A single person is present throughout but no immediate people-near-fire escalation. Policy default severity is high for fire incidents persisting >5 seconds.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A fire incident at a hotel building, beginning with smoke detection and progressing to visible fire across multiple tracks, with a single person present throughout.",
+      "timeline": [
+        "frame 8: Smoke detected (event 9092, track 132) at the building's lower area.",
+        "frame 154: Fire detected (event 9241, track 228) in the building's mid-right section.",
+        "frame 264: Second fire track (event 9389, track 246) appears on the upper-left side.",
+        "frame 362: Fire track (event 9538, track 254) expands to the upper-right area.",
+        "frame 448: Fire track (event 9686, track 270) moves toward the upper-left; smoke track (event 9984, track 242) appears spanning the full width.",
+        "frame 522: Fire track (event 9835, track 283) in the mid-left region.",
+        "frame 594: Smoke track (event 9984, track 242) covers the full building width, indicating growing smoke volume.",
+        "frame 676: Fire track (event 10132, track 312) in the upper-middle region.",
+        "frame 762: Fire track (event 10281, track 344) in the mid-upper area.",
+        "frame 826: Fire track (event 10429, track 366) in the upper-right corner.",
+        "frame 968: Fire track (event 10578, track 404) in the upper-right; smoke track (event 11469, track 487) expands downward.",
+        "frame 1028: Fire track (event 10726, track 407) in the upper-right; smoke track (event 11915, track 487) extends across the lower section.",
+        "frame 1098: Fire track (event 10875, track 430) in the mid-left; smoke persists across the frame.",
+        "frame 1182: Fire track (event 11024, track 427) at the upper-right edge.",
+        "frame 1318: Fire track (event 11172, track 480) appears in the lower-left area.",
+        "frame 1430: Fire track (event 11321, track 507) in the mid-left; smoke track (event 11469, track 487) continues to span the width.",
+        "frame 1510: Smoke track (event 11469, track 487) visible across the lower section.",
+        "frame 1592: Fire track (event 11618, track 547) in the mid-left; smoke track remains wide.",
+        "frame 1674: Fire track (event 11766, track 585) in the lower-left; smoke track (event 11915, track 487) spans the lower area.",
+        "frame 1756: Smoke track (event 11915, track 487) extends across the lower section.",
+        "frame 1834: Fire track (event 12064, track 614) in the mid-right; smoke track continues lower.",
+        "frame 1912: Fire track (event 12212, track 678) in the mid-left; smoke track persists.",
+        "frame 1976: Fire track (event 12361, track 709) in the mid-left; smoke track continues.",
+        "frame 2062: Fire track (event 12509, track 717) at the upper-right; smoke track (event 12658, track 661) spans the full width at the final frame."
+      ],
+      "findings": [
+        {
+          "claim": "Smoke was first detected at frame 8, before any fire detections.",
+          "evidence": [
+            "event 9092 (frame 8)"
+          ]
+        },
+        {
+          "claim": "Fire first appeared at frame 154, with multiple fire tracks emerging thereafter.",
+          "evidence": [
+            "event 9241 (frame 154)"
+          ]
+        },
+        {
+          "claim": "A single person track is present throughout the incident, with stable crowd metrics (people_max: 1, stable trend).",
+          "evidence": [
+            "crowd people_max: 1, people_start: 1.0, people_end: 1.0, trend: stable"
+          ]
+        },
+        {
+          "claim": "Smoke coverage expands over time, from a localized detection at frame 8 to full-building span by frame 12658.",
+          "evidence": [
+            "event 9092 (frame 8)",
+            "event 12658 (frame 2150)"
+          ]
+        },
+        {
+          "claim": "Fire tracks appear in various regions (mid-right, upper-left, upper-right, mid-left, lower-left) and persist to the end of the clip.",
+          "evidence": [
+            "events 9241, 9389, 9538, 9686, 9835, 10132, 10281, 10429, 10578, 10726, 10875, 11024, 11172, 11321, 11618, 11766, 12064, 12212, 12361, 12509"
+          ]
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fire in 24 of last 30 frames (window 2121-2150)",
+      "best_frames": [
+        "event 12657",
+        "event 12477",
+        "event 12388"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detected throughout the incident duration",
+          "evidence": [
+            "event 9112 (frame 44)",
+            "event 9105 (frame 32)",
+            "event 9119 (frame 56)",
+            "event 9099 (frame 20)",
+            "event 9108 (frame 38)",
+            "event 9116 (frame 50)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Multiple fire tracks observed across the scene",
+          "evidence": [
+            "event 9109 (frame 40, conf 0.543)",
+            "event 9207 (frame 138, conf 0.419)",
+            "event 9735 (frame 472, conf 0.775)",
+            "event 12657 (frame 2148, conf 0.44)"
+          ],
+          "confidence": 0.72
+        },
+        {
+          "claim": "Smoke consistently present early in the incident",
+          "evidence": [
+            "event 9099 (frame 20, conf 0.831)",
+            "event 9105 (frame 32, conf 0.846)",
+            "event 9112 (frame 44, conf 0.855)"
+          ],
+          "confidence": 0.86
+        }
+      ],
+      "gaps": [
+        "No person detected near the fire source in the evidence frames",
+        "Fire confidence drops below 0.4 after frame 1700",
+        "Track 407 moves steadily across the right side of the frame but its relation to the fire is unclear"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Fire detected with smoke across 2136 frames with peak confidence 0.901",
+        "2488 fire detections and 1051 smoke detections indicate sustained fire",
+        "Only 1 person present with stable crowd trend - no immediate people-near-fire escalation",
+        "Fire persisted beyond 5 seconds with sustained detection across many frames"
+      ],
+      "findings": [
+        {
+          "claim": "Fire incident detected in fire_1.webm",
+          "evidence": [
+            "event 59",
+            "frames 14-2150",
+            "2488 fire detections",
+            "1051 smoke detections"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Sustained fire detected over 2136 frames",
+          "evidence": [
+            "event 59",
+            "peak_conf 0.901",
+            "8 evidence frames",
+            "frames_open 2136"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Only 1 person present in the scene",
+          "evidence": [
+            "event 59",
+            "person detections: 28",
+            "people_max: 1",
+            "people_start: 1.0",
+            "people_end: 1.0",
+            "trend: stable"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "reasons": [
+      "VLM explicitly identifies an uncontrolled structural fire on a hotel roof with bright orange flames and thick black smoke",
+      "Fire detector shows persistent smoke and fire signals across 8 events with peak confidence 0.901",
+      "Frames 9112, 9105, 9119 show smoke events consistent with an active fire",
+      "Emergency responders and fire truck visible in the scene, confirming a real incident"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 9112",
+      "event 9105",
+      "event 9119"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fire incident was confirmed at a hotel building in fire_1.webm, beginning with smoke detection and progressing to visible fire across multiple tracks over 2136 frames. The incident was verified as a real structural fire with sustained detections, and the final decision set severity to high with a high alert level.\n\n### Timeline\n- frame 8: Smoke detected (event 9092, track 132) at the building's lower area.\n- frame 154: Fire detected (event 9241, track 228) in the building's mid-right section.\n- frame 264: Second fire track (event 9389, track 246) appears on the upper-left side.\n- frame 362: Fire track (event 9538, track 254) expands to the upper-right area.\n- frame 448: Fire track (event 9686, track 270) moves toward the upper-left; smoke track (event 9984, track 242) appears spanning the full width.\n- frame 522: Fire track (event 9835, track 283) in the mid-left region.\n- frame 594: Smoke track (event 9984, track 242) covers the full building width, indicating growing smoke volume.\n- frame 676: Fire track (event 10132, track 312) in the upper-middle region.\n- frame 762: Fire track (event 10281, track 344) in the mid-upper area.\n- frame 826: Fire track (event 10429, track 366) in the upper-right corner.\n- frame 968: Fire track (event 10578, track 404) in the upper-right; smoke track (event 11469, track 487) expands downward.\n- frame 1028: Fire track (event 10726, track 407) in the upper-right; smoke track (event 11915, track 487) extends across the lower section.\n- frame 1098: Fire track (event 10875, track 430) in the mid-left; smoke persists across the frame.\n- frame 1182: Fire track (event 11024, track 427) at the upper-right edge.\n- frame 1318: Fire track (event 11172, track 480) appears in the lower-left area.\n- frame 1430: Fire track (event 11321, track 507) in the mid-left; smoke track (event 11469, track 487) continues to span the width.\n- frame 1510: Smoke track (event 11469, track 487) visible across the lower section.\n- frame 1592: Fire track (event 11618, track 547) in the mid-left; smoke track remains wide.\n- frame 1674: Fire track (event 11766, track 585) in the lower-left; smoke track (event 11915, track 487) spans the lower area.\n- frame 1756: Smoke track (event 11915, track 487) extends across the lower section.\n- frame 1834: Fire track (event 12064, track 614) in the mid-right; smoke track continues lower.\n- frame 1912: Fire track (event 12212, track 678) in the mid-left; smoke track persists.\n- frame 1976: Fire track (event 12361, track 709) in the mid-left; smoke track continues.\n- frame 2062: Fire track (event 12509, track 717) at the upper-right; smoke track (event 12658, track 661) spans the full width at the final frame.\n\n### Evidence\n- Fire was detected throughout the incident duration with 2488 fire detections and a peak confidence of 0.901 (event 59, frames 14-2150).\n- Smoke was first detected at frame 8 (event 9092) before any fire detections, and smoke coverage expanded over time to full-building span by frame 2150 (event 12658).\n- Multiple fire tracks appeared across various regions (mid-right, upper-left, upper-right, mid-left, lower-left) and persisted to the end of the clip (events 9241, 9389, 9538, 9686, 9835, 10132, 10281, 10429, 10578, 10726, 10875, 11024, 11172, 11321, 11618, 11766, 12064, 12212, 12361, 12509).\n- A single person track was present throughout the incident, with stable crowd metrics (people_max: 1, people_start: 1.0, people_end: 1.0, trend: stable).\n- Verification verdict: confirmed (confidence 0.95). The VLM explicitly identifies an uncontrolled structural fire on a hotel roof with bright orange flames and thick black smoke; fire detector shows persistent smoke and fire signals across 8 events with peak confidence 0.901; emergency responders and fire truck are visible in the scene.\n- Evidence strength: moderate; fire persisted in 24 of the last 30 frames (window 2121-2150).\n- Best evidence frames: event 12657, event 12477, event 12388.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.95\n- **Main uncertainty**: The relation of track 407's steady movement across the right side of the frame to the fire source is unclear, and no person was detected near the fire source in the evidence frames.\n\n### Actions taken\n- Alert raised: high severity fire incident confirmed at hotel building with sustained fire and smoke across 2136 frames.\n- Recommended actions: Trigger fire alarm for the zone, Notify fire services (101), Start evacuation of nearby people, Keep camera on the area for spread.\n\n### Team\n- Agents involved: analysis, evidence, risk, verification.\n- Analysis found a fire incident at a hotel building beginning with smoke and progressing to visible fire across multiple tracks, with a single person present throughout.\n- Evidence assessed fire persistence (24 of last 30 frames) and moderate strength with gaps in person-near-fire detection.\n- Risk assigned high severity based on policy default for fire incidents, sustained fire with smoke across 2136 frames, 2488 fire and 1051 smoke detections, and only 1 person present with stable trend.\n- Verification confirmed the incident as a real structural fire with confidence 0.95.\n- Disagreement: evidence gaps noted (no person near fire source, fire confidence drops after frame 1700, track 407 relation unclear). Resolution: verification confirmation and policy default severity overrode the moderate evidence strength, finalizing high severity.",
+  "incident_id": 59,
+  "incident_type": "fire",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 90.5,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 36699,
+    "completion_tokens": 6757,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 14,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #59: fire on fire_1.webm (peak conf 0.90)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.90). Is it real?"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 24 of last 30 frames (window 2121-2150)"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.9): Policy default severity is high for fire incidents; Fire detected with smoke across 2136 frames with peak confidence 0.901"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): VLM explicitly identifies an uncontrolled structural fire on a hotel roof with bright orange flames and thick black smoke; Fire detector shows persistent smoke and fire signals across 8 events with peak confidence 0.901"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A fire incident at a hotel building, beginning with smoke detection and progressing to visible fire across multiple tracks, with a single person present throughout."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - High severity fire incident confirmed at hotel building with sustained fire and smoke across 2136 frames"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] High severity fire incident confirmed at hotel building with sustained fire and smoke across 2136 frames"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

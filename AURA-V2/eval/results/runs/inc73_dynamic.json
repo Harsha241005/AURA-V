@@ -1,0 +1,236 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "medical",
+    "actions": [],
+    "alert_text": "Verification refuted fall incident - person is rock climbing, not fallen",
+    "rationale": "Verification agent ruled the incident as refuted with 0.95 confidence. The VLM describes a rock climber holding holds against a rock overhang. The 'pose_down' detections correspond to climbing posture, not a fall. The person on ground is belaying, not a fallen victim. High persistence (275/275 frames) reflects continuous climbing activity.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "pose_down in 275 of 275 processed frames (1.0 ratio); best 10/10 window frames 16-34, last 10/10 window frames 562-580",
+      "best_frames": [
+        "event 14006 (frame 22)",
+        "event 14012 (frame 28)",
+        "event 14018 (frame 34)",
+        "event 14030 (frame 46)",
+        "event 14036 (frame 52)",
+        "event 14042 (frame 58)"
+      ],
+      "findings": [
+        {
+          "claim": "person/pose_down detected throughout the 558-frame clip",
+          "evidence": [
+            "event 14006 frame 22 conf 0.875",
+            "event 14012 frame 28 conf 0.882",
+            "event 14018 frame 34 conf 0.889",
+            "event 14030 frame 46 conf 0.88",
+            "event 14036 frame 52 conf 0.909",
+            "event 14042 frame 58 conf 0.874"
+          ],
+          "confidence": 0.96
+        },
+        {
+          "claim": "no significant gaps or occlusions in the detection stream",
+          "evidence": [
+            "continuous pose_down detections from frame 22 to frame 580 with consistent confidence ~0.87-0.92"
+          ],
+          "confidence": 0.94
+        }
+      ],
+      "gaps": [
+        "confidence dips to ~0.87 in later frames (58-60) but remains above 0.5 threshold",
+        "no visual inspection of every frame was performed; gaps could exist between listed events"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.6,
+      "factors": [
+        "Policy default severity is medium for fall incidents",
+        "558-frame duration exceeds 10-second threshold for escalation",
+        "max_down_frames of 45 indicates prolonged time on ground",
+        "sudden: false suggests gradual fall rather than acute trauma",
+        "stable crowd trend with only 1 person present limits external help availability",
+        "Past incident 73 from same source file was classified as low severity, but this incident has longer duration"
+      ],
+      "findings": [
+        {
+          "claim": "Fall incident detected in fall_2.mp4 from frame 22 to frame 580",
+          "evidence": [
+            "event 73",
+            "frames 22-580"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Person remained on ground for extended duration (558 frames)",
+          "evidence": [
+            "event 73",
+            "frames_open: 558",
+            "max_down_frames: 45"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Crowd is stable with only 1 person present throughout incident",
+          "evidence": [
+            "event 73",
+            "crowd: people_max: 1, people_start: 1.0, people_end: 1.0"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "The VLM description clearly identifies the main person as a rock climber holding holds against a rock overhang, not a fallen person.",
+      "The person on the ground is small, blurry, and partially obscured by leaves, appearing to belay (help manage the rope) rather than being a fallen victim.",
+      "The detector's 'pose_down' classification is consistent with a climber's posture on a wall, not a fall on the floor.",
+      "The high persistence (275/275 frames) is driven by the person's continuous climbing activity, not a fall event."
+    ],
+    "alternative_explanation": "A person rock climbing under a rock overhang, with another person belaying on the ground below.",
+    "evidence": [
+      "event 14036 frame 52",
+      "event 14018 frame 34",
+      "event 14012 frame 28"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nIncident #73 in fall_2.mp4 was initially flagged as a fall with consistent pose_down detections across 558 frames. However, the verification agent refuted the incident with 0.95 confidence, determining the detections correspond to a rock climber holding holds against a rock overhang, not a fallen person. The final decision reclassifies the event as low severity with no alert.\n\n### Timeline\n- Frame 22: First pose_down detection (event 14006, conf 0.875)\n- Frames 28-34: Consistent pose_down detections (events 14012, 14018)\n- Frames 46-58: Pose detection continues (events 14030, 14036, 14042)\n- Frame 580: Last frame of the 558-frame clip\n- Verification refutation: VLM identifies subject as rock climber, not fallen person\n\n### Evidence\n- **Detection persistence**: pose_down detected in 275 of 275 processed frames (1.0 ratio); continuous from frame 22 to frame 580 with consistent confidence ~0.87-0.92 (events 14006-14042)\n- **Verification verdict**: Refuted with 0.95 confidence; VLM description clearly identifies main person as a rock climber holding holds against a rock overhang, not a fallen person (verification)\n- **Key discrepancy**: The high persistence (275/275 frames) is driven by the person's continuous climbing activity, not a fall event; \"pose_down\" classification is consistent with climbing posture on a wall\n- **Alternative explanation**: A person rock climbing under a rock overhang, with another person belaying on the ground below (verification evidence: events 14036 frame 52, 14018 frame 34, 14012 frame 28)\n- **Gaps noted**: Confidence dips to ~0.87 in later frames (58-60) but remains above 0.5 threshold; no visual inspection of every frame was performed\n\n### Assessment\n- **Severity**: Low (final decision)\n- **Confidence**: High in verification refutation (0.95); moderate in evidence persistence (0.96/0.94)\n- **Main uncertainty**: Whether the 'pose_down' detections genuinely reflect a fall posture or are a false positive driven by climbing posture; the verification agent's assessment that the detections correspond to a climber rather than a fallen victim\n\n### Actions taken\n- Alert raised: Initial medium severity alert for fall incident in fall_2.mp4 (person on ground from frame 22 to 580, 1 person present)\n- Recommended actions: None (alert_level: none after verification refutation); channel: medical (but no action required given refuted status)\n\n### Team\n- **Agents involved**: evidence, risk, verification\n- **Disagreement**: Evidence and risk agents initially classified the incident as medium severity based on persistent pose_down detections and 558-frame duration; verification agent refuted the fall classification with 0.95 confidence, identifying the subject as a rock climber\n- **Resolution**: Verification agent's A2A response overrode the initial assessment; the orchestrator updated the final decision to LOW severity with no alert, accepting the verification refutation that the detections correspond to climbing activity, not a fall\n\n### Reality check\n44 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 73\" - event 73 is not evidence of incident #73",
+  "incident_id": 73,
+  "incident_type": "fall",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 56.6,
+    "llm_calls": 8,
+    "vlm_calls": 2,
+    "prompt_tokens": 32438,
+    "completion_tokens": 4796,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 12,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 44,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #73: fall on fall_2.mp4 (peak conf 0.00)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident is a fall detection spanning 558 frames with consistent person and pose_down detections. The evidence agent should verify detection persistence and frame quality, while the risk agent should assess severity given the long duration and crowd context. Both agents are essential: evidence ensures the fall is real and not a false pose trigger, and risk evaluates the safety impact of a prolonged fall."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistently was the person/pose_down detected across the 558 frames, and are there any gaps or occlusions that could indicate a false positive?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given the 558-frame duration and the pose_fall data (max_down_frames: 45, sudden: false), what is the estimated severity of this fall incident?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.6): Policy default severity is medium for fall incidents; 558-frame duration exceeds 10-second threshold for escalation"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "pose_down in 275 of 275 processed frames (1.0 ratio); best 10/10 window frames 16-34, last 10/10 window frames 562-580"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Fall incident in fall_2.mp4: person on ground from frame 22 to 580, 1 person present, medium severity"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "guardrail",
+      "text": "medium alert without verification is not allowed - recruiting verification over A2A."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fall incident (peak confidence 0.00). Is it real?"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): The VLM description clearly identifies the main person as a rock climber holding holds against a rock overhang, not a fallen person.; The person on the ground is small, blurry, and partially obscured by leaves, appearing to belay (help manage the rope) rather than being a fallen victim."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted fall incident - person is rock climbing, not fallen"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "43 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

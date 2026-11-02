@@ -1,0 +1,247 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "medical",
+    "actions": [],
+    "alert_text": "Verification refuted fall incident; no emergency alert raised",
+    "rationale": "Verification agent confirmed the incident is refuted: VLM reports both individuals are sitting upright, no fall occurred. Pose_down detections align with seated posture. The incident metadata's peak_conf of 0.0 and gap in tracking further support that no fall took place.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "pose_down in 19 of 49 processed frames (38.8%); best 10-frame window: frames 6-15 with 10/10 pose_down detections",
+      "best_frames": [
+        "event 20677 (frame 9)",
+        "event 20692 (frame 14)",
+        "event 20707 (frame 19)"
+      ],
+      "findings": [
+        {
+          "claim": "person was detected in a pose_down position across the incident duration",
+          "evidence": [
+            "event 20677 (frame 9, conf 0.942)",
+            "event 20692 (frame 14, conf 0.942)",
+            "event 20707 (frame 19, conf 0.942)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "pose_down detections persisted beyond the initial fall region (frames 9-19) into later frames (29, 34, 44)",
+          "evidence": [
+            "event 20737 (frame 29, conf 0.94)",
+            "event 20752 (frame 34, conf 0.939)",
+            "event 20782 (frame 44, conf 0.94)"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "gaps": [
+        "No pose_down events listed for frames 20-28 or 30-33; gap in continuous tracking between frame 19 and frame 29",
+        "peak_conf reported as 0.0 in incident metadata despite individual confidences of 0.942"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.6,
+      "factors": [
+        "default severity is medium",
+        "peak_conf is 0.0 (no confidence score provided)",
+        "max_down_frames 19 exceeds 10s threshold for escalation",
+        "no elderly or alone indicators present",
+        "crowd stable with 2 people nearby"
+      ],
+      "findings": [
+        {
+          "claim": "Policy default severity for fall incidents is medium",
+          "evidence": [
+            "policy.default_severity: medium"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "max_down_frames of 19 exceeds the 10s escalation threshold",
+          "evidence": [
+            "incident.max_down_frames: 19"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "peak_conf of 0.0 indicates no confidence score was recorded",
+          "evidence": [
+            "incident.peak_conf: 0.0"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "crowd stable with 2 people present",
+          "evidence": [
+            "crowd.people_max: 2",
+            "crowd.trend: stable"
+          ]
+        },
+        {
+          "claim": "No elderly or alone indicators to trigger further escalation",
+          "evidence": [
+            "no matching fields in incident data"
+          ]
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "VLM report for frames 20677, 20692, 20707 states both individuals are sitting upright, no one has fallen or is lying on the ground",
+      "pose_down detections occur in frames 9, 14, 19, 29 with consistent 0.942 confidence but VLM confirms sitting posture, not a fall",
+      "best_window persistence of 10/10 (frames 6-15) aligns with seated posture rather than a fall event",
+      "all 4 evidence frames show person boxes covering ~41% of frame, consistent with sitting person, not a fallen person"
+    ],
+    "alternative_explanation": "two people sitting upright on chairs/ground",
+    "evidence": [
+      "event 20677 frame 9",
+      "event 20692 frame 14",
+      "event 20707 frame 19",
+      "event 20737 frame 29"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fall detection incident (ID 110) on webcam-0 (frames 9\u201324) was initially flagged due to 19 pose_down events across 38 person frames. However, verification confirmed the event is **refuted**: the VLM analysis of the best detection windows (frames 9, 14, 19) shows both individuals are sitting upright, and the pose_down classifications align with seated posture rather than a fall. The final decision is low severity with no alert raised.\n\n### Timeline\n- **Frame 9**: First pose_down detection (event 20677, conf 0.942).\n- **Frames 6\u201315**: 10/10 window of pose_down detections (best persistence window).\n- **Frame 14**: Second pose_down detection (event 20692, conf 0.942).\n- **Frame 19**: Third pose_down detection (event 20707, conf 0.942).\n- **Frame 29**: pose_down persists beyond initial region (event 20737, conf 0.94).\n- **Frame 34**: pose_down persists (event 20752, conf 0.939).\n- **Frame 44**: pose_down persists (event 20782, conf 0.94).\n- **Verification request**: Orchestrator queries verification agent regarding fall incident with peak confidence 0.00.\n- **Verification response**: Incident refuted; VLM confirms sitting upright posture.\n\n### Evidence\n- **pose_down persistence**: Detected in 19 of 49 processed frames (38.8%); best 10-frame window frames 6\u201315 with 10/10 detections (evidence report).\n- **Key detection events**: \n  - event 20677 (frame 9, conf 0.942)\n  - event 20692 (frame 14, conf 0.942)\n  - event 20707 (frame 19, conf 0.942)\n  - event 20737 (frame 29, conf 0.94)\n  - event 20752 (frame 34, conf 0.939)\n  - event 20782 (frame 44, conf 0.94)\n- **Verification verdict**: Refuted with confidence 0.95. VLM reports for frames 20677, 20692, 20707 state both individuals are sitting upright, no one has fallen or is lying on the ground. All 4 evidence frames show person boxes covering ~41% of frame, consistent with sitting person, not a fallen person (verification output).\n- **Gaps/Anomalies**: No pose_down events listed for frames 20\u201328 or 30\u201333; gap in continuous tracking between frame 19 and frame 29. Peak confidence reported as 0.0 in incident metadata despite individual confidences of 0.942 (evidence gaps).\n\n### Assessment\n- **Severity**: Low\n- **Confidence**: High (verification confidence 0.95)\n- **Main uncertainty**: The initial detector's peak_conf of 0.0 and the gap in continuous tracking between frames 19 and 29 could potentially indicate a missed or partial fall event, but VLM confirmation of sitting posture strongly refutes a fall.\n\n### Actions taken\n- Alert raised: Medium severity fall detected: person on ground, staff en route (initial risk assessment).\n- Guardrail enforced: Medium alert without verification not allowed; verification recruited over A2A.\n- Final decision: LOW severity; alert level none; channel medical (no emergency alert raised).\n- Recommended actions: None; incident closed as refuted.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: Risk agent assigned medium severity based on default policy, max_down_frames exceeding 10s threshold, and peak_conf of 0.0. Evidence agent reported strong persistence (19/49 frames, 10/10 window). These assessments conflicted with the need for verification.\n- **Resolution**: Orchestrator invoked guardrail policy preventing medium alert without verification. Verification agent performed A2A response, conclusively refuting the fall (confidence 0.95). The team resolved the disagreement by accepting the verification verdict, downgrading severity to low and removing the alert.\n\n### Reality check\n40 automatic checks against the incident data and decision rules: **2 issue(s)**, 0 correction(s).\n- **verification** (citation): \"frames 20677\" - frame 20677 is outside the incident (frames 9-94)\n- **report** (consistency): \"verification confirmed\" - the verification verdict was refuted",
+  "incident_id": 110,
+  "incident_type": "fall",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 46.6,
+    "llm_calls": 4,
+    "vlm_calls": 0,
+    "prompt_tokens": 4838,
+    "completion_tokens": 961,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 12,
+    "a2a_calls": 1,
+    "messages": 16,
+    "agent_failures": 0,
+    "rc_checks": 40,
+    "rc_issues": 2,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #110: fall on webcam-0 (peak conf 0.00)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident involves a fall detection with 19 pose_down events across 10 frames. The evidence agent should verify detection persistence and frame selection, while the risk agent should assess severity given the low peak confidence and lack of sudden movement indicators."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames contain the strongest pose_down detections and how persistently was the person detected down across those frames?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given the peak_conf of 0.0 and max_down_frames of 19 without sudden movement, what severity does the safety policy assign for this fall incident?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.6): default severity is medium; peak_conf is 0.0 (no confidence score provided)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "pose_down in 19 of 49 processed frames (38.8%); best 10-frame window: frames 6-15 with 10/10 pose_down detections"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Fall detected: person on ground, staff en route"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "guardrail",
+      "text": "medium alert without verification is not allowed - recruiting verification over A2A."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fall incident (peak confidence 0.00). Is it real?"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): VLM report for frames 20677, 20692, 20707 states both individuals are sitting upright, no one has fallen or is lying on the ground; pose_down detections occur in frames 9, 14, 19, 29 with consistent 0.942 confidence but VLM confirms sitting posture, not a fall"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted fall incident; no emergency alert raised"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "39 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "report",
+      "kind": "reality_check",
+      "text": "report contradicts the decision in 1 place(s)"
+    }
+  ]
+}

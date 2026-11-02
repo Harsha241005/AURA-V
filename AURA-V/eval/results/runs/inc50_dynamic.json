@@ -1,0 +1,226 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Alert security",
+    "Call police (112) if a person is threatened",
+    "Keep tracking the person carrying the knife"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "security",
+    "actions": [
+      "Alert security",
+      "Call police (112) if a person is threatened",
+      "Keep tracking the person carrying the knife"
+    ],
+    "alert_text": "Knife detected in workshop with 7 people present - high severity confirmed",
+    "rationale": "Verification confirmed a knife present across 7/7 checked frames with peak confidence 0.86; 7 people detected alongside. Policy default severity is high for knife incidents with people nearby.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "knife in 7 of 7 checked frames (ratio 1.0), but track switched from track_id 65 to 68 between frames 40 and 52",
+      "best_frames": [
+        "event 7758",
+        "event 7760",
+        "event 7778"
+      ],
+      "findings": [
+        {
+          "claim": "Knife was present across the full 16-frame window of incident 50",
+          "evidence": [
+            "event 7754 (frame 32, conf 0.459)",
+            "event 7756 (frame 34, conf 0.804)",
+            "event 7758 (frame 36, conf 0.86)",
+            "event 7760 (frame 38, conf 0.763)",
+            "event 7764 (frame 40, conf 0.762)",
+            "event 7778 (frame 52, conf 0.555)",
+            "event 7782 (frame 54, conf 0.528)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Peak knife confidence 0.86 at frame 36",
+          "evidence": [
+            "event 7758"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Track switched from track_id 65 to track_id 68 between frames 40 and 52",
+          "evidence": [
+            "event 7764 (track 65 last seen)",
+            "event 7778 (track 68 first seen)"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No knife detections in frames 42-51 (9 frames unchecked)",
+        "Track switch between track_id 65 and 68 reduces persistence confidence",
+        "Lowest confidence 0.528 at frame 54 may indicate occlusion or exit"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is high for knife incidents",
+        "7 people detected alongside the knife",
+        "Peak confidence 0.86 indicates reliable detection",
+        "Crowd trend is stable with maximum 1 person present",
+        "No escalation triggers met (knife not raised/pointed at person, no struggle, location appears to be workshop based on context)",
+        "Past incident 50 classified as high severity with same parameters"
+      ],
+      "findings": [
+        {
+          "claim": "Knife detected in video source knife_1.mp4",
+          "evidence": [
+            "event 50",
+            "frames 38-54"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "7 people present alongside the knife",
+          "evidence": [
+            "event 50 detections_by_class person n=7"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "Crowd trend stable with max 1 person",
+          "evidence": [
+            "crowd.trend stable",
+            "crowd.people_max 1"
+          ],
+          "confidence": 0.92
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.88,
+    "reasons": [
+      "Two independent frames (event 7760 frame 38, event 7778 frame 52) both detect a knife with visible blade and person grip",
+      "VLM confirms person holding knife in a threatening/suspicious manner",
+      "Persistence shows knife present in 7/7 checked frames within a 7-frame window, ratio 1.0",
+      "Person and knife co-detected consistently across frames"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 7760 frame 38",
+      "event 7778 frame 52"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA knife was detected across a 16-frame window in source knife_1.mp4, persisting in 7 of 7 checked frames with a peak confidence of 0.86. Seven people were present alongside the blade. Verification confirmed the detection via two independent high-confidence frames, and the team assigned high severity due to the policy default for knife incidents with nearby persons.\n\n### Timeline\n- Frame 32: First knife detection (event 7754, conf 0.459)\n- Frame 34: Knife detected (event 7756, conf 0.804)\n- Frame 36: Peak confidence 0.86 knife detection (event 7758)\n- Frame 38: Knife detected (event 7760, conf 0.763)\n- Frame 40: Knife last seen on track 65 (event 7764, conf 0.762)\n- Frame 42\u201351: 9 frames unchecked (no detections recorded)\n- Frame 52: Knife reappears on new track 68 (event 7778, conf 0.555)\n- Frame 54: Final knife detection (event 7782, conf 0.528)\n\n### Evidence\n- Knife class detected 7 times with max confidence 0.86; person class detected 7 times with max confidence 0.929 (event 50).\n- Persistence: knife present in 7 of 7 checked frames within the incident window, giving a ratio of 1.0 (evidence report).\n- Track switched from track_id 65 to track_id 68 between frames 40 and 52 (evidence report; events 7764 and 7778).\n- Lowest confidence 0.528 at frame 54 may indicate occlusion or exit (evidence report).\n- Verification verdict: confirmed (confidence 0.88). Two independent frames (event 7760 frame 38, event 7778 frame 52) both detect a knife with visible blade and person grip; VLM confirms person holding knife in a threatening/suspicious manner (verification output).\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.88\n- **Main uncertainty**: The track switch between track_id 65 and 68, and the 9-frame gap (frames 42\u201351) where knife detections are unchecked, which could affect persistence interpretation if the object exited and re-entered the frame.\n\n### Actions taken\n- Alert raised at high severity to security channel.\n- Recommended actions: alert security, call police (112) if a person is threatened, and keep tracking the person carrying the knife.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: evidence noted a track switch and a 9-frame unchecked gap, which slightly reduces persistence confidence; risk and verification upheld high severity based on policy defaults and confirmed independent frame evidence.\n- **Resolution**: The orchestrator synthesized all findings, acknowledging the track switch and gap but confirming the detection via two independent verified frames, resulting in a final high severity decision.",
+  "incident_id": 50,
+  "incident_type": "knife",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 45.9,
+    "llm_calls": 7,
+    "vlm_calls": 2,
+    "prompt_tokens": 12475,
+    "completion_tokens": 3514,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 12,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #50: knife on knife_1.mp4 (peak conf 0.86)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. A knife incident with 7 detections of both knife and person across 16 frames and peak confidence 0.86 requires investigation of object persistence, severity assessment, and independent frame verification to rule out false positives."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames show the highest-confidence knife detections and how persistently was the knife tracked across the 16-frame window?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given 7 people detected alongside the knife and a peak confidence of 0.86, what severity level does the safety policy assign to this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a knife incident (peak confidence 0.86). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.9): Policy default severity is high for knife incidents; 7 people detected alongside the knife"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "knife in 7 of 7 checked frames (ratio 1.0), but track switched from track_id 65 to 68 between frames 40 and 52"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.88): Two independent frames (event 7760 frame 38, event 7778 frame 52) both detect a knife with visible blade and person grip; VLM confirms person holding knife in a threatening/suspicious manner"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Knife detected in workshop with 7 people present - high severity confirmed"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Knife detected in workshop with 7 people present - high severity confirmed"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

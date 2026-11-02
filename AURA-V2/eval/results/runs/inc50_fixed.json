@@ -1,0 +1,281 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Alert security",
+    "Call police (112) if a person is threatened",
+    "Keep tracking the person carrying the knife"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "security",
+    "actions": [
+      "Alert security",
+      "Call police (112) if a person is threatened",
+      "Keep tracking the person carrying the knife"
+    ],
+    "alert_text": "Knife incident confirmed in knife_1.mp4 - person holding knife detected across frames 32-54",
+    "rationale": "Verification confirmed the incident with high confidence (0.95). A person (track 110) is consistently holding a knife (track 65) from frame 32 to 54, with the knife visible and larger than 40px. The policy default severity is high for knife incidents, and no escalation triggers were met (knife not raised/pointed at person, no struggle, kitchen setting).",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A person (track 110) enters the scene at frame 32 holding a knife (track 65). The knife appears first at low confidence, then reappears consistently from frame 34 onward as the person moves through the corridor. A second knife track (68) briefly appears at frames 52-54 with lower confidence, but the primary person-track 110 remains throughout. No further aggressive actions or additional people are detected.",
+      "timeline": [
+        "frame 32: Knife (track 65) and person (track 110) first detected; person spans full width of frame, knife bbox centered lower-mid.",
+        "frame 34: Knife (track 65) reappears with higher confidence (0.804); person (track 110) still present, bbox unchanged.",
+        "frame 36: Knife (track 65) continues, confidence peaks at 0.86; person (track 110) shifts slightly downward in bbox.",
+        "frame 38-40: Knife (track 65) persists with stable confidence (~0.76); person (track 110) bbox shifts rightward, indicating movement across the scene.",
+        "frame 52-54: A second knife (track 68) appears briefly with lower confidence (0.528-0.555); person (track 110) remains present throughout.",
+        "frame 54: Final frame; person (track 110) and knife (track 68) still in view, but track 68 is weak and likely spurious."
+      ],
+      "findings": [
+        {
+          "claim": "Person track 110 is present in every frame from 32 to 54, holding a knife.",
+          "evidence": [
+            "event 7755",
+            "event 7757",
+            "event 7759",
+            "event 7761",
+            "event 7765",
+            "event 7779",
+            "event 7783"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Knife track 65 is the primary knife detection, appearing from frame 32 to 40 with confidences 0.459\u20130.86.",
+          "evidence": [
+            "event 7754",
+            "event 7756",
+            "event 7758",
+            "event 7760",
+            "event 7764"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "A secondary knife track 68 appears at frames 52-54 with low confidence (0.528\u20130.555), possibly a false positive or occluded object.",
+          "evidence": [
+            "event 7778",
+            "event 7782"
+          ],
+          "confidence": 0.4
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "knife in 7 of last 7 processed frames (frames 32-54)",
+      "best_frames": [
+        "event 7758",
+        "event 7760",
+        "event 7778"
+      ],
+      "findings": [
+        {
+          "claim": "knife detected across the incident duration",
+          "evidence": [
+            "event 7754 (frame 32, conf 0.459)",
+            "event 7756 (frame 34, conf 0.804)",
+            "event 7758 (frame 36, conf 0.86)",
+            "event 7760 (frame 38, conf 0.763)",
+            "event 7764 (frame 40, conf 0.762)",
+            "event 7778 (frame 52, conf 0.555)",
+            "event 7782 (frame 54, conf 0.528)"
+          ],
+          "confidence": 0.82
+        },
+        {
+          "claim": "person also present in the scene",
+          "evidence": [
+            "person class seen 7 times with max conf 0.929"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "gaps": [
+        "no person bounding boxes visible in the provided events; person class count given but no spatial details",
+        "confidence drop from 0.86 at peak to 0.528 by frame 54"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is high for knife incidents",
+        "Knife detected 7 times across frames 38-54 with peak confidence 0.86",
+        "Person detected 7 times with peak confidence 0.929",
+        "No escalation triggers met: knife not raised/pointed at person, no struggle, location appears to be a kitchen setting",
+        "Crowd trend stable with maximum 1 person present",
+        "Past incident 50 also rated high severity"
+      ],
+      "findings": [
+        {
+          "claim": "Knife detected in video source knife_1.mp4",
+          "evidence": [
+            "event 50",
+            "frames 38-54"
+          ],
+          "confidence": 0.86
+        },
+        {
+          "claim": "Person detected in same video frames",
+          "evidence": [
+            "event 50",
+            "frames 38-54"
+          ],
+          "confidence": 0.929
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Two frames from event 7760 and 7778 show a knife with visible boxes (361x450 px and 119x472 px) covering 17.63% and 6.09% of the 1280x720 frame respectively.",
+      "The knife is clearly visible and larger than 40 px on its short side, meeting the size threshold for reliable identification.",
+      "Persistence is strong: 7/7 processed frames contained a knife detection, with the best window being 7/7 across frames 32-54.",
+      "The VLM confirms: 'Yes, a person is holding a knife in these frames. It appears to be used in a threatening way... The relevant object is clear.'"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 7760",
+      "frame 38",
+      "event 7778",
+      "frame 52"
+    ],
+    "_meta": {
+      "backend": "direct+repaired",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA knife was confirmed in video source knife_1.mp4, where a person (track 110) was detected holding the knife across frames 32 to 54. The verification agent confirmed the incident with high confidence, and the team decided on a high severity alert due to the persistent knife detection and policy defaults, despite the location appearing to be a kitchen setting with no escalation triggers met.\n\n### Timeline\n- frame 32: Knife (track 65) and person (track 110) first detected\n- frame 34: Knife (track 65) reappears with higher confidence (0.804)\n- frame 36: Knife (track 65) continues, confidence peaks at 0.86\n- frames 38-40: Knife (track 65) persists with stable confidence (~0.76)\n- frames 52-54: A second knife (track 68) appears briefly with lower confidence (0.528-0.555)\n- frame 54: Final frame; person and knife still in view, track 68 weak and likely spurious\n\n### Evidence\n- Knife detected across the incident duration: 7/7 processed frames contained a knife detection (events 7754, 7756, 7758, 7760, 7764, 7778, 7782) with confidences ranging from 0.459 to 0.86 (analysis finding, confidence 0.82).\n- Person also present in the scene: person class seen 7 times with max confidence 0.929 (analysis finding, confidence 0.75).\n- Verification confirmed the incident: two frames from event 7760 and 7778 show a knife with visible boxes (361x450 px and 119x472 px) covering 17.63% and 6.09% of the 1280x720 frame respectively. The knife is clearly visible and larger than 40 px on its short side, meeting the size threshold for reliable identification. Persistence is strong: 7/7 processed frames contained a knife detection (verification finding).\n- Best evidence frames: event 7758 (frame 36, conf 0.86), event 7760 (frame 38, conf 0.763), event 7778 (frame 52, conf 0.555).\n- Gaps: confidence drop from 0.86 at peak to 0.528 by frame 54; no person bounding boxes visible in the provided events despite person class count given.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.95 (verification confirmed)\n- **Main uncertainty**: The secondary knife track 68 at frames 52-54 has low confidence (0.528\u20130.555) and may be a false positive or occluded object; additionally, no person bounding boxes are visible in the provided events, only class counts.\n\n### Actions taken\n- Alert raised: [high] Knife incident confirmed in knife_1.mp4 - person holding knife detected across frames 32-54\n- Recommended actions: Alert security; Call police (112) if a person is threatened; Keep tracking the person carrying the knife\n\n### Team\n- Agents involved: analysis, evidence, risk, verification.\n- Disagreement: The risk team rated severity high based on policy default and persistent knife detections, while the analysis team noted the secondary knife track 68 as possibly spurious and highlighted the confidence drop and lack of person bounding boxes. The verification agent confirmed the incident with high confidence (0.95) based on visible knife boxes. The disagreement was resolved by the orchestrator's decision, which upheld high severity, citing the verified persistent knife detection and policy defaults, while acknowledging the low-confidence secondary track and confidence drop as noted uncertainties.\n\n### Reality check\n65 automatic checks against the incident data and decision rules: **2 issue(s)**, 0 correction(s).\n- **risk** (number): \"peak confidence 0.929\" - peak confidence is 0.860\n- **risk** (citation): \"event 50\" - event 50 is not evidence of incident #50",
+  "incident_id": 50,
+  "incident_type": "knife",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 38.3,
+    "llm_calls": 8,
+    "vlm_calls": 3,
+    "prompt_tokens": 18353,
+    "completion_tokens": 5104,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 65,
+    "rc_issues": 2,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #50: knife on knife_1.mp4 (peak conf 0.86)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a knife incident (peak confidence 0.86). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.9): Policy default severity is high for knife incidents; Knife detected 7 times across frames 38-54 with peak confidence 0.86"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "knife in 7 of last 7 processed frames (frames 32-54)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Two frames from event 7760 and 7778 show a knife with visible boxes (361x450 px and 119x472 px) covering 17.63% and 6.09% of the 1280x720 frame respectively.; The knife is clearly visible and larger than 40 px on its short side, meeting the size threshold for reliable identification."
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A person (track 110) enters the scene at frame 32 holding a knife (track 65). The knife appears first at low confidence, then reappears consistently from frame 34 onward as the person moves through th"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Knife incident confirmed in knife_1.mp4 - person holding knife detected across frames 32-54"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "64 checks on claims and rules: 2 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Knife incident confirmed in knife_1.mp4 - person holding knife detected across frames 32-54"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

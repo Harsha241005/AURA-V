@@ -1,0 +1,228 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Log the incident as a false alarm - steam from cooling tower"
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "fire-safety",
+    "actions": [
+      "Log the incident as a false alarm - steam from cooling tower"
+    ],
+    "alert_text": "Steam from industrial cooling tower refuted as fire smoke - no action required",
+    "rationale": "Verification refuted the incident with 0.95 confidence. VLM analysis of frames 15938, 15947, 15944 identified the plume as steam/water vapor from an industrial cooling tower, not fire smoke. The detector's smoke class was a false positive due to industrial context. No flame, fire, or people at risk.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "smoke in 382 of 382 processed frames (1.0 ratio); best 10-frame window: 10/10 (frames 2-20); last 10-frame window: 10/10 (frames 780-798)",
+      "best_frames": [
+        "event 15938 (frame 8)",
+        "event 15947 (frame 26)",
+        "event 15950 (frame 32)",
+        "event 15944 (frame 20)",
+        "event 15941 (frame 14)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke is present throughout the entire video duration (8\u2013798).",
+          "evidence": [
+            "overall_ratio 1.0 (382/382 frames)",
+            "last_window 10/10 (frames 780-798)"
+          ],
+          "confidence": 0.98
+        },
+        {
+          "claim": "A single smoke track (track_id 882) persists across most frames, with confidence generally above 0.5 after frame ~30.",
+          "evidence": [
+            "track 882 appears from frame 2 to frame 798",
+            "confidence values mostly 0.6\u20130.8 after frame 30"
+          ],
+          "confidence": 0.92
+        },
+        {
+          "claim": "Initial detections (frames 8\u201338) have the highest confidence scores (0.79 down to 0.61).",
+          "evidence": [
+            "event 15938 conf 0.79",
+            "event 15947 conf 0.788",
+            "event 15954 conf 0.61"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "gaps": [
+        "Confidence dips below 0.5 in later frames (e.g. frame 56 conf 0.395, frame 126 conf 0.368)",
+        "Track 885 and 884 appear briefly at frames 378\u2013556, indicating possible split or occlusion events",
+        "No visual confirmation of flame or fire beyond smoke class"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.75,
+      "factors": [
+        "Policy default severity is medium for smoke incidents",
+        "Smoke has persisted for 790 frames (exceeds 10s threshold)",
+        "Smoke density is increasing (540 detections, peak conf 0.843)",
+        "Past incidents show smoke events range from low to medium severity depending on context",
+        "No people detected in crowd data (people_max: 0, trend: no people detected)",
+        "Evidence frames 8-798 show consistent smoke detection"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke event has persisted beyond the 10-second escalation threshold",
+          "evidence": [
+            "event 81, frames 8-798",
+            "790 frames of continuous detection"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "No crowd presence detected in the scene",
+          "evidence": [
+            "crowd data: people_max: 0, people_start: 0, people_end: 0, trend: no people detected"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Smoke detection confidence peaks at 0.843 with 540 total detections",
+          "evidence": [
+            "event 81, detections_by_class smoke: n=540, max_conf=0.843"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "The detector reported smoke across 382/382 processed frames with overall ratio 1.0 and persistent detection in best_window (frames 2-20) and last_window (frames 780-798).",
+      "However, the VLM analysis of frames 15938, 15947, 15944 clearly identifies the large white/grey plume as steam or water vapor rising from an industrial cooling tower structure at the bottom of the frame.",
+      "The plume is described as clear and large, covering a significant portion of the frame (box_area_pct ~71%), and the cooling tower context strongly suggests a harmless industrial source rather than fire smoke.",
+      "The VLM explicitly ruled out smoke from fire, dust, cooking, or vehicle exhaust based on the industrial context."
+    ],
+    "alternative_explanation": "Steam or water vapor rising from an industrial cooling tower structure",
+    "evidence": [
+      "event 15938",
+      "frame 8",
+      "event 15947",
+      "frame 26",
+      "event 15944",
+      "frame 20"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nIncident #81 on video smoke_2.mp4 was initially flagged as a persistent smoke detection across 790 frames with a peak confidence of 0.843. However, verification analysis using VLM identified the plume as steam or water vapor from an industrial cooling tower, refuting the fire smoke classification. The final decision was to close the incident as a false alarm with no alert required.\n\n### Timeline\n- Frame 8: Initial smoke detection (event 15938, conf 0.79).\n- Frame 26: Smoke detection continues (event 15947, conf 0.788).\n- Frame 32: Smoke detection event (event 15950).\n- Frame 20: Smoke detection event (event 15944).\n- Frame 798: Last processed frame; smoke detected across 382/382 processed frames (1.0 ratio).\n- Verification VLM analysis of frames 15938, 15947, 15944 identifies plume as steam from cooling tower.\n- Final decision: severity set to low, alert set to none.\n\n### Evidence\n- Detector reported smoke across 382 of 382 processed frames with an overall ratio of 1.0 (evidence team finding).\n- Best 10-frame window showed 10/10 detection (frames 2-20); last 10-frame window showed 10/10 detection (frames 780-798) (evidence team finding).\n- 540 total smoke detections with peak confidence 0.843 (event 81, detections_by_class).\n- VLM analysis of frames 15938, 15947, 15944 clearly identifies the large white/grey plume as steam or water vapor rising from an industrial cooling tower structure at the bottom of the frame (verification verdict).\n- VLM ruled out smoke from fire, dust, cooking, or vehicle exhaust based on industrial context (verification reasons).\n- Track 882 persists across most frames from frame 2 to 798 with confidence generally above 0.5 after frame ~30 (evidence team finding).\n- Confidence dips below 0.5 in later frames (e.g., frame 56 conf 0.395, frame 126 conf 0.368) (evidence gaps).\n- No people detected in crowd data (people_max: 0) (risk finding).\n\n### Assessment\n- **Final severity**: low\n- **Confidence**: high (verification verdict refuted with 0.95 confidence)\n- **Main uncertainty**: The initial detector classification of smoke in an industrial setting; while the plume is visually consistent with smoke, the VLM context and explicit ruling out of fire smoke based on the cooling tower source make the false positive the most likely explanation.\n\n### Actions taken\n- Alert raised: none (final decision).\n- Recommended actions: Log the incident as a false alarm - steam from cooling tower; no action required.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: The evidence and risk teams initially assessed the incident based on persistent smoke detection and policy defaults, assigning medium severity. The verification team refuted the incident with high confidence, identifying the plume as industrial steam. The disagreement was resolved by the orchestrator adopting the verification verdict, overruling the initial severity assessment due to the explicit VLM identification of the source as a harmless industrial cooling tower.\n\n### Reality check\n43 automatic checks against the incident data and decision rules: **3 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 81\" - event 81 is not evidence of incident #81\n- **verification** (citation): \"frames 15938\" - frame 15938 is outside the incident (frames 8-798)\n- **response** (citation): \"frames 15938\" - frame 15938 is outside the incident (frames 8-798)",
+  "incident_id": 81,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 42.2,
+    "llm_calls": 7,
+    "vlm_calls": 2,
+    "prompt_tokens": 34691,
+    "completion_tokens": 4061,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 13,
+    "a2a_calls": 1,
+    "messages": 12,
+    "agent_failures": 0,
+    "rc_checks": 43,
+    "rc_issues": 3,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #81: smoke on smoke_2.mp4 (peak conf 0.84)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. Smoke incident with 790 frames and only smoke class detected. evidence needed to confirm persistence and best frames, risk to assess severity against policy, and verification required because smoke can be fireplace or building fire and confidence (0.843) is moderate\u2014false alarm cost is high."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames show the most persistent smoke detection and are there any object tracks?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the severity classification based on safety policy, crowd size, and past incidents?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.84). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.75): Policy default severity is medium for smoke incidents; Smoke has persisted for 790 frames (exceeds 10s threshold)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke in 382 of 382 processed frames (1.0 ratio); best 10-frame window: 10/10 (frames 2-20); last 10-frame window: 10/10 (frames 780-798)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): The detector reported smoke across 382/382 processed frames with overall ratio 1.0 and persistent detection in best_window (frames 2-20) and last_window (frames 780-798).; However, the VLM analysis of frames 15938, 15947, 15944 clearly identifies the large white/grey plume as steam or water vapor rising from an industrial cooling tower structure at the bottom of the frame."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Steam from industrial cooling tower refuted as fire smoke - no action required"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "41 checks on claims and rules: 3 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

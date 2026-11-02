@@ -1,0 +1,69 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "low",
+  "alert_level": "low",
+  "actions": [
+    "Send nearest staff to check on the individual"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "low",
+    "alert_level": "low",
+    "actions": [
+      "Send nearest staff to check on the individual"
+    ],
+    "alert_text": "Minor fall/playful slip observed at skate park. Person is conscious and laughing/smiling.",
+    "report_markdown": "### Summary\nAn incident involving a fall detection was reported. Visual analysis confirms a minor fall at a skate park where the individual remained seated on the pavement, appearing unharmed and smiling.\n\n### Evidence\n- Detection events 13895 to 13925 (frames 322-342) detected 'fall' with peak confidence 0.648 (event 13913, frame 334).\n- VLM analysis of frame 13807 (frame index 244) indicates the person lost balance while skateboarding, is sitting on the ground, and is smiling/laughing with no sign of distress or injury.\n- Persistence check shows 0.0 fall persistence by frame 404.\n\n### Assessment\nThis is a confirmed minor fall event with no indication of injury or ongoing emergency.\n\n### Actions taken\n- Standard low-level monitoring logged; notify onsite staff to perform a routine check if needed."
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nAn incident involving a fall detection was reported. Visual analysis confirms a minor fall at a skate park where the individual remained seated on the pavement, appearing unharmed and smiling.\n\n### Evidence\n- Detection events 13895 to 13925 (frames 322-342) detected 'fall' with peak confidence 0.648 (event 13913, frame 334).\n- VLM analysis of frame 13807 (frame index 244) indicates the person lost balance while skateboarding, is sitting on the ground, and is smiling/laughing with no sign of distress or injury.\n- Persistence check shows 0.0 fall persistence by frame 404.\n\n### Assessment\nThis is a confirmed minor fall event with no indication of injury or ongoing emergency.\n\n### Actions taken\n- Standard low-level monitoring logged; notify onsite staff to perform a routine check if needed.",
+  "incident_id": 70,
+  "incident_type": "fall",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 61.4,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 14684,
+    "completion_tokens": 1084,
+    "providers": [
+      "gemini",
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #70: fall on fall_1.mp4 (peak conf 0.65)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / low / alert: low"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[low] Minor fall/playful slip observed at skate park. Person is conscious and laughing/smiling."
+    }
+  ]
+}

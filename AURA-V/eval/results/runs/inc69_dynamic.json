@@ -1,0 +1,228 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "fire-safety",
+    "actions": [],
+    "alert_text": "Verification refuted fire incident; no uncontrolled fire detected",
+    "rationale": "Verification verdict 'refuted' with confidence 0.92 states all fire detections are contained fireplace flames or reflections across all frames. No uncontrolled fire spreading, no people in proximity to a hazard. This overrides the team's initial high severity assessment.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fire in 10 of last 10 frames (window 1344-1366)",
+      "best_frames": [
+        "event 13043 (frame 14, conf 0.792)",
+        "event 13046 (frame 20, conf 0.775)",
+        "event 13040 (frame 8, conf 0.771)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire was consistently detected across the entire incident duration (8\u20131366)",
+          "evidence": [
+            "events 13037 (frame 2, conf 0.656)",
+            "events 13054\u201313800 (frames 36\u20131366, track 809/830)",
+            "last detection event 13800 (frame 1366, conf 0.371)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "66 person detections observed, but persons are not clearly associated with the fire zone",
+          "evidence": [
+            "detections_by_class: person n=66, max_conf 0.633",
+            "no person bbox coordinates provided in events or track data"
+          ],
+          "confidence": 0.4
+        },
+        {
+          "claim": "Fire track 809 moved horizontally across the frame (x ~865\u2192890, y ~465\u2192535) over 1358 frames",
+          "evidence": [
+            "track points from frame 1302 to 1358, avg_speed_px_per_frame 1.51",
+            "bbox progression shows rightward and downward drift"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Fire confidence generally remains above 0.5 until frame ~1150, then declines to ~0.37",
+          "evidence": [
+            "peak conf 0.808 at frame 8",
+            "event 13686 (frame 1150, conf 0.518)",
+            "event 13713 (frame 1192, conf 0.37)",
+            "event 13765 (frame 1306, conf 0.364)",
+            "event 13800 (frame 1366, conf 0.371)"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No person detections near the fire track provided; cannot confirm human presence in fire zone",
+        "Person confidence max 0.633 but no spatial linkage to fire track 809",
+        "Fire confidence drops below 0.5 after frame 1150, weakening persistence evidence in later frames"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Fire has persisted across 1358 frames (from frame 8 to 1366)",
+        "Fire detected with smoke present (16 smoke detections)",
+        "66 people detected near the fire area",
+        "Crowd trend is stable with max 1 person present",
+        "Past incident 69 has identical characteristics and was rated high severity",
+        "Past incident 59 also high severity with similar peak confidence of 0.901"
+      ],
+      "findings": [
+        {
+          "claim": "Fire incident persisting over long duration",
+          "evidence": [
+            "event 69, frames 8-1366"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Smoke detected alongside fire",
+          "evidence": [
+            "event 69, smoke class with 16 detections, max conf 0.541"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "People present near fire area",
+          "evidence": [
+            "event 69, person class with 66 detections, max conf 0.633"
+          ],
+          "confidence": 0.75
+        },
+        {
+          "claim": "Fire area growing over time",
+          "evidence": [
+            "event 69, frames_open: 1358, first_frame: 8, last_frame: 1366"
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.92,
+    "reasons": [
+      "Fire detections occur only in fireplace/reflection contexts across all provided frames",
+      "No evidence of uncontrolled fire spreading or people in proximity to a hazard",
+      "Consistent pattern of contained flame sources rather than a genuine fire incident"
+    ],
+    "alternative_explanation": "All detected 'fire' events are contained flames from a fireplace or reflective surfaces, not an uncontrolled fire",
+    "evidence": [
+      "event 13043",
+      "event 13046",
+      "event 13040",
+      "event 13049"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fire incident was detected in `fire_3.webm` spanning frames 8 to 1366, reaching a peak confidence of 0.808 with secondary detections of smoke and people. However, visual verification confirmed the detections correspond to contained flames in a fireplace or reflections rather than an uncontrolled hazard. The incident was ultimately classified as low severity with no alert raised.\n\n### Timeline\n- **Frame 8**: Initial detection of fire (event 13040, conf 0.771). Peak confidence reached at 0.808.\n- **Frames 14\u201320**: Additional early fire detections (event 13043, conf 0.792; event 13046, conf 0.775).\n- **Frames 36\u20131366**: Fire track 809/830 tracked continuously across 1358 open frames.\n- **Frame 1150**: Fire detection confidence begins declining below 0.5 (event 13686, conf 0.518).\n- **Frame 1366**: Final fire detection logged (event 13800, conf 0.371).\n\n### Evidence\n- Detector logged 682 fire detections (peak conf 0.808), 16 smoke detections (max conf 0.541), and 66 person detections (max conf 0.633).\n- Detection persistence was high, with fire detected in 10 of the last 10 frames (window 1344\u20131366) and maintaining continuous tracking across 1358 frames.\n- Fire track 809 demonstrated horizontal and vertical movement (x ~865\u2192890, y ~465\u2192535) with an average speed of 1.51 px/frame (track frames 1302\u20131358).\n- Verification verdict was **refuted** (confidence 0.92): VLM inspection of key frames (events 13040, 13043, 13046, 13049) established that all detections occurred in fireplace or reflective surface contexts, with no spreading or person-at-risk hazard present.\n\n### Assessment\n- **Final Severity**: Low\n- **Confidence**: 0.92\n- **Main Uncertainty**: Misclassification of reflective surfaces or edge-case flame movement during later frames where confidence dropped below 0.5 (e.g., event 13800, conf 0.371).\n\n### Actions taken\n- **Alert Level**: None\n- **Channel**: fire-safety\n- **Alert Text**: \"Verification refuted fire incident; no uncontrolled fire detected\"\n- **Recommended Actions**: No operational actions taken.\n\n### Team\n- **Agents**: Evidence, Risk, Verification.\n- **Disagreements & Resolution**: Risk initially assessed the incident as High severity (confidence 0.85) based on default policy rules, incident duration (1358 frames), and presence of smoke/person classes. Verification refuted the incident (confidence 0.92), identifying the source as a benign fireplace flame/reflection. The orchestrator overrode the initial high-severity rating in favor of the verification findings, setting the final severity to Low with no alert.",
+  "incident_id": 69,
+  "incident_type": "fire",
+  "mode": "dynamic",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 69.8,
+    "llm_calls": 9,
+    "vlm_calls": 2,
+    "prompt_tokens": 26340,
+    "completion_tokens": 4515,
+    "providers": [
+      "gemini",
+      "nim"
+    ],
+    "tool_calls": 13,
+    "a2a_calls": 1,
+    "messages": 11,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #69: fire on fire_3.webm (peak conf 0.81)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. The incident involves a fire with smoke and people present. Evidence is needed to confirm the fire's persistence and collect key frames. Risk assessment is critical due to the safety implications of fire. Verification is required because fire incidents have high false-alarm costs (e.g., fireplace vs. building fire) and the smoke detection confidence (0.541) is below the 0.6 threshold."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames best demonstrate the fire's persistence and contain people, and how consistently was the fire detected across frames?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the estimated severity of this fire incident based on the safety policy, crowd size, and any past incidents in the area?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.81). Is it real?"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 10 of last 10 frames (window 1344-1366)"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity is high for fire incidents; Fire has persisted across 1358 frames (from frame 8 to 1366)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.92): Fire detections occur only in fireplace/reflection contexts across all provided frames; No evidence of uncontrolled fire spreading or people in proximity to a hazard"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted fire incident; no uncontrolled fire detected"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

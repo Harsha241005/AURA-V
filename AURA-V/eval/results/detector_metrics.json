@@ -1,0 +1,13 @@
+{
+  "model": "YOLO11s fine-tuned (aura_v_y11s_800_e100_best.pt)",
+  "classes": ["fire", "smoke", "accident", "fall", "gun", "knife"],
+  "training": {"base": "yolo11s.pt", "epochs": 100, "patience": 25, "imgsz": 800, "batch": 16, "platform": "Kaggle GPU", "ultralytics": "8.4.189"},
+  "overall": {"precision": 0.7635, "recall": 0.69052, "map50": 0.75786, "map50_95": 0.45638},
+  "per_class": [],
+  "cpu_inference": [
+    {"backend": "PyTorch", "imgsz": 800, "ms_per_frame": 69.1, "fps": 14.5},
+    {"backend": "PyTorch", "imgsz": 640, "ms_per_frame": 46.7, "fps": 21.4},
+    {"backend": "OpenVINO", "imgsz": 640, "ms_per_frame": 41.3, "fps": 24.2}
+  ],
+  "note": "Overall validation metrics read from the checkpoint's stored train_metrics (best epoch). CPU timings measured on AMD Ryzen AI 7 350. Per-class AP: add from the Kaggle run folder (results.csv / confusion matrix) if available."
+}

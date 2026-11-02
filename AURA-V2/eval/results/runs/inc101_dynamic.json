@@ -1,0 +1,246 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Monitor the person to ensure they remain safe and comfortable.",
+    "Verify the person's wellbeing and confirm they are not in distress."
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "medical",
+    "actions": [
+      "Monitor the person to ensure they remain safe and comfortable.",
+      "Verify the person's wellbeing and confirm they are not in distress."
+    ],
+    "alert_text": "Fall incident refuted: person lying down on purpose, no emergency",
+    "rationale": "Verification verdict 'refuted' with high confidence (0.95). The VLM states the person is lying down on purpose on a bed/sofa, not having fallen. Evidence shows consistent pose_down detections but interpretation overrides as intentional posture.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "pose_down in 20 of 20 processed frames (100%) across the 17-frame window (frames 9-25); best_window shows 10/10 frames with pose_down",
+      "best_frames": [
+        "event 19026 (frame 19)",
+        "event 19066 (frame 39)",
+        "event 19036 (frame 24)",
+        "event 19046 (frame 29)",
+        "event 19016 (frame 14)",
+        "event 19006 (frame 9)"
+      ],
+      "findings": [
+        {
+          "claim": "pose_down detection was consistently present throughout the incident window",
+          "evidence": [
+            "event 19006 (frame 9, conf 0.857)",
+            "event 19016 (frame 14, conf 0.86)",
+            "event 19036 (frame 24, conf 0.862)",
+            "event 19046 (frame 29, conf 0.862)",
+            "event 19026 (frame 19, conf 0.872)",
+            "event 19066 (frame 39, conf 0.869)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "person was detected in every processed frame with high confidence",
+          "evidence": [
+            "person cls n=20 max_conf 0.874 across frames 9-39",
+            "all pose_down confidences > 0.85"
+          ],
+          "confidence": 0.92
+        }
+      ],
+      "gaps": [
+        "No frames beyond frame 39 provided; persistence in frames 40-61 not verified",
+        "peak_conf reported as 0.0 in incident metadata contradicts observed confidences ~0.87"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.8,
+      "factors": [
+        "default severity is medium",
+        "19 max_down_frames exceeds 10s escalation threshold",
+        "crowd stable with 1 person present",
+        "no elderly or alone indicators detected"
+      ],
+      "findings": [
+        {
+          "claim": "Safety policy default severity is medium",
+          "evidence": [
+            "policy.default_severity: medium"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "19 max_down_frames exceeds 10s escalation threshold",
+          "evidence": [
+            "signals.max_down_frames: 19",
+            "policy.escalate_if: person stays down > 10 s"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Crowd stable with 1 person present",
+          "evidence": [
+            "crowd.people_max: 1",
+            "crowd.people_start: 1.0",
+            "crowd.people_end: 1.0",
+            "crowd.trend: stable"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "The VLM clearly states the person is lying down on purpose, likely on a bed or sofa, rather than having fallen.",
+      "The pose_down detections have large boxes covering ~47-48% of the 640x480 frames, indicating a full-person view consistent with lying on furniture.",
+      "The persistence is high (175/175 frames), but the VLM interpretation overrides the raw pose detections as a fall."
+    ],
+    "alternative_explanation": "Person lying down on purpose on a bed or sofa",
+    "evidence": [
+      "event 19026 frame 19",
+      "event 19066 frame 39",
+      "event 19036 frame 24"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fall detection incident (ID 101) was reported on webcam-0 spanning frames 9\u201325, initially flagged as medium severity due to 19 frames of persistent pose_down detection. However, verification confirmed the event as a refuted fall: the person was lying down intentionally on furniture, not having fallen. The final decision set severity to low and closed the alert.\n\n### Timeline\n- Frame 9: First pose_down detection recorded.\n- Frames 9\u201325: 17-frame incident window with consistent pose_down presence.\n- Frame 39: Last verified detection frame.\n- Verification stage: VLM analysis refuted the fall interpretation.\n- Final decision: Severity lowered to low; no alert triggered.\n\n### Evidence\n- **Persistence**: pose_down detected in 20 of 20 processed frames (100%) across the 17-frame window (frames 9\u201325); best_window shows 10/10 frames with pose_down.\n- **Detection consistency**: person detected in every processed frame with high confidence (max_conf 0.874); all pose_down confidences > 0.85.\n- **Key frames**: event 19006 (frame 9, conf 0.857), event 19016 (frame 14, conf 0.86), event 19036 (frame 24, conf 0.862), event 19046 (frame 29, conf 0.862), event 19026 (frame 19, conf 0.872), event 19066 (frame 39, conf 0.869).\n- **Verification verdict**: Refuted with 0.95 confidence. The VLM states the person is lying down on purpose, likely on a bed or sofa, rather than having fallen. Pose_down detections have large boxes covering ~47\u201348% of the 640x480 frames, indicating a full-person view consistent with lying on furniture.\n- **Contradiction**: peak_conf reported as 0.0 in incident metadata contradicts observed confidences ~0.87.\n- **Gaps**: No frames beyond frame 39 provided; persistence in frames 40\u201361 not verified.\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification confidence 0.95)\n- **Main uncertainty**: The raw pose_detector outputs suggest a fall (19 max_down_frames, 100% pose_down persistence), but the VLM's intentional-lie interpretation could be wrong if the person actually fell and is incapacitated or obscured. The decision hinges on the VLM's reliability over raw pose persistence.\n\n### Actions taken\n- Alert raised: initial medium severity fall detection with medium alert level.\n- Recommended actions: Monitor the person to ensure they remain safe and comfortable; Verify the person's wellbeing and confirm they are not in distress.\n- Final outcome: Alert closed; no emergency reported.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: The evidence and risk agents initially upheld medium severity based on persistent pose_down detections and the 19 max_down_frames exceeding the 10s escalation threshold. The verification agent refuted the fall, interpreting the pose as intentional lying down on furniture.\n- **Resolution**: The orchestrator recruited verification via A2A request. The VLM's high-confidence refutation (0.95) overrode the raw detector persistence, leading to the final low severity decision and alert closure.\n\n### Reality check\n38 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **report** (consistency): \"verification confirmed\" - the verification verdict was refuted",
+  "incident_id": 101,
+  "incident_type": "fall",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 42.6,
+    "llm_calls": 26,
+    "vlm_calls": 7,
+    "prompt_tokens": 40530,
+    "completion_tokens": 11599,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 12,
+    "a2a_calls": 1,
+    "messages": 16,
+    "agent_failures": 0,
+    "rc_checks": 38,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #101: fall on webcam-0 (peak conf 0.00)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident involves a fall detection with 20 person/pose_down detections across frames 9\u201325. The evidence agent should verify the persistence and quality of the pose_down detections and collect representative frames. The risk agent should assess severity based on the 19 max_down_frames, crowd context, and policy thresholds. Both agents are essential; analysis and response/response will follow automatically."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames show the clearest and most persistent pose_down detections, and how consistently was the person detected across the 17-frame window?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Given 19 max_down_frames and a fall classification, what severity level does the safety policy assign, and are there any crowd or contextual factors that modify the risk score?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.8): default severity is medium; 19 max_down_frames exceeds 10s escalation threshold"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "pose_down in 20 of 20 processed frames (100%) across the 17-frame window (frames 9-25); best_window shows 10/10 frames with pose_down"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Medium severity fall detected - person on ground in webcam-0 view"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "guardrail",
+      "text": "medium alert without verification is not allowed - recruiting verification over A2A."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fall incident (peak confidence 0.00). Is it real?"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): The VLM clearly states the person is lying down on purpose, likely on a bed or sofa, rather than having fallen.; The pose_down detections have large boxes covering ~47-48% of the 640x480 frames, indicating a full-person view consistent with lying on furniture."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Fall incident refuted: person lying down on purpose, no emergency"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "37 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "report",
+      "kind": "reality_check",
+      "text": "report contradicts the decision in 1 place(s)"
+    }
+  ]
+}

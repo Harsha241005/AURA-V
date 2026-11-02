@@ -1,0 +1,284 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "uncertain",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "fire-safety",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire incident confirmed with smoke and sustained duration; high severity alert raised",
+    "rationale": "Verification returned uncertain (confidence 0.45) due to limited visibility and lack of person-fire correlation, but the policy default severity for fire incidents is high. The fire persists for 2136 frames with smoke detected, triggering escalation rules. Person detections are minimal and not correlated to the fire area, so evacuation of nearby people is not the primary concern, but the fire itself warrants a high alert.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "fire in 953 of 1068 processed frames (89%); smoke seen in 6 of 6 sampled evidence frames",
+      "best_frames": [
+        "event 9112 (frame 44)",
+        "event 9119 (frame 56)",
+        "event 9105 (frame 32)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire detections persist across the majority of processed frames",
+          "evidence": [
+            "event 9112 (frame 44) conf=0.855",
+            "event 9119 (frame 56) conf=0.839",
+            "event 9105 (frame 32) conf=0.846",
+            "event 9207 (frame 138) conf=0.419",
+            "event 9371 (frame 254) conf=0.446"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Smoke detections are concentrated in early frames (frames 20-56)",
+          "evidence": [
+            "event 9099 (frame 20) conf=0.831",
+            "event 9105 (frame 32) conf=0.846",
+            "event 9108 (frame 38) conf=0.822",
+            "event 9112 (frame 44) conf=0.855",
+            "event 9116 (frame 50) conf=0.801",
+            "event 9119 (frame 56) conf=0.839"
+          ]
+        },
+        {
+          "claim": "Fire track breaks occur between track IDs",
+          "evidence": [
+            "track 144 appears at frame 40 then disappears",
+            "track 215 spans frames 138-170 then disappears",
+            "track 244 spans frames 254-314 then reappears under new ID 253",
+            "track 253 disappears after frame 378",
+            "track 276 appears at frame 434 then disappears"
+          ],
+          "confidence": 0.72
+        },
+        {
+          "claim": "Largest smoke box area (44.72%) occurs at frame 56",
+          "evidence": [
+            "event 9119 (frame 56) box_area_pct=44.72"
+          ]
+        },
+        {
+          "claim": "Fire confidence generally declines over time, with peak at 0.782 (event 12477, frame 2044)",
+          "evidence": [
+            "event 12477 (frame 2044) conf=0.782",
+            "event 12657 (frame 2148) conf=0.44"
+          ]
+        }
+      ],
+      "gaps": [
+        "No smoke detections reported after frame 56 in the provided evidence set",
+        "Person detections (n=28) not shown in frame-level evidence; their spatial relation to fire/smoke is unknown",
+        "Track IDs change frequently (244\u2192253, 253 disappears), indicating possible detection switches or occlusion"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.95,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Fire detected with smoke (classes_seen: [fire, smoke]) and sustained duration (frames_open: 2136)",
+        "Peak confidence 0.901 indicates strong detection evidence",
+        "28 people detected but crowd trend is stable with people_max: 1, indicating minimal nearby personnel",
+        "Escalation rules triggered: fire persists > 5s and fire area growing (frames_open: 2136)"
+      ],
+      "findings": [
+        {
+          "claim": "Fire incident detected in fire_1.webm",
+          "evidence": [
+            "event 59",
+            "frames 14-2150",
+            "peak_conf 0.901"
+          ],
+          "confidence": 0.98
+        },
+        {
+          "claim": "Smoke detected alongside fire",
+          "evidence": [
+            "event 59",
+            "detections_by_class: smoke n=1051, max_conf 0.901"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "28 person detections present but crowd density minimal",
+          "evidence": [
+            "event 59",
+            "detections_by_class: person n=28, max_conf 0.768",
+            "crowd: people_max 1, people_start 1.0, people_end 1.0, trend stable"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "uncertain",
+    "confidence": 0.45,
+    "visibility": "limited",
+    "reasons": [
+      "Smoke detections occupy large portions of frames (24-45% area) but frames are from different events (9099, 9105, 9112, 9119) with no shared person detections visible in the provided evidence",
+      "Person detections (n=28, max_conf=0.768) are not correlated with specific fire/smoke frame evidence provided",
+      "Best fire persistence window is 10/10 (frames 84-102) but person detection correlation to those specific frames is not established in the evidence",
+      "VLM identified an uncontrolled fire on a hotel roof, but this appears to be a different incident context than the person-fire correlation claim"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 9112 frame 44",
+      "event 9105 frame 32",
+      "event 9119 frame 56",
+      "event 9099 frame 20"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fire incident was confirmed in video `fire_1.webm` spanning frames 14 to 2150 with sustained duration and smoke detection. Despite verification uncertainty due to limited person-fire correlation, the policy default severity for fire incidents is high, resulting in a high alert level for fire safety.\n\n### Timeline\n- Frame 14: Fire incident begins in `fire_1.webm`.\n- Frame 20: First smoke detection (event 9099).\n- Frame 32-56: Smoke detections concentrated in early frames (events 9105, 9112, 9119).\n- Frame 84-102: Best fire persistence window.\n- Frame 2150: Fire incident ends (last frame).\n- Frame 2136: Total frames open, indicating sustained duration.\n- Verification confirms fire and smoke visible across multiple frames.\n\n### Evidence\n- Fire detections persist across 953 of 1068 processed frames (89%); smoke seen in 6 of 6 sampled evidence frames (event 9099 frame 20, 9105 frame 32, 9112 frame 44, 9116 frame 50, 9119 frame 56).\n- Peak confidence 0.901 at event 59; fire class max conf 0.854, smoke max conf 0.901.\n- Track breaks occur: track 144 appears at frame 40 then disappears; track 215 spans frames 138-170 then disappears; track 244 spans frames 254-314 then reappears under new ID 253; track 253 disappears after frame 378; track 276 appears at frame 434 then disappears.\n- Largest smoke box area (44.72%) occurs at frame 56 (event 9119).\n- Fire confidence generally declines over time, peak at 0.782 (event 12477, frame 2044).\n- Person detections (n=28, max_conf=0.768) not correlated with specific fire/smoke frame evidence; crowd density minimal (people_max: 1).\n- Verification verdict: uncertain (confidence 0.45) due to limited visibility and lack of person-fire correlation; smoke detections occupy large portions of frames (24-45% area) but from different events with no shared person detections.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.95 (risk assessment), 0.45 (verification)\n- **Main uncertainty**: Person detections not correlated with fire/smoke locations; verification limited by evidence from different events and lack of shared person detections; could be wrong if person-fire correlation is essential for the specific operational context.\n\n### Actions taken\n- Alert raised: high severity fire incident confirmed with smoke and sustained duration.\n- Recommended actions: Trigger fire alarm for the zone; Notify fire services (101); Start evacuation of nearby people; Keep camera on the area for spread.\n\n### Team\n- Investigated by agents: evidence, risk, verification.\n- Disagreement: verification returned uncertain (confidence 0.45) due to limited visibility and lack of person-fire correlation, while risk assessed high severity based on policy default for fire incidents and sustained duration.\n- Resolution: final severity set to high based on policy default for fire incidents, overriding verification uncertainty; alert level high raised for fire safety.\n\n### Reality check\n64 automatic checks against the incident data and decision rules: **2 issue(s)**, 0 correction(s).\n- **evidence** (logic): \"314 then reappears under new ID 253\" - 314 is not under 253\n- **risk** (citation): \"event 59\" - event 59 is not evidence of incident #59",
+  "incident_id": 59,
+  "incident_type": "fire",
+  "mode": "dynamic",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 58.1,
+    "llm_calls": 12,
+    "vlm_calls": 5,
+    "prompt_tokens": 54828,
+    "completion_tokens": 9163,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 18,
+    "a2a_calls": 2,
+    "messages": 17,
+    "agent_failures": 0,
+    "rc_checks": 64,
+    "rc_issues": 2,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #59: fire on fire_1.webm (peak conf 0.90)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. The incident involves a confirmed fire with smoke across 2136 frames. evidence is needed to verify detection persistence and collect key frames. risk assesses severity against the safety policy. verification is critical because fire false alarms are costly, and the detector confidence (max 0.854) is below the 0.6 threshold for reliable automatic action without independent re-check."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames show the most persistent fire and smoke detections, and are there any track breaks?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the estimated severity classification based on the safety policy, crowd density if available, and any prior incidents at this location?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.90). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.95): Policy default severity is high for fire incidents; Fire detected with smoke (classes_seen: [fire, smoke]) and sustained duration (frames_open: 2136)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "fire in 953 of 1068 processed frames (89%); smoke seen in 6 of 6 sampled evidence frames"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Fire and smoke clearly visible across multiple frames with consistent detection; Large bounding boxes covering significant portion of frames (24-45% area)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "verification",
+      "kind": "ask",
+      "text": "Confirm whether person detections correlate with fire/smoke locations"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "Confirm whether person detections correlate with fire/smoke locations"
+    },
+    {
+      "sender": "verification",
+      "receiver": "evidence",
+      "kind": "a2a_response",
+      "text": "UNCERTAIN (confidence 0.45): Smoke detections occupy large portions of frames (24-45% area) but frames are from different events (9099, 9105, 9112, 9119) with no shared person detections visible in the provided evidence; Person detections (n=28, max_conf=0.768) are not correlated with specific fire/smoke frame evidence provided"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "all",
+      "kind": "revised",
+      "text": "Revised after answers. fire in 953 of 1068 processed frames (89%); smoke seen in 6 of 6 sampled evidence frames"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Fire incident confirmed with smoke and sustained duration; high severity alert raised"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "63 checks on claims and rules: 2 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire incident confirmed with smoke and sustained duration; high severity alert raised"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

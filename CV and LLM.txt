@@ -1,0 +1,171 @@
+# **AURA-V — Autonomous Visual Incident Reasoning & Response Network**
+
+### **Project Idea**
+
+AURA-V is an **agentic multimodal AI system that can observe video, understand evolving incidents, investigate what happened, and coordinate an appropriate response**.
+
+Instead of treating a CCTV feed as simply an object-detection problem, the system converts the video into a stream of **visual events, entities, actions, relationships, and temporal information**.
+
+An agentic layer then reasons over this information.
+
+For example:
+
+> Person enters restricted zone → approaches vehicle → smoke appears → people move away → crowd density increases
+
+The system doesn't simply label these events. It can infer:
+
+> **Possible vehicle-fire incident — High severity**
+
+while also showing the evidence and uncertainty behind that conclusion.
+
+---
+
+## **Problem Statement**
+
+Traditional video surveillance systems are largely **detection-oriented**. They can detect objects or predefined events, but they generally don't understand an incident as a **sequence of related events**, investigate conflicting evidence, or autonomously determine what additional information is required.
+
+At the same time, simply sending an entire video to an LLM does not provide a reliable solution because the LLM may lack precise temporal information, visual evidence retrieval, tool access, and mechanisms for verification.
+
+### The problem we want to solve:
+
+> **How can we build an autonomous multimodal AI system that transforms continuous visual observations into structured incidents and dynamically coordinates specialized AI agents to investigate, verify, reason about, and respond to those incidents?**
+
+---
+
+# 🧠 How AURA-V Works
+
+```text
+             VIDEO / CAMERA
+                    ↓
+        ┌─────────────────────┐
+        │ Computer Vision     │
+        │ Detection           │
+        │ Tracking            │
+        │ Segmentation        │
+        │ Video Understanding │
+        └──────────┬──────────┘
+                   ↓
+             Visual Events
+                   ↓
+        ┌─────────────────────┐
+        │ Incident Manager    │
+        └──────────┬──────────┘
+                   ↓
+          Dynamic Team Formation
+                   ↓
+        ┌─────────────────────────┐
+        │      Agent Ecosystem     │
+        │                         │
+        │ Analysis Agent          │
+        │ Evidence Agent          │
+        │ Risk Agent              │
+        │ Verification Agent      │
+        │ Response Agent          │
+        │ Report Agent            │
+        └──────────┬──────────────┘
+                   │
+             A2A Communication
+                   │
+                   ↓
+          Agents collaborate,
+       challenge & verify findings
+                   │
+                   ↓
+              MCP Tools
+                   │
+       ┌───────────┼────────────┐
+       ↓           ↓            ↓
+   Video Data   History      Policies
+   Retrieval    Database     & Tools
+                   │
+                   ↓
+          Evidence-Grounded
+           Incident Report
+```
+
+### The important part:
+
+The agents **aren't necessarily fixed into one workflow**.
+
+If the incident is a suspected fire, the system might dynamically form:
+
+> Smoke Analysis + Risk + Evidence + Response + Verification agents.
+
+If it's an unauthorized-entry incident:
+
+> Tracking + Identity + Location + Policy + Evidence agents.
+
+So the system explores **dynamic organization of AI agents**, rather than simply implementing a predefined multi-agent pipeline.
+
+---
+
+# 🔌 MCP + A2A
+
+### **A2A — Agent-to-Agent**
+
+Agents communicate and collaborate with each other.
+
+For example:
+
+> **Risk Agent:** "I need evidence that the smoke persisted."
+
+> **Evidence Agent:** "Confirmed in 8 of the last 10 frames."
+
+> **Risk Agent:** "Severity upgraded to high."
+
+This directly uses the syllabus concepts of **multi-agent coordination, planning, MCP and A2A**. 
+
+### **MCP — Model Context Protocol**
+
+Agents use MCP-based tools to access capabilities such as:
+
+* retrieve specific video segments
+* retrieve frames
+* query tracking history
+* calculate crowd density
+* access previous incidents
+* retrieve safety policies
+* create alerts
+* query databases
+
+So:
+
+> **A2A = agents communicate with agents**
+
+> **MCP = agents interact with tools/data**
+
+---
+
+# 🔥 What makes the project unique?
+
+The project isn't simply:
+
+> **"Detect incidents using YOLO."**
+
+or:
+
+> **"Use Gemini to analyze CCTV."**
+
+The interesting research/engineering problem is:
+
+> **Can autonomous AI agents dynamically form teams, communicate, acquire evidence, resolve disagreements, recover from failures, and collaboratively investigate events observed in the physical world?**
+
+That gives us several things to experimentally evaluate:
+
+* Fixed workflow vs dynamic agent organization
+* Single agent vs multi-agent system
+* Different agent-selection strategies
+* Agent reliability and failure recovery
+* Evidence-grounding accuracy
+* Incident detection accuracy
+* Response quality
+* Latency and token/API cost
+* Effectiveness of MCP tool usage
+
+Your LLM syllabus explicitly includes **multi-agent coordination, planning, MCP/A2A, multimodal applications, video analysis, real-world LLM applications and evaluation**, making this a strong fit.  
+
+And the CV side naturally supports detection, segmentation, tracking, video understanding, YOLO, CLIP/ViT and edge deployment.  
+
+### **One-line resume description**
+
+> **AURA-V:** An autonomous multimodal incident-response network that dynamically organizes specialized AI agents to investigate real-time visual events using computer vision, A2A communication, MCP-based tools, evidence verification, and LLM reasoning.

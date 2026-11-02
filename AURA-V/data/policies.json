@@ -1,0 +1,42 @@
+{
+  "fire": {
+    "default_severity": "high",
+    "escalate_if": ["fire persists > 5 s", "people near the fire", "fire area growing"],
+    "actions": ["Trigger fire alarm for the zone", "Notify fire services (101)", "Start evacuation of nearby people", "Keep camera on the area for spread"],
+    "alert_channel": "fire-safety"
+  },
+  "smoke": {
+    "default_severity": "medium",
+    "escalate_if": ["smoke persists > 10 s", "fire detected in the same scene", "smoke density increasing"],
+    "actions": ["Send a guard to check the source", "Prepare fire extinguisher", "Escalate to fire policy if flames are seen"],
+    "alert_channel": "fire-safety"
+  },
+  "fall": {
+    "default_severity": "medium",
+    "escalate_if": ["person stays down > 10 s", "no one comes to help", "person is elderly or alone"],
+    "actions": ["Send nearest staff to the person", "Call medical help (108) if the person does not get up", "Do not move the person if a head or spine injury is suspected"],
+    "alert_channel": "medical"
+  },
+  "gun": {
+    "default_severity": "critical",
+    "escalate_if": ["weapon visible in more than one frame", "weapon pointed at people", "people running away"],
+    "actions": ["Alert security and police (112) immediately", "Lock down the affected zone", "Track the person carrying the weapon across cameras", "Do NOT send unarmed staff to confront"],
+    "alert_channel": "security"
+  },
+  "knife": {
+    "default_severity": "high",
+    "escalate_if": ["knife raised or pointed at a person", "struggle or crowd dispersal", "location is not a kitchen or workshop"],
+    "actions": ["Alert security", "Call police (112) if a person is threatened", "Keep tracking the person carrying the knife"],
+    "alert_channel": "security"
+  },
+  "accident": {
+    "default_severity": "high",
+    "escalate_if": ["vehicle overturned or on fire", "person on the road", "multiple vehicles involved"],
+    "actions": ["Call ambulance (108) and traffic police (103)", "Warn approaching traffic", "Check for fire or fuel leak"],
+    "alert_channel": "traffic"
+  },
+  "general": {
+    "verification_rule": "A critical alert (gun, fire with people nearby) needs the Verification agent to agree before the alert is raised. If verification disagrees, raise a 'needs human review' alert instead.",
+    "uncertainty_rule": "Every finding must cite evidence frame ids. Claims without evidence must be marked as uncertain."
+  }
+}

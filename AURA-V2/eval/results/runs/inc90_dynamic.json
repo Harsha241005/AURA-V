@@ -1,0 +1,230 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher"
+    ],
+    "alert_text": "Persistent smoke detected over 37.7 minutes; guard dispatched to investigate source",
+    "rationale": "Verification confirmed persistent smoke across 456 frames with 1.0 ratio; risk team rates severity medium due to duration exceeding 10s threshold and no crowd present. No flames or people detected. Alert level set to medium per policy default and verification confirmation.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "smoke detected in 456 of 456 processed frames (1.0 ratio); best 10-frame window was 10/10 (frames 5-50), and the final 10-frame window (frames 2235-2280) also maintained full persistence",
+      "best_frames": [
+        "event 16774 (frame 20)",
+        "event 16775 (frame 25)",
+        "event 16776 (frame 30)",
+        "event 16778 (frame 40)",
+        "event 16777 (frame 35)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke was continuously detected across the entire 2260-frame span of the incident",
+          "evidence": [
+            "event 16771 (frame 5)",
+            "event 16774 (frame 20)",
+            "event 16776 (frame 30)",
+            "event 16778 (frame 40)",
+            "event 16777 (frame 35)",
+            "event 16993 (frame 1115)",
+            "event 17226 (frame 2280)"
+          ],
+          "confidence": 0.98
+        },
+        {
+          "claim": "A single smoke track (track_id 1035) persisted from frame 5 to frame 2280",
+          "evidence": [
+            "track points from frame 2185 to 2280 show progressive movement; avg speed 2.05 px/frame"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "gaps": [
+        "No evidence of fire flames or heat signatures beyond smoke class",
+        "No person or object movement detected outside the smoke track"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.9,
+      "factors": [
+        "default severity is medium",
+        "smoke detected for 2260 frames (37.7 minutes) exceeding 10s threshold",
+        "no people detected in crowd data",
+        "peak confidence 0.88 indicates persistent smoke"
+      ],
+      "findings": [
+        {
+          "claim": "Incident duration exceeds 10s smoke persistence threshold",
+          "evidence": [
+            "event 90, frames 20 to 2280, 2260 frames open"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No crowd present (people_max: 0)",
+          "evidence": [
+            "crowd: people_max 0, people_start 0, people_end 0, trend no people detected"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Smoke class detected with peak confidence 0.88",
+          "evidence": [
+            "event 90, detections_by_class smoke n 456, max_conf 0.88"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.98,
+    "visibility": "good",
+    "reasons": [
+      "Smoke detected persistently across 456 frames with overall ratio 1.0",
+      "Best window of 10/10 consecutive frames (frames 5-50) shows consistent detection",
+      "Four evidence frames (events 16774-16778) show smoke boxes covering ~75% of each 2160x3840 frame",
+      "Vision-language model confirms: 'It is real smoke from a fire. The smoke plume is clear. The fire itself is not visible, as it is obscured by buildings and the base of the smoke column.'",
+      "Smoke boxes are large and consistent across frames, indicating a genuine smoke plume rather than transient steam, fog, or dust"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 16774",
+      "frame 20",
+      "event 16775",
+      "frame 25",
+      "event 16776",
+      "frame 30",
+      "event 16778",
+      "frame 40"
+    ],
+    "_meta": {
+      "backend": "direct+repaired",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA persistent smoke detection event was recorded on camera source smoke_4.webm from frame 20 to frame 2280, spanning 2260 frames (37.7 minutes). The evidence and verification agents confirmed continuous smoke across 456 processed frames with a 1.0 ratio and a best-10-frame persistence of 10/10. The risk and verification teams jointly confirmed the incident as real smoke (not steam or fog), leading to a final medium severity classification and the dispatch of a guard to investigate the source.\n\n### Timeline\n- Frame 20: First smoke detection (event 16774).\n- Frames 5\u201350: Best 10-frame window with full persistence (10/10 detection).\n- Frames 2235\u20132280: Final 10-frame window maintained full persistence.\n- Frame 2280: Last smoke detection (event 17226).\n- Total incident duration: 2260 frames (37.7 minutes).\n\n### Evidence\n- **Detection persistence**: Smoke detected in 456 of 456 processed frames (1.0 ratio); best 10-frame window was 10/10 (frames 5\u201350), and the final 10-frame window (frames 2235\u20132280) also maintained full persistence.\n- **Representative frames**: event 16774 (frame 20), event 16775 (frame 25), event 16776 (frame 30), event 16778 (frame 40), event 16777 (frame 35).\n- **Evidence frames cited by verification**: events 16774\u201316778, frames 20, 25, 30, 40.\n- **Vision-language model confirmation**: \"It is real smoke from a fire. The smoke plume is clear. The fire itself is not visible, as it is obscured by buildings and the base of the smoke column.\"\n- **Track continuity**: A single smoke track (track_id 1035) persisted from frame 5 to frame 2280, with progressive movement and average speed 2.05 px/frame.\n- **No alternative explanations**: No evidence of fire flames, heat signatures, people, or object movement outside the smoke track.\n\n### Assessment\n- **Final severity**: medium\n- **Confidence**: 0.98 (verification confirmed) / 0.90 (risk assessment)\n- **Main uncertainty**: Whether the smoke originates from a genuine fire hazard versus a benign source (e.g., steam, fog, dust), though the VLM and persistent track argue against transient causes.\n\n### Actions taken\n- Alert raised: medium severity, channel fire-safety.\n- Recommended actions: Send a guard to check the source; Prepare fire extinguisher.\n- Alert text: \"Persistent smoke detected over 37.7 minutes; guard dispatched to investigate source\"\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement/resolution**: The risk team initially assigned medium severity based on duration exceeding the 10s threshold and default policy. The verification agent conducted an independent VLM re-check, confirming the smoke as real and persistent. This confirmation resolved any uncertainty, and the team consensus finalized medium severity with guard dispatch.\n\n### Reality check\n49 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 90\" - event 90 is not evidence of incident #90",
+  "incident_id": 90,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 39.7,
+    "llm_calls": 8,
+    "vlm_calls": 2,
+    "prompt_tokens": 34685,
+    "completion_tokens": 5274,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0,
+    "rc_checks": 49,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #90: smoke on smoke_4.webm (peak conf 0.88)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. This incident involves smoke detection across 2260 frames with a peak confidence of 0.88. The evidence agent should verify detection persistence and collect representative frames. The risk agent should assess severity against the safety policy given the long duration and crowd context. The verification agent is essential because smoke can originate from benign sources (e.g., fireplace, steam), and a false alarm would be costly; independent VLM re-check is required. The analysis agent is excluded because the evidence and risk agents can build the timeline and severity assessment without an additional narrative builder, keeping the team minimal."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistently was smoke detected across frames, and which frames best represent the incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the severity classification based on safety policy, crowd size, and incident duration?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.88). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.9): default severity is medium; smoke detected for 2260 frames (37.7 minutes) exceeding 10s threshold"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke detected in 456 of 456 processed frames (1.0 ratio); best 10-frame window was 10/10 (frames 5-50), and the final 10-frame window (frames 2235-2280) also maintained full persistence"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.98): Smoke detected persistently across 456 frames with overall ratio 1.0; Best window of 10/10 consecutive frames (frames 5-50) shows consistent detection"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Persistent smoke detected over 37.7 minutes; guard dispatched to investigate source"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "47 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Persistent smoke detected over 37.7 minutes; guard dispatched to investigate source"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

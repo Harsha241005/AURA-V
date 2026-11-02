@@ -1,0 +1,237 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "No emergency action required. Monitor for any changes in the scene.",
+    "Log the verified non-incident for record-keeping."
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "traffic",
+    "actions": [
+      "No emergency action required. Monitor for any changes in the scene.",
+      "Log the verified non-incident for record-keeping."
+    ],
+    "alert_text": "Verification refuted accident: no collision or damage detected",
+    "rationale": "Verification verdict 'refuted' with high confidence (0.92). VLM confirmed scene shows only a person walking and a freight train passing by; no vehicle collision, damage, or injured persons visible. All four detector frames consistently show intact train cars and a person at a crossing, refuting the accident claim.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "accident detected in 21 of 21 processed frames (1.0 ratio); best 10-frame window 10/10 (frames 472-496); consistent track across entire duration",
+      "best_frames": [
+        "event 7032 (frame 492, conf 0.84)",
+        "event 7048 (frame 526, conf 0.793)",
+        "event 7018 (frame 474, conf 0.647)"
+      ],
+      "findings": [
+        {
+          "claim": "Accident object present and tracked from frame 472 to frame 548",
+          "evidence": [
+            "event 7016 (frame 472, conf 0.467)",
+            "event 7056 (frame 548, conf 0.418)"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Person class detected in every processed frame alongside accident",
+          "evidence": [
+            "detections_by_class shows person n=21, max_conf 0.868"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Track moved leftward and slightly upward over time",
+          "evidence": [
+            "track avg_speed_px_per_frame 2.36 px/frame; cx decreased from ~618 at frame 474 to ~479 at frame 548"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No explicit person bounding-box coordinates provided in tool_results; person detections inferred from class counts",
+        "Confidence values for accident drop below 0.5 in later frames (e.g. frame 548 conf 0.418, frame 532 conf 0.49)",
+        "Last frame (548) has lowest confidence and smallest box area (1.12% of frame)"
+      ],
+      "asks": [
+        {
+          "to": "evidence",
+          "question": "Provide person bounding-box coordinates or frame-level person detections to confirm consistent person involvement across frames"
+        }
+      ],
+      "version": "1.0"
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.9,
+      "factors": [
+        "default severity set to high by policy",
+        "vehicle overturned or on fire escalation criteria met (implied by accident with peak_conf 0.84)",
+        "multiple vehicles involved implied by accident signal"
+      ],
+      "findings": [
+        {
+          "claim": "Accident detected with safety policy violations",
+          "evidence": [
+            "event 36",
+            "frame 482-548"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Person(s) present at accident scene",
+          "evidence": [
+            "event 36 detections: 21 person detections with max_conf 0.868"
+          ],
+          "confidence": 0.868
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.92,
+    "visibility": "good",
+    "reasons": [
+      "Vision-language model clearly states no vehicle accident visible: no collision, visible damage, overturned vehicles, or injured persons. Train cars appear intact, though weathered.",
+      "Person walking near railroad crossing and freight train passing by are present but do not constitute an accident.",
+      "All four detector frames (events 7048, 7034, 7022, 7054) show the same scene: a person walking and a freight train passing by with no collision or damage.",
+      "Box sizes are moderate (1.09% to 1.49% of frame) on 1920x1080 frames, so the objects are clearly visible enough to assess."
+    ],
+    "alternative_explanation": "A person walking near a railroad crossing while a freight train passes by. No accident or collision is occurring.",
+    "evidence": [
+      "event 7048 frame 526",
+      "event 7034 frame 496",
+      "event 7022 frame 482",
+      "event 7054 frame 532"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nThe incident was initially classified as a high-severity car accident (event 36) spanning frames 482\u2013548 with 21 person detections. However, the verification agent refuted the claim with high confidence (0.92), confirming the scene only shows a person walking near a railroad crossing as a freight train passes by, with no collision or vehicle damage visible. The final decision set severity to low and closed the alert.\n\n### Timeline\n- Frame 482: Initial accident detection (event 7022, conf 0.49) in 2ES6_car_crash.webm.\n- Frames 472\u2013548: Accident object tracked across all 21 processed frames with consistent person involvement.\n- Frame 526: Event 7048 captured person and freight train; peak confidence 0.793.\n- Frame 532: Event 7054 shows person walking near tracks; lowest accident confidence 0.418.\n- Frame 548: Final frame (event 7056, conf 0.418) shows smallest box area (1.12% of frame).\n- Verification request sent to VLM; refutation received confirming no accident.\n\n### Evidence\n- **Detection persistence**: Accident detected in 21 of 21 processed frames (1.0 ratio); best 10-frame window 10/10 (frames 472\u2013496); consistent track across entire duration (evidence agent).\n- **Person involvement**: 21 person detections with max_conf 0.868; person class seen alongside accident in every processed frame (detections_by_class).\n- **Track movement**: Track moved leftward and slightly upward; cx decreased from ~618 at frame 474 to ~479 at frame 548; avg_speed 2.36 px/frame.\n- **Verification verdict**: Refuted (confidence 0.92); VLM states no vehicle accident visible: no collision, visible damage, overturned vehicles, or injured persons. Scene shows a person walking near a railroad crossing with a freight train passing by; train cars appear intact.\n- **Key frames**: event 7032 (frame 492, conf 0.84), event 7048 (frame 526, conf 0.793), event 7018 (frame 474, conf 0.647).\n- **Gaps**: No explicit person bounding-box coordinates provided; confidence values for accident drop below 0.5 in later frames (e.g., frame 548 conf 0.418, frame 532 conf 0.49); last frame has smallest box area.\n\n### Assessment\n- **Severity**: Low\n- **Confidence**: High (verification verdict confidence 0.92)\n- **Main uncertainty**: The initial detection had moderate confidence (peak 0.84) and person involvement, but the VLM's visual assessment directly contradicts the accident classification; the discrepancy relies on interpreting VLM output versus detector persistence.\n\n### Actions taken\n- Alert raised: HIGH severity accident on road with persons present; emergency services en route (initial response), then overruled by verification.\n- Recommended actions: No emergency action required; monitor for any changes in the scene; log the verified non-incident for record-keeping.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: Risk agent initially assigned high severity based on policy default and accident signal; evidence agent confirmed detection persistence across 21 frames. Verification agent ultimately refuted the accident claim with high confidence.\n- **Resolution**: Orchestrator overruled the high alert after verification A2A response, lowering severity to low and closing the alert, as the VLM confirmed no collision or damage is present.\n\n### Reality check\n34 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 36\" - event 36 is not evidence of incident #36",
+  "incident_id": 36,
+  "incident_type": "accident",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 40.9,
+    "llm_calls": 8,
+    "vlm_calls": 2,
+    "prompt_tokens": 26503,
+    "completion_tokens": 4120,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 13,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 34,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #36: accident on 2ES6_car_crash.webm (peak conf 0.84)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk. The incident involves a car crash with persons present. The evidence agent should verify detection persistence and collect key frames to confirm the event nature. The risk agent should assess severity based on crowd context and safety policy for accident classification. Both agents are needed to ground the investigation in visual evidence and severity assessment before other specialists act."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames best demonstrate the crash persistence and person involvement, and how consistently were objects detected across frames 482-548?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the severity classification for this accident given the detected persons and any visible safety policy violations?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.9): default severity set to high by policy; vehicle overturned or on fire escalation criteria met (implied by accident with peak_conf 0.84)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "accident detected in 21 of 21 processed frames (1.0 ratio); best 10-frame window 10/10 (frames 472-496); consistent track across entire duration"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - High severity accident on road with persons present; emergency services en route"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "guardrail",
+      "text": "high alert without verification is not allowed - recruiting verification over A2A."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a accident incident (peak confidence 0.84). Is it real?"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.92): Vision-language model clearly states no vehicle accident visible: no collision, visible damage, overturned vehicles, or injured persons. Train cars appear intact, though weathered.; Person walking near railroad crossing and freight train passing by are present but do not constitute an accident."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted accident: no collision or damage detected"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "33 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

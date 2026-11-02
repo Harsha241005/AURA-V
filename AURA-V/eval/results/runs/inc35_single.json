@@ -1,0 +1,75 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire incident confirmed in video inc35. Fire detected across 198 frames (frame 6 to 204) with consistent track_id 9 presence. Peak confidence 0.855. No people detected in crowd analysis. Fire persists beyond 5 seconds, triggering high severity.",
+    "report_markdown": "### Summary\nIncident ID 35: Fire detected in ABOedit2015-Video-Fire.webm.\n\n### Evidence\n- Fire class detected 384 times across frames 6\u2013204.\n- Peak confidence 0.855 at frame 204 (event 7015).\n- Track ID 9 present persistently (10/10 window check, evidence.frames: event 6639 frame 6, event 6679 frame 30, event 6691 frame 36).\n- Evidence frames: inc35_f6.jpg (frame 6), inc35_f12.jpg (frame 12), inc35_f18.jpg (frame 18), inc35_f24.jpg (frame 24), inc35_f30.jpg (frame 30), inc35_f36.jpg (frame 36).\n- No people detected (analysis.crowd: people_max 0, trend no people detected).\n\n### Assessment\nFire confirmed with high persistence (ratio 1.0, present in 10/10 window). No people in vicinity, but fire area sustained over long duration. Meets escalate_if criteria: fire persists > 5 s.\n\n### Actions taken\n- Trigger fire alarm for the zone.\n- Notify fire services (101).\n- Start evacuation of nearby people (precautionary, no people detected but area cleared).\n- Keep camera on the area for spread monitoring.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 35: Fire detected in ABOedit2015-Video-Fire.webm.\n\n### Evidence\n- Fire class detected 384 times across frames 6\u2013204.\n- Peak confidence 0.855 at frame 204 (event 7015).\n- Track ID 9 present persistently (10/10 window check, evidence.frames: event 6639 frame 6, event 6679 frame 30, event 6691 frame 36).\n- Evidence frames: inc35_f6.jpg (frame 6), inc35_f12.jpg (frame 12), inc35_f18.jpg (frame 18), inc35_f24.jpg (frame 24), inc35_f30.jpg (frame 30), inc35_f36.jpg (frame 36).\n- No people detected (analysis.crowd: people_max 0, trend no people detected).\n\n### Assessment\nFire confirmed with high persistence (ratio 1.0, present in 10/10 window). No people in vicinity, but fire area sustained over long duration. Meets escalate_if criteria: fire persists > 5 s.\n\n### Actions taken\n- Trigger fire alarm for the zone.\n- Notify fire services (101).\n- Start evacuation of nearby people (precautionary, no people detected but area cleared).\n- Keep camera on the area for spread monitoring.",
+  "incident_id": 35,
+  "incident_type": "fire",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 17.5,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 7388,
+    "completion_tokens": 1283,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #35: fire on ABOedit2015-Video-Fire.webm (peak conf 0.85)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire incident confirmed in video inc35. Fire detected across 198 frames (frame 6 to 204) with consistent track_id 9 presence. Peak confidence 0.855. No people detected in crowd analysis. Fire persists beyond 5 seconds, triggering high severity."
+    }
+  ]
+}

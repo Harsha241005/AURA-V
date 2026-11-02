@@ -1,0 +1,82 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Alert security",
+    "Call police (112) if a person is threatened",
+    "Keep tracking the person carrying the knife"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Alert security",
+      "Call police (112) if a person is threatened",
+      "Keep tracking the person carrying the knife"
+    ],
+    "alert_text": "Confirmed: Person with knife detected across 7/7 frames (32-54). Knife visible and tracked. Severity high per policy: weapon present in non-kitchen setting.",
+    "report_markdown": "### Summary\nIncident ID 50 from source knife_1.mp4. A person was detected carrying a knife across 7 consecutive frames (32\u201354). The knife was consistently tracked (track_id 65 for frames 32\u201340, track_id 68 for frames 52\u201354). Peak confidence 0.86. Evidence frames: 38, 52.\n\n### Evidence\n- Event IDs 7754\u20137783 show knife detections at frames 32, 34, 36, 38, 40, 52, 54.\n- Track 65 holds the knife from frames 32\u201340; Track 68 from frames 52\u201354.\n- VLM description confirms person with knife, blade angled upward, high danger.\n- Persistence: 7/7 processed frames have knife class; best window 7/7 (frames 32\u201354).\n\n### Assessment\nThe object is a knife, seen continuously for over 20 frames. The person is not in a kitchen or workshop. The knife is held in a raised/gripped manner. Policy classifies this as high severity due to weapon presence in a non-authorized area.\n\n### Actions taken\n- Alert security with high alert level.\n- Recommended call to police (112) if a person is threatened.\n- Continue tracking the person carrying the knife.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 50 from source knife_1.mp4. A person was detected carrying a knife across 7 consecutive frames (32\u201354). The knife was consistently tracked (track_id 65 for frames 32\u201340, track_id 68 for frames 52\u201354). Peak confidence 0.86. Evidence frames: 38, 52.\n\n### Evidence\n- Event IDs 7754\u20137783 show knife detections at frames 32, 34, 36, 38, 40, 52, 54.\n- Track 65 holds the knife from frames 32\u201340; Track 68 from frames 52\u201354.\n- VLM description confirms person with knife, blade angled upward, high danger.\n- Persistence: 7/7 processed frames have knife class; best window 7/7 (frames 32\u201354).\n\n### Assessment\nThe object is a knife, seen continuously for over 20 frames. The person is not in a kitchen or workshop. The knife is held in a raised/gripped manner. Policy classifies this as high severity due to weapon presence in a non-authorized area.\n\n### Actions taken\n- Alert security with high alert level.\n- Recommended call to police (112) if a person is threatened.\n- Continue tracking the person carrying the knife.\n\n### Reality check\n10 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 50,
+  "incident_type": "knife",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 20.2,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 4873,
+    "completion_tokens": 1131,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 10,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #50: knife on knife_1.mp4 (peak conf 0.86)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "10 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Confirmed: Person with knife detected across 7/7 frames (32-54). Knife visible and tracked. Severity high per policy: weapon present in non-kitchen setting."
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "No emergency action required. Monitor for any change in scene."
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "traffic",
+    "actions": [
+      "No emergency action required. Monitor for any change in scene."
+    ],
+    "alert_text": "Verification refuted accident: person walking on tracks, no collision",
+    "rationale": "Verification verdict 'refuted' with confidence 0.92. The VLM confirms frames show a person walking while a freight train passes; 'accident' labels are false positives applied to the person and train. No collision, damage, or person on road observed. Team analysis also finds person and accident tracks do not overlap to confirm a collision.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A person walks across active railroad tracks while a freight train passes nearby. Over time, the person's bounding box shifts leftward and their confidence fluctuates, but they remain on the crossing until the final frame. The accident label appears intermittently on a separate track, starting faintly and growing stronger as the person moves toward the camera, but the two tracks (person and accident) do not overlap in a way that confirms a collision.",
+      "timeline": [
+        "frame 472: accident label first appears on track 1 with low confidence (0.467).",
+        "frame 474: person first appears on track 5 walking across the road; accident track 1 continues.",
+        "frame 482-490: person track 5 moves leftward across the road; accident track 1 boxes shift left and grow in confidence up to 0.736.",
+        "frame 490-520: both tracks persist; accident confidence dips then rises to 0.793 near frame 526, while person track 5 continues leftward, passing near frame 520 with a separate person detection.",
+        "frame 526-532: accident track 1 reaches peak confidence 0.793 then declines; person track 5 continues leftward, with final frame 548 showing person box near [420.7, 730.7, 519.7, 932.1].",
+        "frame 548: last frame; person still on crossing, accident label still present but fading."
+      ],
+      "findings": [
+        {
+          "claim": "A person walks across active railroad tracks while a freight train passes.",
+          "evidence": [
+            "event 7016 (frame 472)",
+            "event 7019 (frame 474)"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "The accident label on track 1 starts weak and strengthens as the person moves toward the camera.",
+          "evidence": [
+            "event 7016 (frame 472, conf 0.467)",
+            "event 7050 (frame 528, conf 0.737)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Person track 5 and accident track 1 do not show a collision; the person stays on the crossing while the accident label persists separately.",
+          "evidence": [
+            "event 7055 (frame 532, person conf 0.783)",
+            "event 7057 (frame 548, person conf 0.612)"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "accident in 21 of 21 processed frames (1.0 ratio); best 10-frame window 10/10 (frames 472-496)",
+      "best_frames": [
+        "event 7032",
+        "event 7048"
+      ],
+      "findings": [
+        {
+          "claim": "Accident detected across the full processed frame range",
+          "evidence": [
+            "event 7016 (frame 472)",
+            "event 7054 (frame 532)"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "Object tracked continuously as a single entity (track_id 1)",
+          "evidence": [
+            "21 tracked frames from 474 to 548",
+            "avg_speed_px_per_frame 2.36"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No person detections reported in the provided frames; only accident class present",
+        "Confidence drops below 0.5 in 8 of 21 frames (frames 482, 502, 520, 522, 532, 548)"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is high for accident type",
+        "Vehicle crash with 21 accident detections and 21 person detections",
+        "Peak confidence 0.84 supports classification",
+        "No vehicle overturned or on fire observed",
+        "No person on the road detected",
+        "Single vehicle incident with no multiple vehicles involved",
+        "Crowd trend stable with maximum 1 person present",
+        "Evidence from 8 frames with 66 frames open"
+      ],
+      "findings": [
+        {
+          "claim": "Accident incident detected in video 2ES6_car_crash.webm",
+          "evidence": [
+            "event 36",
+            "frames 482-548"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "Vehicle crash with person involvement",
+          "evidence": [
+            "21 person detections with max conf 0.868",
+            "21 accident detections with max conf 0.84"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.92,
+    "visibility": "good",
+    "reasons": [
+      "The VLM clearly states there is no vehicle accident visible in the frames. The frames show a freight train passing through a railroad crossing while a person walks along the road. The yellow bounding boxes labeled \"accident\" appear to be automated detections incorrectly labeling the person walking. No collision, visible damage, overturned vehicle, or injured person is present. The train cars appear intact and undamaged.",
+      "The detector's accident labels are consistently applied to a person walking, not to a collision or crash scene.",
+      "The VLM answer is consistent across the analyzed frames and explicitly refutes the accident claim."
+    ],
+    "alternative_explanation": "A person walking along a road while a freight train passes through a railroad crossing. The automated detector incorrectly labeled the person and the train scene as \"accident\".",
+    "evidence": [
+      "event 7048",
+      "event 7034",
+      "event 7022"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA person was detected walking across active railroad tracks while a freight train passed nearby. The automated detector labeled the person and train scene as \"accident\" with peak confidence 0.84, but verification confirmed this was a false positive. The final decision classified the incident as low severity with no alert, as the VLM explicitly refuted any collision or crash.\n\n### Timeline\n- frame 472: accident label first appears on track 1 with low confidence (0.467).\n- frame 474: person first appears on track 5 walking across the road; accident track 1 continues.\n- frame 482-490: person track 5 moves leftward across the road; accident track 1 boxes shift left and grow in confidence up to 0.736.\n- frame 490-520: both tracks persist; accident confidence dips then rises to 0.793 near frame 526, while person track 5 continues leftward.\n- frame 526-532: accident track 1 reaches peak confidence 0.793 then declines; person track 5 continues leftward.\n- frame 548: last frame; person still on crossing, accident label still present but fading.\n\n### Evidence\n- Accident label detected across 21 of 21 processed frames (1.0 ratio); best 10-frame window 10/10 (frames 472-496) [evidence strength: moderate, persistence: accident in 21 of 21 processed frames].\n- Person track 5 present in 21 frames with max confidence 0.868; boxes shift leftward and persist on the crossing [analysis finding].\n- Verification verdict: refuted with confidence 0.92. The VLM states there is no vehicle accident visible; frames show a freight train passing through a railroad crossing while a person walks along the road. The \"accident\" labels are automated detections incorrectly applied to the person walking [verification a2a_response].\n- The accident label starts weak (frame 472, conf 0.467) and strengthens as the person moves toward the camera (frame 528, conf 0.737), but the person and accident tracks do not overlap to confirm a collision [analysis findings].\n- Peak confidence for accident is 0.84; person max confidence is 0.868 [detections_by_class].\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification refuted with 0.92 confidence)\n- **Main uncertainty**: Whether the automated detector's \"accident\" labels could occasionally correspond to an undetected minor collision outside the VLM's view, though all visible evidence contradicts this.\n\n### Actions taken\n- Alert raised: Verification refuted accident: person walking on tracks, no collision.\n- Recommended actions: No emergency action required. Monitor for any change in scene.\n- Channel: traffic\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification.\n- **Disagreement**: Risk initially assigned high severity based on policy default for accident type and the high number of detections. Verification refuted the accident claim with strong VLM evidence, and analysis confirmed the person and accident tracks do not overlap to indicate a collision.\n- **Resolution**: The verification verdict overrode the initial risk assessment. The team consensus was that the \"accident\" labels were false positives applied to a person walking and a freight train, resulting in a final severity of low and no alert.\n\n### Reality check\n44 automatic checks against the incident data and decision rules: **3 issue(s)**, 0 correction(s).\n- **analysis** (number): \"peak confidence 0.793\" - peak confidence is 0.840\n- **risk** (citation): \"event 36\" - event 36 is not evidence of incident #36\n- **report** (consistency): \"verification confirmed\" - the verification verdict was refuted",
+  "incident_id": 36,
+  "incident_type": "accident",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 84.6,
+    "llm_calls": 7,
+    "vlm_calls": 4,
+    "prompt_tokens": 40528,
+    "completion_tokens": 9584,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 16,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 44,
+    "rc_issues": 3,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #36: accident on 2ES6_car_crash.webm (peak conf 0.84)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a accident incident (peak confidence 0.84). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.9): Policy default severity is high for accident type; Vehicle crash with 21 accident detections and 21 person detections"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "accident in 21 of 21 processed frames (1.0 ratio); best 10-frame window 10/10 (frames 472-496)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.92): The VLM clearly states there is no vehicle accident visible in the frames. The frames show a freight train passing through a railroad crossing while a person walks along the road. The yellow bounding boxes labeled \"accident\" appear to be automated detections incorrectly labeling the person walking. No collision, visible damage, overturned vehicle, or injured person is present. The train cars appear intact and undamaged.; The detector's accident labels are consistently applied to a person walking, not to a collision or crash scene."
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A person walks across active railroad tracks while a freight train passes nearby. Over time, the person's bounding box shifts leftward and their confidence fluctuates, but they remain on the crossing "
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted accident: person walking on tracks, no collision"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "43 checks on claims and rules: 2 issue(s)"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "report",
+      "kind": "reality_check",
+      "text": "report contradicts the decision in 1 place(s)"
+    }
+  ]
+}

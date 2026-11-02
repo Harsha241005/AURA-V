@@ -1,0 +1,215 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher"
+    ],
+    "alert_text": "Sustained smoke detected in smoke_1.webm from frame 20 to 3005, confirmed as real fire smoke",
+    "rationale": "Verification confirmed smoke as real fire with persistent presence over 2985 frames. No people detected. Final severity medium based on smoke persistence >10s and no immediate people risk.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "smoke detected in 10 of last 10 checked frames (window 2960-3005) and 852 of last 3005 frames overall",
+      "best_frames": [
+        "event 14799 frame 40",
+        "event 14796 frame 25",
+        "event 14800 frame 45"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke was continuously present from early incident through to the final frame 3005",
+          "evidence": [
+            "event 14795 frame 20",
+            "event 14796 frame 25",
+            "event 14799 frame 40",
+            "event 14800 frame 45",
+            "event 14801 frame 50",
+            "events 14807-15392 track 852"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "Track 852 maintained a consistent bounding box spanning the upper frame region, indicating a persistent smoke plume",
+          "evidence": [
+            "events 14807-15392 all track_id 852, frame_idx 90-3005"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "Confidence values drop below 0.5 after frame 1005 (e.g. frame 1160 conf 0.543, frame 1315 conf 0.566)",
+        "Bounding box expands significantly after frame 1005 (e.g. frame 1160 width 1114 vs frame 20 width 1145 but height 438 vs 417), suggesting plume dispersion or detection drift"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.9,
+      "factors": [
+        "default severity medium",
+        "smoke persists > 10s (2985 frames)",
+        "no people nearby",
+        "no crowd trend escalation"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke event detected from frame 20 to 3005 in smoke_1.webm",
+          "evidence": [
+            "event 79",
+            "frame 20",
+            "frame 3005"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Peak confidence 0.831 for smoke class",
+          "evidence": [
+            "event 79",
+            "peak_conf 0.831"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No people detected in the scene throughout the event",
+          "evidence": [
+            "crowd: people_max 0, people_start 0, people_end 0"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.88,
+    "reasons": [
+      "Smoke detected across multiple frames with consistent confidence scores (0.671-0.831)",
+      "Persistence of smoke over 10-frame window with 1.0 ratio indicates sustained presence",
+      "VLM assessment confirms real smoke from fire, not steam/fog/dust/cooking/exhaust",
+      "Multiple events (14796, 14799, 14800, 14801) show smoke detection across different time points"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 14796 frame 25",
+      "event 14799 frame 40",
+      "event 14800 frame 45",
+      "event 14801 frame 50"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA smoke detection incident was identified in video `smoke_1.webm` spanning from frame 20 to frame 3005, with a peak confidence of 0.831. The verification agent confirmed the detections as real fire smoke, and the team assigned a final severity of medium, recommending a guard check and fire extinguisher preparation.\n\n### Timeline\n- Frame 20: Initial smoke detection event #79 begins in `smoke_1.webm`.\n- Frame 3005: Smoke detection persists through the final frame.\n- Event 79: Initial smoke detection logged with peak confidence 0.831.\n- Event 14796: Smoke detected at frame 25.\n- Event 14799: Smoke detected at frame 40.\n- Event 14800: Smoke detected at frame 45.\n- Event 14801: Smoke detected at frame 50.\n- Events 14807-15392: Track 852 maintains consistent bounding box from frame 90 to 3005.\n- Frame 2960-3005: Smoke detected in 10 of last 10 checked frames.\n\n### Evidence\n- Smoke detected across 852 of the last 3005 frames overall, with 10 of the last 10 checked frames (window 2960-3005) containing smoke.\n- Peak confidence of 0.831 for the smoke class (event 79).\n- Track 852 maintained a consistent bounding box spanning the upper frame region from frame 90 to 3005, indicating a persistent smoke plume (events 14807-15392).\n- Confidence values dropped below 0.5 after frame 1005 (e.g., frame 1160 conf 0.543, frame 1315 conf 0.566), and the bounding box expanded significantly after frame 1005, suggesting plume dispersion or detection drift.\n- Verification verdict: **confirmed** (confidence 0.88). Reasons include smoke detected across multiple frames with consistent confidence scores (0.671-0.831), persistence over a 10-frame window with a 1.0 ratio indicating sustained presence, VLM assessment confirming real smoke from fire (not steam/fog/dust/cooking/exhaust), and multiple events (14796, 14799, 14800, 14801) showing smoke detection at different time points.\n- Alternative explanation considered and rejected.\n\n### Assessment\n- **Severity**: medium\n- **Confidence**: 0.88\n- **Main uncertainty**: The detection drift and confidence drop after frame 1005, along with the expanding bounding box, could indicate plume dispersion rather than a sustained fire, or potential detection artifacts. However, the persistent detection and verification confirmation mitigate this.\n\n### Actions taken\n- Alert raised at medium level.\n- Recommended actions: Send a guard to check the source and prepare a fire extinguisher.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: The evidence agent noted confidence drops and bounding box expansion after frame 1005, while the risk agent maintained medium severity based on persistence >10s and no people detected. The verification agent confirmed the detections as real fire smoke.\n- **Resolution**: The verification confirmation and the overall persistence of detection over 2985 frames supported the medium severity decision, reconciling the evidence findings with the risk assessment.",
+  "incident_id": 79,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 33.5,
+    "llm_calls": 16,
+    "vlm_calls": 5,
+    "prompt_tokens": 35424,
+    "completion_tokens": 8368,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 12,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #79: smoke on smoke_1.webm (peak conf 0.83)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. This incident involves smoke detection across 2985 frames with a peak confidence of 0.831. The evidence agent will verify detection persistence and collect representative frames. The risk agent will assess severity against the safety policy given the long duration and potential fire classification. The verification agent is essential because smoke can be mistaken for fireplace steam or other non-fire sources, and low-confidence false alarms are costly. Including verification ensures the detections are independently re-checked before committing resources."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistently was smoke detected across frames, and which frames best represent the incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the severity classification based on the safety policy, crowd data, and the 2985-frame duration with peak confidence 0.831?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.83). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.9): default severity medium; smoke persists > 10s (2985 frames)"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke detected in 10 of last 10 checked frames (window 2960-3005) and 852 of last 3005 frames overall"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.88): Smoke detected across multiple frames with consistent confidence scores (0.671-0.831); Persistence of smoke over 10-frame window with 1.0 ratio indicates sustained presence"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Sustained smoke detected in smoke_1.webm from frame 20 to 3005, confirmed as real fire smoke"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Sustained smoke detected in smoke_1.webm from frame 20 to 3005, confirmed as real fire smoke"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

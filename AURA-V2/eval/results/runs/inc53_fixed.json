@@ -1,0 +1,296 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Alert security team to the confirmed knife incident",
+    "Maintain tracking of the person carrying the knife",
+    "Prepare to call police if the knife is raised or pointed at someone"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "security",
+    "actions": [
+      "Alert security team to the confirmed knife incident",
+      "Maintain tracking of the person carrying the knife",
+      "Prepare to call police if the knife is raised or pointed at someone"
+    ],
+    "alert_text": "Confirmed knife incident: person carrying knife moving across frame in clear view",
+    "rationale": "Verification confirmed a person (track 110) carrying a knife (track 74) across 17 frames (66\u201388). Knife present in 10/10 processed frames with consistent detections. Policy default severity is high for knife detection, and verification aligns with this classification. The crowd remains stable at one person, and the knife is clearly visible throughout.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A person (track 110) carries a knife (track 74) across 17 frames (66\u201388), moving from the right side of the frame toward the left, with the knife pointing downward. The person\u2019s bounding box shifts leftward over time while remaining upright, and the knife confidences fluctuate but persist. No other people enter the scene; the crowd trend is stable at one person.",
+      "timeline": [
+        "frame 66: knife (track 74) and person (track 110) first appear; person is full-width across the frame, knife bbox [440.2, 298.1, 733.9, 718.2]",
+        "frame 68: knife bbox shifts left [430.3, 260.7, 750.1, 719.5]; person bbox [96.8, 2.8, 1096.8, 716.1]",
+        "frame 70: knife bbox [403.0, 204.4, 732.6, 677.3]; person bbox [96.8, 2.8, 1096.8, 716.1]",
+        "frame 72: knife bbox [371.7, 154.3, 698.2, 619.4]; person bbox [78.6, 1.0, 1086.5, 716.8]",
+        "frame 76: knife bbox [369.1, 60.4, 668.7, 477.2]; person bbox [70.5, 1.7, 1081.2, 714.6]",
+        "frame 78: knife bbox [327.1, 27.1, 624.6, 421.6]; person bbox [70.5, 1.7, 1081.2, 714.6]",
+        "frame 80: knife bbox [365.7, 12.6, 646.7, 375.2]; person bbox [60.1, 2.9, 1076.9, 714.6]",
+        "frame 84: knife bbox [382.6, 11.1, 655.2, 339.2]; person bbox [53.9, 4.3, 1074.7, 714.4]",
+        "frame 86: knife bbox [337.3, 1.0, 629.6, 332.7]; person bbox [53.9, 4.3, 1074.7, 714.4]",
+        "frame 88: knife bbox [369.2, 0.0, 659.3, 320.3]; person bbox [51.8, 3.0, 1075.0, 713.7]"
+      ],
+      "findings": [
+        {
+          "claim": "A single person and a knife are tracked from frame 66 to frame 88.",
+          "evidence": [
+            "event 7996",
+            "event 8031"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "The person moves leftward across the frame while carrying the knife.",
+          "evidence": [
+            "frame 66 bbox x=123",
+            "frame 88 bbox x=51.8"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "The knife remains visible and tracked to the final frame, with confidence dipping as low as 0.484 at frame 72.",
+          "evidence": [
+            "event 8002",
+            "event 8030"
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "knife in 10/10 processed frames (frames 66-88)",
+      "best_frames": [
+        "event 8002",
+        "event 8012",
+        "event 8022"
+      ],
+      "findings": [
+        {
+          "claim": "A knife is present throughout the incident duration (frames 66\u201388).",
+          "evidence": [
+            "event 7996 (frame 66, conf 0.567)",
+            "event 8002 (frame 72, conf 0.484)",
+            "event 8012 (frame 78, conf 0.635)",
+            "event 8022 (frame 84, conf 0.562)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "The knife is associated with a single tracked object (track_id 74) that moves across the field of view.",
+          "evidence": [
+            "track 74 points from frame 66 to 88",
+            "consistent confidences 0.484\u20130.664 across all 10 frames"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "A person is also detected in every processed frame (n=10, max_conf 0.926).",
+          "evidence": [
+            "person class seen in all 10 processed frames",
+            "max_conf 0.926"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No visual confirmation of a cutting action or injury; only the presence of a knife and a person is confirmed.",
+        "Confidence of knife detections dips to 0.484 at frame 72, below the 0.5 threshold, which weakens per-frame certainty."
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.7,
+      "factors": [
+        "Policy default severity is high for knife detection",
+        "Knife detected in video source knife_2.mp4 between frames 72-88",
+        "10 knife detections with max confidence 0.664",
+        "10 person detections with max confidence 0.926",
+        "Evidence shows stable crowd with 1 person maximum throughout the incident",
+        "Past incident 53 had identical parameters and was classified as high severity"
+      ],
+      "findings": [
+        {
+          "claim": "Knife detected in video feed",
+          "evidence": [
+            "event 53",
+            "frames 72-88",
+            "knife detections n=10",
+            "person detections n=10"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "claim": "Crowd remains stable with maximum 1 person",
+          "evidence": [
+            "event 53",
+            "people_max: 1",
+            "people_start: 1.0",
+            "people_end: 1.0",
+            "trend: stable"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Incident severity matches historical precedent",
+          "evidence": [
+            "past incident 53",
+            "past incident 50"
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Three persistent knife detections across frames 72, 78, 84 with consistent confidence scores (0.484-0.635)",
+      "Best window of 10/10 frames (66-88) shows continuous knife presence",
+      "VLM confirms a person holding a knife in clear view, described as normal use (likely work/investigation) with the knife clearly visible and outlined by orange bounding boxes",
+      "Box sizes are substantial (298x394 px, 273x328 px, 327x465 px) covering 9-16% of 1280x720 frames",
+      "Person and knife both detected with high confidence (person max 0.926, knife max 0.664)"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 8012 frame 78",
+      "event 8022 frame 84",
+      "event 8002 frame 72"
+    ],
+    "_meta": {
+      "backend": "direct+repaired",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA person was tracked carrying a knife across 17 frames (66\u201388) in video source knife_2.mp4, moving from the right side of the frame toward the left. The verification agent confirmed the incident as real with high confidence, and the team assigned final severity \"high\" based on policy defaults and the confirmed presence of a knife with a person in a stable, single-person crowd.\n\n### Timeline\n- **frame 66**: Knife (track 74) and person (track 110) first appear; person is full-width across the frame.\n- **frame 68**: Knife bbox shifts left; person bbox remains wide.\n- **frame 70**: Knife bbox continues leftward movement.\n- **frame 72**: Knife bbox [371.7, 154.3, 698.2, 619.4]; person bbox [78.6, 1.0, 1086.5, 716.8].\n- **frame 76**: Knife bbox [369.1, 60.4, 668.7, 477.2]; person bbox [70.5, 1.7, 1081.2, 714.6].\n- **frame 78**: Knife bbox [327.1, 27.1, 624.6, 421.6]; person bbox [70.5, 1.7, 1081.2, 714.6].\n- **frame 80**: Knife bbox [365.7, 12.6, 646.7, 375.2]; person bbox [60.1, 2.9, 1076.9, 714.6].\n- **frame 84**: Knife bbox [382.6, 11.1, 655.2, 339.2]; person bbox [53.9, 4.3, 1074.7, 714.4].\n- **frame 86**: Knife bbox [337.3, 1.0, 629.6, 332.7]; person bbox [53.9, 4.3, 1074.7, 714.4].\n- **frame 88**: Knife bbox [369.2, 0.0, 659.3, 320.3]; person bbox [51.8, 3.0, 1075.0, 713.7].\n\n### Evidence\n- Knife track 74 detected in 10/10 processed frames (frames 66\u201388) with persistent presence; max confidence 0.664, min confidence 0.484 at frame 72 (below 0.5 threshold but persisted).\n- Person track 110 detected in all 10 processed frames with max confidence 0.926; bounding box shifts leftward from x=123 at frame 66 to x=51.8 at frame 88, confirming leftward movement.\n- Verification verdict: **confirmed** (confidence 0.95). Three persistent knife detections across frames 72, 78, 84 with consistent confidence scores (0.484\u20130.635). Best window of 10/10 frames (66\u201388) shows continuous knife presence. VLM confirms a person holding a knife in clear view, described as normal use with knife clearly visible and outlined by orange bounding boxes.\n- Evidence strength: moderate. Knife present throughout incident duration (frames 66\u201388) supported by events 7996 (frame 66, conf 0.567), 8002 (frame 72, conf 0.484), 8012 (frame 78, conf 0.635), 8022 (frame 84, conf 0.562).\n- Gaps: No visual confirmation of a cutting action or injury; only the presence of a knife and a person is confirmed. Confidence of knife detections dips to 0.484 at frame 72, below the 0.5 threshold, which weakens per-frame certainty.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.95 (verification confirmed)\n- **Main uncertainty**: The dip in knife confidence to 0.484 at frame 72, below the 0.5 threshold, and the lack of visual confirmation of a cutting action or injury\u2014only the presence of a knife and a person is confirmed.\n\n### Actions taken\n- Alert raised: [high] Confirmed knife incident: person carrying knife moving across frame in clear view\n- Recommended actions: Alert security team to the confirmed knife incident; maintain tracking of the person carrying the knife; prepare to call police if the knife is raised or pointed at someone.\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification.\n- **Disagreement**: The analysis agent described the person as carrying the knife with the knife pointing downward and the person's box shifting leftward. The risk agent emphasized policy default severity for knife detection and historical precedent (incident 53 classified as high). The evidence agent noted the confidence dip to 0.484 at frame 72 as a weakness. The verification agent confirmed the incident as real with high confidence.\n- **Resolution**: The orchestrator synthesized the findings, and the response agent assigned final severity \"high\" based on the verified knife presence, policy defaults, and the confirmed stable crowd of one person. The verification confirmation (confidence 0.95) aligned with the risk and analysis findings, resolving the disagreement.\n\n### Reality check\n56 automatic checks against the incident data and decision rules: **2 issue(s)**, 0 correction(s).\n- **evidence** (logic): \"72, below the 0.5\" - 72 is not below 0.5\n- **risk** (citation): \"event 53\" - event 53 is not evidence of incident #53",
+  "incident_id": 53,
+  "incident_type": "knife",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 105.3,
+    "llm_calls": 8,
+    "vlm_calls": 3,
+    "prompt_tokens": 23330,
+    "completion_tokens": 6345,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 56,
+    "rc_issues": 2,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #53: knife on knife_2.mp4 (peak conf 0.66)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a knife incident (peak confidence 0.66). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.7): Policy default severity is high for knife detection; Knife detected in video source knife_2.mp4 between frames 72-88"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "knife in 10/10 processed frames (frames 66-88)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Three persistent knife detections across frames 72, 78, 84 with consistent confidence scores (0.484-0.635); Best window of 10/10 frames (66-88) shows continuous knife presence"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A person (track 110) carries a knife (track 74) across 17 frames (66\u201388), moving from the right side of the frame toward the left, with the knife pointing downward. The person\u2019s bounding box shifts le"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Confirmed knife incident: person carrying knife moving across frame in clear view"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "54 checks on claims and rules: 2 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Confirmed knife incident: person carrying knife moving across frame in clear view"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

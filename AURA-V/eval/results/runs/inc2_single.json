@@ -1,0 +1,73 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "Accident confirmed on road. Vehicle and person detected. Severity: high. Immediate emergency response required.",
+    "report_markdown": "### Summary\nIncident ID 2: Vehicle accident detected in CCTV footage from source 2ES6_car_crash.webm (frames 482\u2013548).\n\n### Evidence\n- Accident class detected across 21 frames (event IDs 385\u2013424) with confidences ranging 0.467\u20130.84.\n- Person class detected across 20 frames (event IDs 388\u2013423) with confidences 0.528\u20130.868.\n- Track 60 corresponds to the vehicle; Track 4 corresponds to the person.\n- Evidence frames captured at frames 482, 496, 502, 520, 522, 526, 528, 530, 532, 548.\n- VLM analysis requested but no answer provided; frames 391, 402, 416 used for description.\n\n### Assessment\nThe accident is confirmed by consistent detection of a vehicle (track 60) and a person (track 4) across multiple frames. The presence of a person on the road triggers the policy escalation rule. Severity is high due to vehicle-person collision risk.\n\n### Actions taken\n- Call ambulance (108) and traffic police (103).\n- Warn approaching traffic.\n- Check for fire or fuel leak.\n- Further VLM analysis recommended for detailed description.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 2: Vehicle accident detected in CCTV footage from source 2ES6_car_crash.webm (frames 482\u2013548).\n\n### Evidence\n- Accident class detected across 21 frames (event IDs 385\u2013424) with confidences ranging 0.467\u20130.84.\n- Person class detected across 20 frames (event IDs 388\u2013423) with confidences 0.528\u20130.868.\n- Track 60 corresponds to the vehicle; Track 4 corresponds to the person.\n- Evidence frames captured at frames 482, 496, 502, 520, 522, 526, 528, 530, 532, 548.\n- VLM analysis requested but no answer provided; frames 391, 402, 416 used for description.\n\n### Assessment\nThe accident is confirmed by consistent detection of a vehicle (track 60) and a person (track 4) across multiple frames. The presence of a person on the road triggers the policy escalation rule. Severity is high due to vehicle-person collision risk.\n\n### Actions taken\n- Call ambulance (108) and traffic police (103).\n- Warn approaching traffic.\n- Check for fire or fuel leak.\n- Further VLM analysis recommended for detailed description.",
+  "incident_id": 2,
+  "incident_type": "accident",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 18.3,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 10971,
+    "completion_tokens": 1230,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #2: accident on 2ES6_car_crash.webm (peak conf 0.84)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Accident confirmed on road. Vehicle and person detected. Severity: high. Immediate emergency response required."
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "uncertain",
+  "final_severity": "high",
+  "alert_level": "needs_human_review",
+  "actions": [
+    "Verify fire nature with on-site personnel",
+    "Monitor smoke persistence and direction",
+    "Assess person proximity to fire zone"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "needs_human_review",
+    "channel": "fire-safety",
+    "actions": [
+      "Verify fire nature with on-site personnel",
+      "Monitor smoke persistence and direction",
+      "Assess person proximity to fire zone"
+    ],
+    "alert_text": "Fire incident in fire_2.webm: verification uncertain - smoke detected but flames unclear; possible firefighting activity",
+    "rationale": "Verification returned uncertain verdict (confidence 0.45) due to limited fire evidence (only 1 frame with fire class, max conf 0.364) and possible water spray/mist obscuring detection. Smoke persisted 228 frames but fire class persistence is only 1/86 frames. Person detected near fire with low confidence (0.403). Policy default severity is high for fire, but verification uncertainty requires human review before alert escalation.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A smoke plume was first detected at frame 26, tracked across 238 frames as it drifted across the field of view. A single person was present throughout, standing on the riverbank, while the smoke density peaked at 0.712 around frame 94 before gradually fading. No fire or flame detections were observed; only smoke was reported.",
+      "timeline": [
+        "frame 26: Smoke first detected (event 12659, conf 0.358) at bbox [38.5, 35.1, 555.1, 481.5].",
+        "frame 38: Smoke track continues (event 12663, conf 0.370) bbox shifted right.",
+        "frame 52: Smoke further right (event 12666, conf 0.354) bbox [116.3, 36.6, 591.2, 422.2].",
+        "frame 80: Smoke confidence rises to 0.664 (event 12670) bbox [119.3, 27.9, 652.5, 401.0].",
+        "frame 94: Peak smoke confidence 0.712 (event 12677) bbox [71.3, 13.4, 692.4, 420.4].",
+        "frame 130: Smoke confidence 0.648 (event 12695) bbox [31.0, 15.9, 663.5, 429.8].",
+        "frame 158: Smoke confidence 0.671 (event 12709) bbox [25.7, 12.7, 668.3, 447.8].",
+        "frame 264: Final smoke detection (event 12745, conf 0.364) bbox [40.0, 13.2, 678.4, 422.4].",
+        "frame 264: Single person track present throughout, standing on riverbank."
+      ],
+      "findings": [
+        {
+          "claim": "Smoke was detected from frame 26 to frame 264, tracked under a single track_id (738).",
+          "evidence": [
+            "event 12659",
+            "event 12745"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "A single person was present in the scene from start to end, standing on the riverbank.",
+          "evidence": [
+            "crowd.people_start",
+            "crowd.people_end"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Smoke confidence peaked at 0.712 around frame 94 then gradually declined.",
+          "evidence": [
+            "event 12677",
+            "event 12745"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "weak",
+      "persistence": "smoke seen in 6 of 86 processed frames (overall_ratio 0.01); fire seen in 1 frame only",
+      "best_frames": [
+        "event 12675 (frame 90)",
+        "event 12668 (frame 70)",
+        "event 12669 (frame 78)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected across the incident timeline",
+          "evidence": [
+            "event 12675 conf=0.668",
+            "event 12668 conf=0.635",
+            "event 12669 conf=0.585",
+            "event 12672 conf=0.582",
+            "event 12667 conf=0.41",
+            "event 12662 conf=0.363"
+          ],
+          "confidence": 0.55
+        },
+        {
+          "claim": "Fire detected only once, with low confidence",
+          "evidence": [
+            "event 12664 conf=0.364"
+          ],
+          "confidence": 0.3
+        },
+        {
+          "claim": "No person detected in the visual evidence",
+          "evidence": [],
+          "confidence": 0.8
+        }
+      ],
+      "gaps": [
+        "Fire appears only in a single frame (event 12664) with confidence 0.364, well below the 0.5 threshold; smoke detections tail off after frame 90 and many have confidence < 0.5",
+        "No person or human activity visible in any frame",
+        "Large gap in fire evidence between first detection (frame 36) and last processed frame (frame 264)"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is high for fire incidents",
+        "Fire detected with smoke (85 frames, max conf 0.732)",
+        "Fire persists > 5 seconds (event spans frames 36-264)",
+        "Evidence of fire area growth implied by sustained detection across 228 frames",
+        "1 person detected near the fire (max conf 0.403)",
+        "Past incident 59 with similar peak confidence (0.901) was rated high severity"
+      ],
+      "findings": [
+        {
+          "claim": "Fire event detected in fire_2.webm",
+          "evidence": [
+            "event 60, frames 36-264",
+            "85 smoke detections",
+            "1 person detection"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "Person is near the fire",
+          "evidence": [
+            "event 60, person detection with max conf 0.403"
+          ],
+          "confidence": 0.4
+        },
+        {
+          "claim": "Fire area is growing/sustained",
+          "evidence": [
+            "event 60, 228 frames open, 85 smoke frames"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "uncertain",
+    "confidence": 0.45,
+    "visibility": "limited",
+    "reasons": [
+      "Smoke visible in frames but no flames clearly identifiable",
+      "Frames show heavy mist/water spray obscuring fire detection",
+      "VLM reports no visible fire or flames",
+      "Small fire box relative to frame in smoke detections",
+      "Overall persistence only 1/86 frames with fire class",
+      "Best window 1/10 (frames 26-70) with limited fire evidence"
+    ],
+    "alternative_explanation": "Possible firefighting activity with water spray and mist, not an uncontrolled fire",
+    "evidence": [
+      "event 12675 frame 90",
+      "event 12668 frame 70",
+      "event 12669 frame 78"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA fire incident was detected in fire_2.webm spanning frames 36\u2013264 with sustained smoke and a single person on the riverbank. Despite high peak smoke confidence (0.732) and policy-driven high severity, verification returned an uncertain verdict due to limited fire evidence and possible water spray/mist. The final decision assigned high severity with a \"needs_human_review\" alert level pending on-site verification.\n\n### Timeline\n- frame 36: Fire first detected (event 60, peak conf 0.732)\n- frame 38: Smoke track continues (event 12663, conf 0.370)\n- frame 52: Smoke further right (event 12666, conf 0.354)\n- frame 70: Smoke detection (event 12668, conf 0.635)\n- frame 78: Smoke detection (event 12669, conf 0.585)\n- frame 90: Smoke peak (event 12675, conf 0.668)\n- frame 94: Peak smoke confidence 0.712 (event 12677)\n- frame 264: Final smoke detection (event 12745, conf 0.364)\n- frame 264: Single person track present throughout\n\n### Evidence\n- Fire class detected in only 1 frame (event 12664, conf 0.364), well below the 0.5 threshold; overall fire persistence 1/86 frames (evidence strength: weak).\n- Smoke detected across 85 frames with max confidence 0.732 (event 60); smoke persistence 6 of 86 processed frames, overall_ratio 0.01 (evidence strength: weak, confidence 0.55).\n- A single person detected near the fire with max confidence 0.403 (event 60); person present throughout from start to end, standing on riverbank (confidence 0.9).\n- Verification verdict: uncertain (confidence 0.45); reasons include smoke visible but no flames clearly identifiable, frames show heavy mist/water spray obscuring fire detection, and VLM reports no visible fire or flames.\n- Best evidence frames: event 12675 (frame 90), event 12668 (frame 70), event 12669 (frame 78).\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.85 (risk) / 0.45 (verification)\n- **Main uncertainty**: Whether the detected smoke and single fire frame represent an uncontrolled fire or controlled firefighting activity with water spray and mist obscuring detection.\n\n### Actions taken\n- Alert raised: [needs_human_review] Fire incident in fire_2.webm: verification uncertain - smoke detected but flames unclear; possible firefighting activity\n- Recommended actions: Verify fire nature with on-site personnel; Monitor smoke persistence and direction; Assess person proximity to fire zone\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification\n- **Disagreement**: Risk team assigned high severity based on policy default and sustained smoke/fire detection; verification team returned uncertain verdict due to limited fire evidence and mist/water spray; analysis team reported smoke plume and single person track.\n- **Resolution**: Orchestrator synthesized findings and issued final decision of high severity with \"needs_human_review\" alert level, acknowledging verification uncertainty while respecting policy default for fire incidents.\n\n### Reality check\n61 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 60\" - event 60 is not evidence of incident #60",
+  "incident_id": 60,
+  "incident_type": "fire",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 42.8,
+    "llm_calls": 7,
+    "vlm_calls": 3,
+    "prompt_tokens": 19278,
+    "completion_tokens": 6274,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 61,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #60: fire on fire_2.webm (peak conf 0.73)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fire incident (peak confidence 0.73). Is it real?"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke seen in 6 of 86 processed frames (overall_ratio 0.01); fire seen in 1 frame only"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity is high for fire incidents; Fire detected with smoke (85 frames, max conf 0.732)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "UNCERTAIN (confidence 0.45): Smoke visible in frames but no flames clearly identifiable; Frames show heavy mist/water spray obscuring fire detection"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A smoke plume was first detected at frame 26, tracked across 238 frames as it drifted across the field of view. A single person was present throughout, standing on the riverbank, while the smoke densi"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: needs_human_review - Fire incident in fire_2.webm: verification uncertain - smoke detected but flames unclear; possible firefighting activity"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "60 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[needs_human_review] Fire incident in fire_2.webm: verification uncertain - smoke detected but flames unclear; possible firefighting activity"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

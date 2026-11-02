@@ -1,0 +1,82 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send nearest staff to the person",
+    "Call medical help (108) if the person does not get up",
+    "Do not move the person if a head or spine injury is suspected"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "actions": [
+      "Send nearest staff to the person",
+      "Call medical help (108) if the person does not get up",
+      "Do not move the person if a head or spine injury is suspected"
+    ],
+    "alert_text": "Fall confirmed at frame 16. Person has been down for over 10 seconds (last detection at frame 580).",
+    "report_markdown": "### Summary\nIncident ID 73 from video fall_2.mp4 shows a fall event detected across 275 frames (16\u2013580). The system identified 275 pose_down classifications with a consistent track_id 277, indicating a single person remaining on the ground throughout.\n\n### Evidence\n- Fall detections span from frame 16 to frame 580 (558 frames).\n- 275/275 processed frames classified as fall/pose_down (overall_ratio 1.0).\n- Best 10-frame window: frames 16\u201334.\n- Persistent pose_down classifications at frames 22, 34, 58, 108, 134, 192, 238, 260, 306, 352, 398, 444, 490, 512, 558.\n- Track 277 maintained from frame 16 to 580 with consistent person/pose_down confidences (0.539\u20130.919).\n- Crowd analysis: people_max 1, stable trend, no other individuals entered the scene.\n\n### Assessment\nThe fall is confirmed with high persistence. The person has been down for the entire 558-frame duration, far exceeding the 10-second escalation threshold. No one has come to help during this period. The person is alone on the ground.\n\n### Actions taken\n- Send nearest staff to the person.\n- Call medical help (108) if the person does not get up.\n- Do not move the person if a head or spine injury is suspected.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 73 from video fall_2.mp4 shows a fall event detected across 275 frames (16\u2013580). The system identified 275 pose_down classifications with a consistent track_id 277, indicating a single person remaining on the ground throughout.\n\n### Evidence\n- Fall detections span from frame 16 to frame 580 (558 frames).\n- 275/275 processed frames classified as fall/pose_down (overall_ratio 1.0).\n- Best 10-frame window: frames 16\u201334.\n- Persistent pose_down classifications at frames 22, 34, 58, 108, 134, 192, 238, 260, 306, 352, 398, 444, 490, 512, 558.\n- Track 277 maintained from frame 16 to 580 with consistent person/pose_down confidences (0.539\u20130.919).\n- Crowd analysis: people_max 1, stable trend, no other individuals entered the scene.\n\n### Assessment\nThe fall is confirmed with high persistence. The person has been down for the entire 558-frame duration, far exceeding the 10-second escalation threshold. No one has come to help during this period. The person is alone on the ground.\n\n### Actions taken\n- Send nearest staff to the person.\n- Call medical help (108) if the person does not get up.\n- Do not move the person if a head or spine injury is suspected.\n\n### Reality check\n10 automatic checks against the incident data and decision rules: **0 issue(s)**, 0 correction(s).",
+  "incident_id": 73,
+  "incident_type": "fall",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 18.5,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 14125,
+    "completion_tokens": 1394,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 10,
+    "rc_issues": 0,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #73: fall on fall_2.mp4 (peak conf 0.00)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / medium / alert: medium"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "10 checks on claims and rules: 0 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Fall confirmed at frame 16. Person has been down for over 10 seconds (last detection at frame 580)."
+    }
+  ]
+}

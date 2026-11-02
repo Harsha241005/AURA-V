@@ -1,0 +1,338 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "traffic",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "Accident confirmed: vehicle off road on grass verge with persons nearby",
+    "rationale": "Verification confirmed accident with high confidence (0.95) across 572 frames. Vehicle on verge, persons present. Policy default severity high for accident type.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "Vehicle track 100 drives off the road onto a grassy verge and stops. Person track 119 enters from the roadside and moves toward the vehicle. A second person (track 121) appears later. Vehicle remains on the verge until the end. Final person detection is track 147 at frame 1978.",
+      "timeline": [
+        "frame 574: accident track 100 bbox [715.0, 544.4, 1063.8, 740.2] vehicle on road",
+        "frame 654: accident track 100 bbox [355.7, 481.5, 1115.6, 846.3] vehicle shifting rightward",
+        "frame 708: accident track 100 bbox [464.2, 364.8, 1671.3, 929.2] vehicle partially off road",
+        "frame 756: person track 119 bbox [543.4, 484.8, 667.4, 919.2] person appears on roadside",
+        "frame 792: person track 119 bbox [561.9, 500.4, 677.6, 918.0] person moving rightward toward verge",
+        "frame 852: accident track 100 bbox [471.6, 319.1, 1538.5, 996.7] vehicle largely on grass verge",
+        "frame 942: person track 119 bbox [488.7, 489.4, 634.2, 914.1] person continues rightward near vehicle",
+        "frame 1022: person track 119 bbox [535.4, 499.4, 661.1, 916.9] person near vehicle position",
+        "frame 1060: person track 119 bbox [543.7, 492.0, 664.6, 922.7] person alongside vehicle on verge",
+        "frame 1138: accident track 100 bbox [503.3, 319.4, 1661.1, 970.9] vehicle stopped on grass verge",
+        "frame 1186: person track 119 bbox [538.5, 485.6, 663.3, 914.5] person standing near stopped vehicle",
+        "frame 1228: person track 121 bbox [267.3, 459.2, 467.0, 1034.6] new person enters from roadside",
+        "frame 1284: accident track 100 bbox [437.2, 318.5, 1615.5, 981.7] vehicle remains on verge",
+        "frame 1330: accident track 100 bbox [491.1, 319.1, 1699.3, 1016.6] vehicle still on verge person 119 nearby",
+        "frame 1372: person track 119 bbox [529.7, 487.4, 673.2, 924.4] person still near vehicle",
+        "frame 1454: accident track 100 bbox [161.3, 125.8, 1520.4, 1050.7] vehicle shifts left but remains on verge",
+        "frame 1520: accident track 100 bbox [541.7, 331.8, 1483.2, 1066.0] vehicle remains on verge",
+        "frame 1600: accident track 100 bbox [590.1, 332.9, 1717.6, 1069.5] vehicle on verge confidence 0.435",
+        "frame 1704: accident track 100 bbox [403.4, 321.5, 1469.9, 1060.2] vehicle on verge confidence 0.625",
+        "frame 1792: accident track 100 bbox [525.2, 321.1, 1597.8, 1048.6] vehicle on verge confidence 0.723",
+        "frame 1904: accident track 127 bbox [379.7, 324.3, 1438.9, 1043.5] new track 127 appears with accident label",
+        "frame 1978: person track 147 bbox [316.4, 503.3, 466.3, 899.1] final person detection"
+      ],
+      "findings": [
+        {
+          "claim": "Vehicle track 100 drives off the road and stops on the grass verge.",
+          "evidence": [
+            "frame 708 bbox expansion rightward",
+            "frame 852 bbox large [471.6, 319.1, 1538.5, 996.7]",
+            "frame 1138 bbox [503.3, 319.4, 1661.1, 970.9] with confidence 0.829"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Person track 119 enters the scene and moves toward the vehicle on the verge.",
+          "evidence": [
+            "frame 756 first person detection",
+            "frame 792 person moving rightward",
+            "frame 1060 person alongside the vehicle",
+            "frame 1138 person 119 near the stopped vehicle"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "A second person (track 121) appears at frame 1228 on the roadside.",
+          "evidence": [
+            "frame 1228 bbox [267.3, 459.2, 467.0, 1034.6] with cls person"
+          ],
+          "confidence": 0.6
+        },
+        {
+          "claim": "Vehicle remains on the grass verge from frame 852 through the end of the clip.",
+          "evidence": [
+            "frame 852 through frame 1904 all show accident on track 100 or 127 with large bounding boxes indicating the vehicle on the verge"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Person track 147 is the final detection at frame 1978, located at [316.4, 503.3, 466.3, 899.1].",
+          "evidence": [
+            "frame 1978 bbox and cls person"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "strong",
+      "persistence": "accident in 572 of 572 processed frames (1.0 ratio); best 10/10 window frames 574-594; accident track persists across entire incident from frame 574 to 1978",
+      "best_frames": [
+        "event 8222 (frame 574)",
+        "event 8237 (frame 608)",
+        "event 8251 (frame 642)",
+        "event 8266 (frame 674)",
+        "event 8289 (frame 704)"
+      ],
+      "findings": [
+        {
+          "claim": "accident event detected throughout the incident duration",
+          "evidence": [
+            "event 8222 frame 574 conf 0.512",
+            "event 9090 frame 1978 conf 0.403"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "single accident track (track_id 100) spans majority of frames",
+          "evidence": [
+            "track 100 points from frame 574 to 1978",
+            "541 tracked points",
+            "avg speed 13.68 px/frame"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "person class also present (258 detections, max conf 0.905)",
+          "evidence": [
+            "person cls n 258 max_conf 0.905",
+            "detections_by_class list"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "no person detections listed in frames events; person class count given but no frame-level person events provided",
+        "confidence drops below 0.5 in later frames (e.g. event 8967 conf 0.418, event 9020 conf 0.405, event 9090 conf 0.403)"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.88,
+      "factors": [
+        "Policy default severity is high for accident type",
+        "572 accident detections with peak confidence 0.911",
+        "258 person detections indicate possible injuries",
+        "Crowd trend stable with max 3 people nearby",
+        "Evidence spans 1396 frames from frame 582 to 1978",
+        "Past similar incidents (id 54, 36) classified as low severity but with lower peak confidence (0.707, 0.84)"
+      ],
+      "findings": [
+        {
+          "claim": "Accident event detected in video source accident_2.webm",
+          "evidence": [
+            "event 55",
+            "frames 582-1978"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "572 accident detections observed",
+          "evidence": [
+            "detections_by_class accident n=572",
+            "max_conf 0.911"
+          ],
+          "confidence": 0.92
+        },
+        {
+          "claim": "258 person detections present in scene",
+          "evidence": [
+            "detections_by_class person n=258",
+            "max_conf 0.905"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "Crowd stable with maximum 3 people nearby throughout incident",
+          "evidence": [
+            "crowd people_max 3",
+            "crowd trend stable"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Incident duration 1396 frames (582 to 1978)",
+          "evidence": [
+            "frames_open 1396",
+            "first_frame 582",
+            "last_frame 1978"
+          ],
+          "confidence": 0.98
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.95,
+    "visibility": "good",
+    "reasons": [
+      "Accident class detected persistently across 572/572 processed frames with overall ratio 1.0",
+      "Best window of 10/10 (frames 574-594) shows consistent detection",
+      "Four evidence frames (event 8246 frame 630, event 8240 frame 614, event 8237 frame 608, event 8231 frame 594) all show accident class with confidence above 0.647",
+      "VLM confirms visible damage: overturned vehicle inside yellow bounding box",
+      "Box sizes range from 457x256 to 570x287 pixels (area 5.42%-7.89% of 1920x1080 frame), well above the 40px/1% threshold for clear observation"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 8246 frame 630",
+      "event 8240 frame 614",
+      "event 8237 frame 608",
+      "event 8231 frame 594"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA vehicle (track 100) drove off the road and came to rest on a grassy verge, with persons (track 119 and later track 121) approaching and standing nearby. The incident spans 1396 frames from frame 582 to 1978, with accident detections persisting across all 572 processed frames. The team confirmed the event as a high-severity accident and issued a high alert for emergency services and traffic warning.\n\n### Timeline\n- frame 574: accident track 100 bbox [715.0, 544.4, 1063.8, 740.2] vehicle on road\n- frame 654: accident track 100 bbox [355.7, 481.5, 1115.6, 846.3] vehicle shifting rightward\n- frame 708: accident track 100 bbox [464.2, 364.8, 1671.3, 929.2] vehicle partially off road\n- frame 756: person track 119 bbox [543.4, 484.8, 667.4, 919.2] person appears on roadside\n- frame 792: person track 119 bbox [561.9, 500.4, 677.6, 918.0] person moving rightward toward verge\n- frame 852: accident track 100 bbox [471.6, 319.1, 1538.5, 996.7] vehicle largely on grass verge\n- frame 942: person track 119 bbox [488.7, 489.4, 634.2, 914.1] person continues rightward near vehicle\n- frame 1022: person track 119 bbox [535.4, 499.4, 661.1, 916.9] person near vehicle position\n- frame 1060: person track 119 bbox [543.7, 492.0, 664.6, 922.7] person alongside vehicle on verge\n- frame 1138: accident track 100 bbox [503.3, 319.4, 1661.1, 970.9] vehicle stopped on grass verge\n- frame 1186: person track 119 bbox [538.5, 485.6, 663.3, 914.5] person standing near stopped vehicle\n- frame 1228: person track 121 bbox [267.3, 459.2, 467.0, 1034.6] new person enters from roadside\n- frame 1330: accident track 100 bbox [491.1, 319.1, 1699.3, 1016.6] vehicle still on verge person 119 nearby\n- frame 1454: accident track 100 bbox [161.3, 125.8, 1520.4, 1050.7] vehicle shifts left but remains on verge\n- frame 1904: accident track 127 bbox [379.7, 324.3, 1438.9, 1043.5] new track 127 appears with accident label\n- frame 1978: person track 147 bbox [316.4, 503.3, 466.3, 899.1] final person detection\n\n### Evidence\n- Accident class detected persistently across 572 of 572 processed frames (1.0 ratio); best 10/10 window frames 574-594 shows consistent detection.\n- Vehicle track 100 spans from frame 574 to 1978 with 541 tracked points; bbox expands rightward and grows large (e.g., frame 852 [471.6, 319.1, 1538.5, 996.7]) indicating the vehicle on the grass verge.\n- Person track 119 first detected at frame 756, moves rightward toward the vehicle, and is alongside the vehicle by frame 1060; standing near the stopped vehicle at frame 1186.\n- A second person (track 121) appears at frame 1228 bbox [267.3, 459.2, 467.0, 1034.6] with cls person.\n- Final person detection is track 147 at frame 1978 bbox [316.4, 503.3, 466.3, 899.1] with cls person.\n- Verification verdict: confirmed (confidence 0.95); accident class detected persistently with overall ratio 1.0; best window 10/10 (frames 574-594) shows consistent detection; four evidence frames (event 8246 frame 630, event 8240 frame 614, event 8237 frame 608, event 8231 frame 594) all show accident class with confidence above 0.647; VLM confirms visible damage: overturned vehicle inside yellow bounding box.\n- 258 person detections present in scene (max conf 0.905); crowd stable with maximum 3 people nearby throughout incident.\n\n### Assessment\n- **Severity**: high\n- **Confidence**: 0.95 (verification confirmed)\n- **Main uncertainty**: The confidence of accident detections drops below 0.5 in later frames (e.g., event 8967 conf 0.418, event 9020 conf 0.405, event 9090 conf 0.403), which could affect severity assessment if the incident were evaluated only on those frames.\n\n### Actions taken\n- Alert raised: [high] Accident confirmed: vehicle off road on grass verge with persons nearby\n- Recommended actions: Call ambulance (108) and traffic police (103); warn approaching traffic; check for fire or fuel leak\n\n### Team\n- Agents involved: analysis, evidence, risk, verification.\n- Analysis found the vehicle drove off the road and stopped on the verge; person 119 moved toward the vehicle; a second person (track 121) appeared later.\n- Evidence confirmed accident persistence (572/572 frames) and person detections.\n- Risk assigned high severity based on policy default for accident type, 572 accident detections, 258 person detections, and stable crowd.\n- Verification confirmed the accident with high confidence across all processed frames.\n- Disagreement: risk used policy default severity high, while verification confidence of 0.95 and strong persistence supported the same conclusion. Resolution: the team consensus confirmed high severity and high alert, aligning risk and verification findings.\n\n### Reality check\n86 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **risk** (citation): \"event 55\" - event 55 is not evidence of incident #55",
+  "incident_id": 55,
+  "incident_type": "accident",
+  "mode": "fixed",
+  "backend": "direct+direct+repaired",
+  "metrics": {
+    "wall_s": 78.3,
+    "llm_calls": 8,
+    "vlm_calls": 3,
+    "prompt_tokens": 40818,
+    "completion_tokens": 11506,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 17,
+    "a2a_calls": 1,
+    "messages": 15,
+    "agent_failures": 0,
+    "rc_checks": 86,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #55: accident on accident_2.webm (peak conf 0.91)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a accident incident (peak confidence 0.91). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.88): Policy default severity is high for accident type; 572 accident detections with peak confidence 0.911"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "accident in 572 of 572 processed frames (1.0 ratio); best 10/10 window frames 574-594; accident track persists across entire incident from frame 574 to 1978"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.95): Accident class detected persistently across 572/572 processed frames with overall ratio 1.0; Best window of 10/10 (frames 574-594) shows consistent detection"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "Vehicle track 100 drives off the road onto a grassy verge and stops. Person track 119 enters from the roadside and moves toward the vehicle. A second person (track 121) appears later. Vehicle remains "
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - Accident confirmed: vehicle off road on grass verge with persons nearby"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "85 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Accident confirmed: vehicle off road on grass verge with persons nearby"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

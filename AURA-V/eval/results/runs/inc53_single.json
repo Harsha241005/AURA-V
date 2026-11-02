@@ -1,0 +1,64 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Log event for forensic audit",
+    "Continue automated surveillance monitoring"
+  ],
+  "decision": {
+    "verdict": "refuted",
+    "final_severity": "low",
+    "alert_level": "none",
+    "actions": [
+      "Log event for forensic audit",
+      "Continue automated surveillance monitoring"
+    ],
+    "alert_text": "Knife detected in video feed, but context reveals a forensic investigator handling evidence in a protective suit. No threat or danger present.",
+    "report_markdown": "### Summary\nA knife detection alert was triggered in `knife_2.mp4`. Investigation reveals the subject is a forensic investigator wearing full protective gear placing a knife into an evidence bag. No security threat is detected.\n\n### Evidence\n- Bounding box detections track a knife (`track_id 74`) continuously across frames 66 to 88 (e.g., event 7998, conf 0.664; event 8012, conf 0.635; event 8030, conf 0.616).\n- VLM visual review of frames 72 (event 8002), 78 (event 8012), and 84 (event 8022) confirms a person in a white suit, face mask, and eye protection carefully placing the knife into a plastic evidence bag.\n- Single person present throughout the sequence (crowd count stable at 1).\n\n### Assessment\nAlthough a weapon (`knife`) is physically present, it is actively being bagged as evidence by a forensic investigator taking professional safety precautions. There is no active threat, brandishing, or violence against any individuals.\n\n### Actions taken\n- Refuted threat escalation based on contextual forensic examination.\n- Logged incident and evidence sequence for record-keeping."
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nA knife detection alert was triggered in `knife_2.mp4`. Investigation reveals the subject is a forensic investigator wearing full protective gear placing a knife into an evidence bag. No security threat is detected.\n\n### Evidence\n- Bounding box detections track a knife (`track_id 74`) continuously across frames 66 to 88 (e.g., event 7998, conf 0.664; event 8012, conf 0.635; event 8030, conf 0.616).\n- VLM visual review of frames 72 (event 8002), 78 (event 8012), and 84 (event 8022) confirms a person in a white suit, face mask, and eye protection carefully placing the knife into a plastic evidence bag.\n- Single person present throughout the sequence (crowd count stable at 1).\n\n### Assessment\nAlthough a weapon (`knife`) is physically present, it is actively being bagged as evidence by a forensic investigator taking professional safety precautions. There is no active threat, brandishing, or violence against any individuals.\n\n### Actions taken\n- Refuted threat escalation based on contextual forensic examination.\n- Logged incident and evidence sequence for record-keeping.",
+  "incident_id": 53,
+  "incident_type": "knife",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 80.3,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 6994,
+    "completion_tokens": 563,
+    "providers": [
+      "gemini"
+    ],
+    "tool_calls": 10,
+    "a2a_calls": 0,
+    "messages": 3,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #53: knife on knife_2.mp4 (peak conf 0.66)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "refuted / low / alert: none"
+    }
+  ]
+}

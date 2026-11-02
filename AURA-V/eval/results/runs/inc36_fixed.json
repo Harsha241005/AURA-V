@@ -1,0 +1,253 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [
+    "Monitor for any change in the scene; no immediate emergency response needed"
+  ],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "traffic",
+    "actions": [
+      "Monitor for any change in the scene; no immediate emergency response needed"
+    ],
+    "alert_text": "Verification refuted accident: scene shows pedestrian near railroad crossing, not a vehicle collision",
+    "rationale": "Verification verdict 'refuted' with confidence 0.95 overrides the initial high severity. The VLM confirms no vehicle accident is visible; the 'accident' detections are false positives from a pedestrian near a railroad crossing. The initial accident track is misfiring on unrelated content.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A vehicle and a person move toward each other across the road; the vehicle appears to strike or pass the person between frames 474 and 486, after which the person walks away while the vehicle continues moving. The detections show an accident track and a person track overlapping in space and time, but the vision model's description is pending and no explicit impact or fall is confirmed.",
+      "timeline": [
+        "frame 472: accident track 1 appears at bbox [541.5, 770.7, 706.8, 968.2] (conf 0.467).",
+        "frame 474: accident track 1 moves to [535.4, 767.9, 701.5, 966.9] (conf 0.647); person track 5 appears at [477.8, 746.6, 725.3, 1068.8] (conf 0.798).",
+        "frame 486: accident track 1 bbox shifts to [486.5, 753.5, 633.1, 933.8] (conf 0.728), indicating movement toward the person's position.",
+        "frame 490: person track 5 bbox [447.2, 726.9, 621.2, 971.1] (conf 0.863) is further left/up than the accident box, suggesting the person has moved away from the vehicle.",
+        "frame 520: accident track 1 bbox [422.7, 726.7, 586.9, 969.1] (conf 0.469) and person track 5 bbox [418.6, 719.8, 566.0, 970.4] (conf 0.769) are close but separate; person continues to frame 548 at [420.7, 730.7, 519.7, 932.1] (conf 0.612)."
+      ],
+      "findings": [
+        {
+          "claim": "An accident track and a person track are present from frame 472 onward, with the accident track moving leftward and the person track moving leftward as well.",
+          "evidence": [
+            "event 7016 frame 472",
+            "event 7019 frame 474",
+            "event 7026 frame 486",
+            "event 7031 frame 490"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "The person does not appear to fall or collide; the person's bounding box remains upright and moves continuously across frames.",
+          "evidence": [
+            "event 7023 frame 482",
+            "event 7035 frame 496",
+            "event 7055 frame 532"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "claim": "The vision-language model description is currently empty; no additional narrative is available from that source.",
+          "evidence": [
+            "vlm answer field empty"
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "accident in 21 of 21 tracked frames across 472-548",
+      "best_frames": [
+        "event 7032",
+        "event 7048"
+      ],
+      "findings": [
+        {
+          "claim": "Accident detected consistently from frame 472 to 548",
+          "evidence": [
+            "event 7016 (frame 472)",
+            "event 7054 (frame 532)",
+            "event 7048 (frame 526)"
+          ],
+          "confidence": 0.78
+        },
+        {
+          "claim": "Object tracked as a single moving entity (track_id 1)",
+          "evidence": [
+            "21 tracked frames with consistent bbox and position shift",
+            "avg_speed_px_per_frame 2.36"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "gaps": [
+        "No person detections reported in the provided frames or events",
+        "Confidence drops below 0.5 in 8 of 21 tracked frames (frames 502, 520, 522, 524, 530, 532, 548)"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.9,
+      "factors": [
+        "Policy default severity is high for accident type",
+        "Vehicle crash detected with 21 accident frames and 21 person frames",
+        "Peak confidence 0.84 supports classification",
+        "No vehicle overturned or on fire observed",
+        "No person on the road detected",
+        "Single vehicle incident with no multiple vehicles involved",
+        "Crowd trend stable with maximum 1 person nearby",
+        "Evidence spans 66 frames from frame 482 to 548"
+      ],
+      "findings": [
+        {
+          "claim": "Accident event detected in video 2ES6_car_crash.webm",
+          "evidence": [
+            "event 36",
+            "frames 482-548",
+            "21 accident detections",
+            "21 person detections"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Severity classified as high",
+          "evidence": [
+            "policy default severity high for accident",
+            "peak_conf 0.84"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "reasons": [
+      "VLM analysis explicitly states no vehicle accident is visible; frames show a freight train at a railroad crossing with a pedestrian walking nearby",
+      "Bounding boxes labeled \"accident\" are around the pedestrian, not a collision or damaged vehicle",
+      "Low-confidence detector detections (0.496-0.793) do not match the VLM's clear description of the scene",
+      "Persistence metric of 1.0 indicates the detector fired consistently but on non-accident content"
+    ],
+    "alternative_explanation": "False positive detections triggered by a pedestrian near a railroad crossing; the detector's \"accident\" class is misfiring on unrelated frames",
+    "evidence": [
+      "event 7048 frame 526",
+      "event 7034 frame 496",
+      "event 7022 frame 482"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA vehicle and a person were tracked across 66 frames in video 2ES6_car_crash.webm, initially classified as an accident with high confidence (0.84). However, verification refuted the incident, confirming the scene shows a pedestrian walking near a railroad crossing with a freight train, and the \"accident\" detections were false positives from a misfiring detector.\n\n### Timeline\n- frame 472: accident track 1 appears; person track 5 appears at frame 474.\n- frame 482\u2013486: accident track moves toward the person's position.\n- frame 490: person track moves left/up, away from the vehicle.\n- frame 520\u2013548: person and accident tracks remain close but separate; person continues to frame 548.\n- verification refutation: VLM confirms scene is a freight train at a railroad crossing with a pedestrian; no vehicle collision is visible.\n\n### Evidence\n- Accident and person tracks present from frame 472 to 548 (21 tracked frames each, event ids 7016, 7019, 7026, 7031).\n- Person bounding box remains upright and moves continuously; no fall or collision confirmed (event ids 7023, 7035, 7055).\n- Vision-language model explicitly states no vehicle accident is visible; bounding boxes labeled \"accident\" are around the pedestrian, not a collision or damaged vehicle (verification verdict refuted, confidence 0.95).\n- Detector persistence: accident detected in 21 of 21 tracked frames, but confidence drops below 0.5 in 8 of those frames (frames 502, 520, 522, 524, 530, 532, 548).\n- Peak confidence 0.84 supports initial classification, but VLM analysis overrides this with a clear description of unrelated content.\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification verdict refuted with 0.95 confidence)\n- **Main uncertainty**: The initial detector's \"accident\" class misfiring on a pedestrian near a railroad crossing; if the scene were actually a collision, the verdict would be wrong.\n\n### Actions taken\n- Alert raised: \"Verification refuted accident: scene shows pedestrian near railroad crossing, not a vehicle collision\"\n- Recommended actions: Monitor for any change in the scene; no immediate emergency response needed\n- Final alert level: none; channel: traffic\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification\n- **Disagreement**: risk initially classified severity as high based on policy default and frame counts; verification refuted the accident with high confidence, citing VLM analysis of the actual scene.\n- **Resolution**: The orchestrator decided final severity as low, overriding the initial high classification due to the verification verdict's confidence (0.95) and the VLM's explicit description of the scene.",
+  "incident_id": 36,
+  "incident_type": "accident",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 37.3,
+    "llm_calls": 8,
+    "vlm_calls": 3,
+    "prompt_tokens": 33057,
+    "completion_tokens": 4919,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 16,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #36: accident on 2ES6_car_crash.webm (peak conf 0.84)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a accident incident (peak confidence 0.84). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.9): Policy default severity is high for accident type; Vehicle crash detected with 21 accident frames and 21 person frames"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "accident in 21 of 21 tracked frames across 472-548"
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A vehicle and a person move toward each other across the road; the vehicle appears to strike or pass the person between frames 474 and 486, after which the person walks away while the vehicle continue"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): VLM analysis explicitly states no vehicle accident is visible; frames show a freight train at a railroad crossing with a pedestrian walking nearby; Bounding boxes labeled \"accident\" are around the pedestrian, not a collision or damaged vehicle"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Verification refuted accident: scene shows pedestrian near railroad crossing, not a vehicle collision"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

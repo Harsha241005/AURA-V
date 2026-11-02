@@ -1,0 +1,290 @@
+{
+  "team": [
+    "analysis",
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "refuted",
+  "final_severity": "low",
+  "alert_level": "none",
+  "actions": [],
+  "decision": {
+    "final_severity": "low",
+    "alert_level": "none",
+    "channel": "medical",
+    "actions": [],
+    "alert_text": "Incident verified as false positive: rock-climbing pose misclassified as fall",
+    "rationale": "Verification refuted the fall incident with high confidence (0.95). The 'pose_down' detections correspond to a person rock climbing and hanging from a rock overhang, not a fallen person on the ground. The detector's 'pose_down' class is triggered by the climbing pose, and persistence data shows no pose_down signal in the final frames. Peak confidence of 0.0 confirms low detector confidence.",
+    "asks": []
+  },
+  "outputs": {
+    "analysis": {
+      "summary": "A single person (track 277) is seen transitioning between standing and falling poses across 558 frames. Initially standing, the person gradually lowers to the ground, remains prone for many frames, then slowly rises back to a standing position. No second person, crowd, or external objects are present.",
+      "timeline": [
+        "frame 16: pose_down detected for track 277 (bbox [847.8, 533.5, 2650.8, 1501.3])",
+        "frame 38: person still detected for track 277 (bbox [844.5, 532.0, 2649.2, 1463.2])",
+        "frame 62: pose_down detected for track 277 (bbox [775.4, 483.3, 2693.5, 1382.1])",
+        "frame 84: person still detected for track 277 (bbox [718.7, 534.4, 2841.2, 1497.4])",
+        "frame 108: pose_down detected for track 277 (bbox [428.6, 579.6, 2408.6, 1582.9])",
+        "frame 134: pose_down detected for track 277 (bbox [362.5, 516.9, 2084.3, 1610.5])",
+        "frame 164: person detected for track 277 (bbox [628.6, 504.3, 2416.8, 1630.9])",
+        "frame 192: pose_down detected for track 277 (bbox [289.2, 552.5, 2263.7, 1844.9])",
+        "frame 214: person detected for track 277 (bbox [1118.1, 481.2, 2733.6, 1458.1])",
+        "frame 238: pose_down detected for track 277 (bbox [1086.4, 433.4, 2901.3, 1378.0])",
+        "frame 260: person detected for track 277 (bbox [587.7, 397.1, 2495.5, 1376.8])",
+        "frame 284: pose_down detected for track 277 (bbox [253.8, 555.2, 2292.7, 1776.8])",
+        "frame 306: pose_down detected for track 277 (bbox [219.8, 252.6, 2209.2, 1514.2])",
+        "frame 328: person detected for track 277 (bbox [217.5, 267.9, 2197.9, 1531.4])",
+        "frame 352: pose_down detected for track 277 (bbox [547.7, 387.3, 2350.2, 1485.0])",
+        "frame 374: person detected for track 277 (bbox [444.2, 452.5, 2227.2, 1555.0])",
+        "frame 398: pose_down detected for track 277 (bbox [542.5, 447.4, 2340.8, 1576.1])",
+        "frame 420: person detected for track 277 (bbox [645.7, 371.2, 2439.9, 1519.3])",
+        "frame 444: pose_down detected for track 277 (bbox [650.1, 326.9, 2446.9, 1504.2])",
+        "frame 466: person detected for track 277 (bbox [645.0, 362.2, 2507.5, 1586.3])",
+        "frame 490: pose_down detected for track 277 (bbox [681.8, 360.3, 2595.6, 1633.6])",
+        "frame 512: pose_down detected for track 277 (bbox [674.3, 364.5, 2634.2, 1692.0])",
+        "frame 534: person detected for track 277 (bbox [753.0, 391.6, 2743.2, 1812.4])",
+        "frame 558: pose_down detected for track 277 (bbox [912.8, 254.6, 2801.4, 1698.2])",
+        "frame 580: person detected for track 277 (bbox [861.7, 261.0, 2710.2, 1698.7])"
+      ],
+      "findings": [
+        {
+          "claim": "Person track 277 transitions from standing to prone and back over 558 frames",
+          "evidence": [
+            "event 14000 (frame 16) pose_down",
+            "event 14569 (frame 580) person"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "No other people or objects appear in the scene",
+          "evidence": [
+            "crowd.people_max: 1",
+            "crowd.people_start: 1.0",
+            "crowd.people_end: 1.0"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "claim": "Pose_down detections alternate with person detections, indicating position changes",
+          "evidence": [
+            "events 14000-14569 alternating cls pose_down and person for track 277"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    },
+    "evidence": {
+      "strength": "weak",
+      "persistence": "pose_down in 6 of last 10 frames (frames 22-52), then absent",
+      "best_frames": [
+        "event 14006 frame 22",
+        "event 14012 frame 28",
+        "event 14018 frame 34",
+        "event 14024 frame 40",
+        "event 14030 frame 46",
+        "event 14036 frame 52"
+      ],
+      "findings": [
+        {
+          "claim": "pose_down detected",
+          "evidence": [
+            "event 14006",
+            "event 14012",
+            "event 14018",
+            "event 14024",
+            "event 14030",
+            "event 14036"
+          ],
+          "confidence": 0.0
+        },
+        {
+          "claim": "person present",
+          "evidence": [
+            "event 14006",
+            "event 14012",
+            "event 14018",
+            "event 14024",
+            "event 14030",
+            "event 14036"
+          ],
+          "confidence": 0.0
+        }
+      ],
+      "gaps": [
+        "no pose_down detection after frame 52 up to incident end at frame 580",
+        "no person detections listed in tool results after frame 52",
+        "all pose_down confidences are exactly 0.0, suggesting missing or uninitialized confidence scores"
+      ],
+      "asks": [
+        {
+          "to": "evidence",
+          "question": "Provide confidence values or bounding boxes for the pose_down events, or confirm if they are placeholder 0.0 values."
+        }
+      ]
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.8,
+      "factors": [
+        "default severity medium",
+        "person stays down > 10s (45 frames)",
+        "no one comes to help (crowd max 1)",
+        "person not elderly or alone (crowd max 1, stable trend)"
+      ],
+      "findings": [
+        {
+          "claim": "Fall detected with person remaining down for extended duration",
+          "evidence": [
+            "event 73",
+            "frame 22 to 580",
+            "pose_down class seen 275 times"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "No bystander assistance present",
+          "evidence": [
+            "crowd people_max 1",
+            "people_start 1.0",
+            "people_end 1.0",
+            "trend stable"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Incident duration exceeds 10-second threshold",
+          "evidence": [
+            "event 73",
+            "max_down_frames 45",
+            "frames_open 558"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "refuted",
+    "confidence": 0.95,
+    "reasons": [
+      "The VLM analysis of frames 14006, 14012, and 14018 shows a person rock climbing and hanging from a rock overhang, not fallen on the ground.",
+      "The detector's 'pose_down' class is triggered by the climbing pose (hanging by hands), which the VLM interprets as active climbing, not a fall.",
+      "Persistence data shows the fall signal ratio is 0.0 over a 10-frame window, and the fall was not present in the final checked frames (562-580).",
+      "The 'peak_conf' of 0.00 indicates the detector has low confidence in its own classification."
+    ],
+    "alternative_explanation": "The 'fall' detection is a false positive caused by a rock-climbing pose (person hanging from a hold). The person is actively climbing and being belayed by a second person at the bottom.",
+    "evidence": [
+      "event 14006",
+      "event 14012",
+      "event 14018"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nIncident #73 on fall_2.mp4 was initially flagged as a fall with a person remaining prone for 558 frames. However, verification using VLM analysis confirmed the detections as a false positive: the 'pose_down' class was triggered by a rock-climbing pose (person hanging from a rock overhang), not an actual fall on the ground. The final decision is to close the incident with low severity and no alert.\n\n### Timeline\n- Frame 16: pose_down detected for track 277 (initial detection).\n- Frame 22-52: pose_down detected in 6 of last 10 frames; person present.\n- Frame 580: person detected for track 277 (final frame).\n- Frames 562-580: No pose_down signal present.\n- Verification frames 14006, 14012, 14018: VLM analysis shows person rock climbing and hanging from a rock overhang.\n\n### Evidence\n- **Detection persistence**: pose_down detected in 6 of the last 10 frames (frames 22-52), then absent up to frame 580. No pose_down detections after frame 52.\n- **Verification verdict**: Refuted with 0.95 confidence. The VLM analysis of frames 14006, 14012, and 14018 shows a person rock climbing and hanging from a rock overhang, not fallen on the ground. The 'pose_down' class is triggered by the climbing pose (hanging by hands), which the VLM interprets as active climbing, not a fall.\n- **Detector confidence**: All pose_down confidences are exactly 0.0, suggesting missing or uninitialized confidence scores; peak_conf of 0.00 indicates low detector confidence.\n- **Alternative explanation**: The 'fall' detection is a false positive caused by a rock-climbing pose; the person is actively climbing and being belayed by a second person at the bottom. Evidence frames: event 14006, event 14012, event 14018.\n\n### Assessment\n- **Severity**: low\n- **Confidence**: high (verification refuted with 0.95 confidence)\n- **Main uncertainty**: The detector's 'pose_down' class may have been misled by the climbing pose; however, VLM verification provides strong evidence against a genuine fall.\n\n### Actions taken\n- Alert raised: Incident #73 fall detection on fall_2.mp4 with peak confidence 0.00.\n- Recommended actions: None. Incident verified as false positive; close with low severity and no alert.\n\n### Team\n- **Agents involved**: analysis, evidence, risk, verification.\n- **Disagreement**: analysis initially described a person transitioning from standing to prone and back over 558 frames; risk assessed medium severity based on extended duration; evidence noted gaps in pose_down persistence and zero confidences; verification refuted the fall with high confidence.\n- **Resolution**: Verification's VLM analysis conclusively showed the detections were rock-climbing poses, overriding the initial analysis and risk assessments. The team resolved the disagreement by accepting the verification verdict, resulting in a final severity of low and no alert.",
+  "incident_id": 73,
+  "incident_type": "fall",
+  "mode": "fixed",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 71.7,
+    "llm_calls": 6,
+    "vlm_calls": 3,
+    "prompt_tokens": 33354,
+    "completion_tokens": 5415,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 15,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #73: fall on fall_2.mp4 (peak conf 0.00)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Fixed pipeline: all specialists run."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "analysis",
+      "kind": "task",
+      "text": "What happened, in what order, and who is involved?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How strong is the visual evidence for this incident?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "How severe is this incident and why?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a fall incident (peak confidence 0.00). Is it real?"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "pose_down in 6 of last 10 frames (frames 22-52), then absent"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.8): default severity medium; person stays down > 10s (45 frames)"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "REFUTED (confidence 0.95): The VLM analysis of frames 14006, 14012, and 14018 shows a person rock climbing and hanging from a rock overhang, not fallen on the ground.; The detector's 'pose_down' class is triggered by the climbing pose (hanging by hands), which the VLM interprets as active climbing, not a fall."
+    },
+    {
+      "sender": "analysis",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "A single person (track 277) is seen transitioning between standing and falling poses across 558 frames. Initially standing, the person gradually lowers to the ground, remains prone for many frames, th"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "LOW / alert: none - Incident verified as false positive: rock-climbing pose misclassified as fall"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

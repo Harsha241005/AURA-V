@@ -1,0 +1,73 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Alert security",
+    "Call police (112) if a person is threatened",
+    "Keep tracking the person carrying the knife"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Alert security",
+      "Call police (112) if a person is threatened",
+      "Keep tracking the person carrying the knife"
+    ],
+    "alert_text": "Confirmed: Person with knife detected across 7 frames (32-54). Knife visible and persisting. Immediate security response required.",
+    "report_markdown": "### Summary\nIncident ID 50 from source knife_1.mp4 shows a person continuously carrying a knife across frames 32-54. The knife is detected 7 times with track_id 65 (frames 32-40) and track_id 68 (frames 52-54). Peak confidence 0.86. One person present throughout (stable crowd).\n\n### Evidence\n- Knife detections: event 7754 (frame 32, conf 0.459), event 7756 (frame 34, conf 0.804), event 7758 (frame 36, conf 0.86), event 7760 (frame 38, conf 0.763), event 7764 (frame 40, conf 0.762), event 7778 (frame 52, conf 0.555), event 7782 (frame 54, conf 0.528).\n- Person track 110 present in all frames with high confidence (0.886-0.929).\n- Evidence frames: frame 38 (event 7760) and frame 52 (event 7778) saved.\n- Persistence: knife present in 7/7 checked frames (ratio 1.0).\n- VLM description: individual brandishing a weapon, danger level high.\n\n### Assessment\nThe knife is continuously present and the person is being tracked. No immediate threat of stabbing observed (knife not raised/pointed at person), but the presence of a knife in a non-kitchen environment escalates severity to high per policy. Crowd is stable (1 person).\n\n### Actions taken\n- Confirmed incident with severity high.\n- Alert level set to high.\n- Recommended: Alert security, call police if person is threatened, keep tracking the person carrying the knife.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 50 from source knife_1.mp4 shows a person continuously carrying a knife across frames 32-54. The knife is detected 7 times with track_id 65 (frames 32-40) and track_id 68 (frames 52-54). Peak confidence 0.86. One person present throughout (stable crowd).\n\n### Evidence\n- Knife detections: event 7754 (frame 32, conf 0.459), event 7756 (frame 34, conf 0.804), event 7758 (frame 36, conf 0.86), event 7760 (frame 38, conf 0.763), event 7764 (frame 40, conf 0.762), event 7778 (frame 52, conf 0.555), event 7782 (frame 54, conf 0.528).\n- Person track 110 present in all frames with high confidence (0.886-0.929).\n- Evidence frames: frame 38 (event 7760) and frame 52 (event 7778) saved.\n- Persistence: knife present in 7/7 checked frames (ratio 1.0).\n- VLM description: individual brandishing a weapon, danger level high.\n\n### Assessment\nThe knife is continuously present and the person is being tracked. No immediate threat of stabbing observed (knife not raised/pointed at person), but the presence of a knife in a non-kitchen environment escalates severity to high per policy. Crowd is stable (1 person).\n\n### Actions taken\n- Confirmed incident with severity high.\n- Alert level set to high.\n- Recommended: Alert security, call police if person is threatened, keep tracking the person carrying the knife.",
+  "incident_id": 50,
+  "incident_type": "knife",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 19.6,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 4751,
+    "completion_tokens": 1146,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #50: knife on knife_1.mp4 (peak conf 0.86)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Confirmed: Person with knife detected across 7 frames (32-54). Knife visible and persisting. Immediate security response required."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire confirmed in source fire_1.webm. Smoke and fire detected across 2136 frames. Peak confidence 0.901. Evidence frames: 44, 32, 56. Immediate fire service notification required.",
+    "report_markdown": "### Summary\nIncident ID 59: Fire confirmed in CCTV source fire_1.webm (frames 14\u20132150). Smoke and fire classes detected throughout the sequence. Peak confidence 0.901. Evidence persists in final frames (2132\u20132150).\n\n### Evidence\n- Fire class: 2488 detections, max conf 0.854 (event 9241, frame 154).\n- Smoke class: 1051 detections, max conf 0.901 (event 9984, frame 594).\n- Persistence check: fire present in 8/10 final frames (ratio 0.8).\n- Key evidence frames: frame 44 (smoke conf 0.855), frame 32 (smoke conf 0.846), frame 56 (smoke conf 0.839).\n- People count stable at 1 throughout; no crowd escalation.\n\n### Assessment\nFire confirmed with sustained smoke and flame detections over 2136 frames. Peak confidence 0.901 exceeds typical threshold. Fire persists in final checked frames, indicating ongoing hazard. One person present but not near fire (crowd stable at 1.0). Severity driven by fire persistence and high detection confidence.\n\n### Actions taken\n- Trigger fire alarm for the zone.\n- Notify fire services (101).\n- Start evacuation of nearby people.\n- Keep camera on the area for spread monitoring.",
+    "asks": []
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 59: Fire confirmed in CCTV source fire_1.webm (frames 14\u20132150). Smoke and fire classes detected throughout the sequence. Peak confidence 0.901. Evidence persists in final frames (2132\u20132150).\n\n### Evidence\n- Fire class: 2488 detections, max conf 0.854 (event 9241, frame 154).\n- Smoke class: 1051 detections, max conf 0.901 (event 9984, frame 594).\n- Persistence check: fire present in 8/10 final frames (ratio 0.8).\n- Key evidence frames: frame 44 (smoke conf 0.855), frame 32 (smoke conf 0.846), frame 56 (smoke conf 0.839).\n- People count stable at 1 throughout; no crowd escalation.\n\n### Assessment\nFire confirmed with sustained smoke and flame detections over 2136 frames. Peak confidence 0.901 exceeds typical threshold. Fire persists in final checked frames, indicating ongoing hazard. One person present but not near fire (crowd stable at 1.0). Severity driven by fire persistence and high detection confidence.\n\n### Actions taken\n- Trigger fire alarm for the zone.\n- Notify fire services (101).\n- Start evacuation of nearby people.\n- Keep camera on the area for spread monitoring.",
+  "incident_id": 59,
+  "incident_type": "fire",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 38.3,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 12744,
+    "completion_tokens": 1281,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 4,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #59: fire on fire_1.webm (peak conf 0.90)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire confirmed in source fire_1.webm. Smoke and fire detected across 2136 frames. Peak confidence 0.901. Evidence frames: 44, 32, 56. Immediate fire service notification required."
+    }
+  ]
+}

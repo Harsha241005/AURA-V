@@ -1,0 +1,83 @@
+{
+  "team": [
+    "single_agent"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Trigger fire alarm for the zone",
+    "Notify fire services (101)",
+    "Start evacuation of nearby people",
+    "Keep camera on the area for spread"
+  ],
+  "decision": {
+    "verdict": "confirmed",
+    "final_severity": "high",
+    "alert_level": "high",
+    "actions": [
+      "Trigger fire alarm for the zone",
+      "Notify fire services (101)",
+      "Start evacuation of nearby people",
+      "Keep camera on the area for spread"
+    ],
+    "alert_text": "Fire incident confirmed in video inc35. Fire detected across 103/103 frames with consistent bounding boxes. Peak confidence 0.855. No people detected in frame. Fire persists from frame 0 to frame 204.",
+    "report_markdown": "### Summary\nIncident ID 35 reported as a fire event in video ABOedit2015-Video-Fire.webm. Fire detected from frame 6 to frame 204 with peak confidence 0.855. 103 out of 103 frames contain fire detections, indicating persistent fire.\n\n### Evidence\n- Tool results show fire detections from frame 0 to frame 204 (analysis.events).\n- Evidence frames (event ids 6639, 6646, 6656, 6669, 6679, 6691) confirm fire presence at early frames (6, 12, 18, 24, 30, 36).\n- Persistence evidence: 103/103 frames processed as fire, overall_ratio 1.0, best_window 10/10 (frames 0-18).\n- VLM description (frames 6691, 6679, 6639) describes a contained fireplace fire with burning logs and metal tool.\n- Detections_by_class: fire class with 384 detections, max_conf 0.855.\n\n### Assessment\nThe fire is confirmed and persistent across the entire video duration. No people are detected in any frame (people_max 0, trend: no people detected). The fire persists from frame 0 to frame 204, well exceeding the 5-second escalation threshold. The peak confidence of 0.855 supports a high severity classification per policy default_severity \"high\".\n\n### Actions taken\n- Trigger fire alarm for the zone\n- Notify fire services (101)\n- Start evacuation of nearby people (though none detected, protocol followed)\n- Keep camera on the area for spread monitoring"
+  },
+  "outputs": {},
+  "verification": null,
+  "report": "### Summary\nIncident ID 35 reported as a fire event in video ABOedit2015-Video-Fire.webm. Fire detected from frame 6 to frame 204 with peak confidence 0.855. 103 out of 103 frames contain fire detections, indicating persistent fire.\n\n### Evidence\n- Tool results show fire detections from frame 0 to frame 204 (analysis.events).\n- Evidence frames (event ids 6639, 6646, 6656, 6669, 6679, 6691) confirm fire presence at early frames (6, 12, 18, 24, 30, 36).\n- Persistence evidence: 103/103 frames processed as fire, overall_ratio 1.0, best_window 10/10 (frames 0-18).\n- VLM description (frames 6691, 6679, 6639) describes a contained fireplace fire with burning logs and metal tool.\n- Detections_by_class: fire class with 384 detections, max_conf 0.855.\n\n### Assessment\nThe fire is confirmed and persistent across the entire video duration. No people are detected in any frame (people_max 0, trend: no people detected). The fire persists from frame 0 to frame 204, well exceeding the 5-second escalation threshold. The peak confidence of 0.855 supports a high severity classification per policy default_severity \"high\".\n\n### Actions taken\n- Trigger fire alarm for the zone\n- Notify fire services (101)\n- Start evacuation of nearby people (though none detected, protocol followed)\n- Keep camera on the area for spread monitoring\n\n### Reality check\n16 automatic checks against the incident data and decision rules: **1 issue(s)**, 0 correction(s).\n- **single_agent** (citation): \"frames 6691\" - frame 6691 is outside the incident (frames 6-204)",
+  "incident_id": 35,
+  "incident_type": "fire",
+  "mode": "single",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 28.6,
+    "llm_calls": 1,
+    "vlm_calls": 1,
+    "prompt_tokens": 7971,
+    "completion_tokens": 1887,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 11,
+    "a2a_calls": 0,
+    "messages": 5,
+    "agent_failures": 0,
+    "rc_checks": 16,
+    "rc_issues": 1,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #35: fire on ABOedit2015-Video-Fire.webm (peak conf 0.85)"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "single_agent",
+      "kind": "task",
+      "text": "Investigate this incident alone."
+    },
+    {
+      "sender": "single_agent",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "confirmed / high / alert: high"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "16 checks on claims and rules: 1 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] Fire incident confirmed in video inc35. Fire detected across 103/103 frames with consistent bounding boxes. Peak confidence 0.855. No people detected in frame. Fire persists from frame 0 to frame 204."
+    }
+  ]
+}

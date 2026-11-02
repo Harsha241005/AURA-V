@@ -1,0 +1,237 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "uncertain",
+  "final_severity": "high",
+  "alert_level": "high",
+  "actions": [
+    "Call ambulance (108) and traffic police (103)",
+    "Warn approaching traffic",
+    "Check for fire or fuel leak"
+  ],
+  "decision": {
+    "final_severity": "high",
+    "alert_level": "high",
+    "channel": "traffic",
+    "actions": [
+      "Call ambulance (108) and traffic police (103)",
+      "Warn approaching traffic",
+      "Check for fire or fuel leak"
+    ],
+    "alert_text": "High severity accident confirmed: persistent detection across 572 frames with peak confidence 0.911",
+    "rationale": "The accident class is detected persistently across all 572 processed frames with stable track continuity (track_id 100 from frame 574 to 1978). The verification agent marked the verdict as 'uncertain' due to VLM clarity issues (small/blurry objects, low resolution), but the detector persistence and policy default severity of 'high' for accident type support maintaining a high alert. The crowd remained stable at maximum 3 people, and no vehicle overturned or fire was detected, so escalation criteria are not met.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "strong",
+      "persistence": "accident in 572 of 572 processed frames (1.0 ratio); best 10/10 window frames 574-594; last 10/10 window frames 1952-1978",
+      "best_frames": [
+        "event 8222 (frame 574)",
+        "event 8237 (frame 608)",
+        "event 8251 (frame 642)",
+        "event 8266 (frame 674)",
+        "event 8289 (frame 704)",
+        "event 8309 (frame 732)",
+        "event 8333 (frame 766)",
+        "event 8361 (frame 794)",
+        "event 8403 (frame 860)",
+        "event 8429 (frame 888)"
+      ],
+      "findings": [
+        {
+          "claim": "Accident class detected persistently across the entire processed segment",
+          "evidence": [
+            "572/572 frames contain accident detections",
+            "single track_id 100 maintains continuity from frame 574 to 1978"
+          ],
+          "confidence": 0.96
+        },
+        {
+          "claim": "Track continues with only minor confidence fluctuations",
+          "evidence": [
+            "track_id 100 present in 568 of 572 events; track_id 127 takes over in frames 1896-1978"
+          ],
+          "confidence": 0.88
+        }
+      ],
+      "gaps": [
+        "track switch from id 100 to id 127 between frames 1896 and 1936 (no explicit break logged, but confidence drops to ~0.4-0.5)",
+        "final frames (1952-1978) have low confidence 0.4-0.5, near the 0.5 evidence threshold"
+      ],
+      "asks": []
+    },
+    "risk": {
+      "severity": "high",
+      "confidence": 0.85,
+      "factors": [
+        "Policy default severity is high for accident type",
+        "572 accident detections with peak confidence 0.911",
+        "3 people maximum in crowd, stable trend - does not meet escalate_if criteria for 'person on the road' or 'multiple vehicles'"
+      ],
+      "findings": [
+        {
+          "claim": "Accident type incident with high confidence detections",
+          "evidence": [
+            "event 55",
+            "frame 582 to 1978",
+            "peak_conf 0.911"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "claim": "Crowd size stable at maximum 3 people throughout incident",
+          "evidence": [
+            "crowd people_max 3",
+            "crowd people_start 1.0",
+            "crowd people_end 1.0",
+            "crowd trend stable"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "claim": "No vehicle overturned or on fire detected",
+          "evidence": [
+            "no signals of vehicle overturned or on fire in detections"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "claim": "Past similar incident 54 had low severity with 0.707 peak confidence",
+          "evidence": [
+            "past incident 54",
+            "peak_conf 0.707",
+            "severity low"
+          ],
+          "confidence": 0.7
+        }
+      ]
+    }
+  },
+  "verification": {
+    "verdict": "uncertain",
+    "confidence": 0.45,
+    "visibility": "limited",
+    "reasons": [
+      "Accident class detected persistently across 572/572 frames with high peak confidence (0.911), indicating a real signal. However, the VLM explicitly states the relevant object is 'small or blurry' and low resolution makes specific details difficult to see. The bounding boxes cover 5.42% to 7.89% of 1920x1080 frames, which is below the threshold for clearly identifying a harmless alternative.",
+      "evidence conflicts between detector persistence and VLM clarity assessment"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 8246 frame 630",
+      "event 8240 frame 614",
+      "event 8237 frame 608",
+      "event 8231 frame 594"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA severe accident was confirmed on video `accident_2.webm` spanning frames 582 to 1978, characterized by persistent detection across all 572 processed frames with a peak confidence of 0.911. Despite verification uncertainty due to VLM clarity issues (small/blurry objects, low resolution), the team maintained a high severity alert based on detector persistence and policy defaults, resulting in alerts for ambulance, traffic police, and approaching traffic.\n\n### Timeline\n- Frame 582: Accident detection begins in `accident_2.webm`.\n- Frames 574\u2013594: Best 10/10 window of accident detections.\n- Frames 1896\u20131936: Track switch from `track_id 100` to `track_id 127` occurs, with confidence dropping to ~0.4\u20130.5.\n- Frames 1952\u20131978: Last 10/10 window of accident detections; final frames have low confidence (0.4\u20130.5).\n- Frame 1978: Last frame of the processed segment.\n\n### Evidence\n- **Persistence**: Accident class detected in 572 of 572 processed frames (1.0 ratio), indicating persistent detection across the entire segment.\n- **Track integrity**: `track_id 100` maintains continuity from frame 574 to 1978; `track_id 127` takes over in frames 1896\u20131978, with a switch between frames 1896 and 1936 (no explicit break logged, confidence drops to ~0.4\u20130.5).\n- **Crowd size**: Stable at a maximum of 3 people throughout the incident; people count starts at 1.0 and ends at 1.0 with a stable trend.\n- **Safety signals**: No vehicle overturned or on fire detected in the detections.\n- **Verification verdict**: \"UNCERTAIN\" (confidence 0.45). The detector shows persistent high confidence (peak 0.911), but the VLM states the relevant object is \"small or blurry\" and low resolution makes details difficult to see; bounding boxes cover only 5.42%\u20137.89% of 1920x1080 frames, below the threshold for clearly identifying a harmless alternative.\n- **Evidence frames**: event 8246 (frame 630), event 8240 (frame 614), event 8237 (frame 608), event 8231 (frame 594) cited as key verification evidence.\n\n### Assessment\n- **Severity**: High\n- **Confidence**: 0.85 (risk assessment), 0.45 (verification verdict)\n- **Main uncertainty**: VLM clarity assessment\u2014while the detector persists with high confidence, the VLM explicitly describes the object as \"small or blurry\" and low resolution limits detail visibility; the bounding box size (5.42%\u20137.89% of frame) is below the threshold for clearly identifying a harmless alternative.\n\n### Actions taken\n- Alert raised: High severity accident confirmed.\n- Recommended actions: Call ambulance (108) and traffic police (103); warn approaching traffic; check for fire or fuel leak.\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: The verification agent marked the verdict as \"uncertain\" due to VLM clarity issues, while the risk and evidence agents supported maintaining a high severity based on detector persistence and policy defaults.\n- **Resolution**: The team resolved the disagreement by maintaining the high severity alert, citing that the accident class is detected persistently across all 572 frames with stable track continuity (track_id 100 from frame 574 to 1978), and that the crowd remained stable at maximum 3 people with no vehicle overturn or fire detected, so escalation criteria are not met.\n\n### Reality check\n44 automatic checks against the incident data and decision rules: **2 issue(s)**, 0 correction(s).\n- **evidence** (logic): \"127 takes over in frames 1896\" - 127 is not over 1896\n- **risk** (citation): \"event 55\" - event 55 is not evidence of incident #55",
+  "incident_id": 55,
+  "incident_type": "accident",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 31.6,
+    "llm_calls": 6,
+    "vlm_calls": 1,
+    "prompt_tokens": 19185,
+    "completion_tokens": 3067,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 13,
+    "agent_failures": 0,
+    "rc_checks": 44,
+    "rc_issues": 2,
+    "rc_corrections": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #55: accident on accident_2.webm (peak conf 0.91)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. The incident involves a confirmed accident with 572 detections and 258 person detections across a long video segment (frames 582\u20131978). The high detection count and presence of people warrant a detailed evidence review to assess persistence and track integrity, a risk assessment to evaluate severity against the safety policy, and verification to guard against false positives in a crowd scene."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "How persistently was the accident detected across frames, and are there any gaps or track breaks in the object tracks?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "What is the estimated severity of this accident based on crowd size, safety policy thresholds, and any past similar incidents?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a accident incident (peak confidence 0.91). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity high (conf 0.85): Policy default severity is high for accident type; 572 accident detections with peak confidence 0.911"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "accident in 572 of 572 processed frames (1.0 ratio); best 10/10 window frames 574-594; last 10/10 window frames 1952-1978"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "UNCERTAIN (confidence 0.45): Accident class detected persistently across 572/572 frames with high peak confidence (0.911), indicating a real signal. However, the VLM explicitly states the relevant object is 'small or blurry' and low resolution makes specific details difficult to see. The bounding boxes cover 5.42% to 7.89% of 1920x1080 frames, which is below the threshold for clearly identifying a harmless alternative.; evidence conflicts between detector persistence and VLM clarity assessment"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "HIGH / alert: high - High severity accident confirmed: persistent detection across 572 frames with peak confidence 0.911"
+    },
+    {
+      "sender": "reality_check",
+      "receiver": "all",
+      "kind": "reality_check",
+      "text": "43 checks on claims and rules: 2 issue(s)"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[high] High severity accident confirmed: persistent detection across 572 frames with peak confidence 0.911"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}

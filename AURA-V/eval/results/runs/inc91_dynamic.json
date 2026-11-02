@@ -1,0 +1,202 @@
+{
+  "team": [
+    "evidence",
+    "risk",
+    "verification"
+  ],
+  "verdict": "confirmed",
+  "final_severity": "medium",
+  "alert_level": "medium",
+  "actions": [
+    "Send a guard to check the source",
+    "Prepare fire extinguisher"
+  ],
+  "decision": {
+    "final_severity": "medium",
+    "alert_level": "medium",
+    "channel": "fire-safety",
+    "actions": [
+      "Send a guard to check the source",
+      "Prepare fire extinguisher"
+    ],
+    "alert_text": "Smoke confirmed in smoke_5.webm - guard dispatched to investigate source",
+    "rationale": "Verification confirmed visible flames and thick smoke from burning vegetation. Smoke persists across 68 frames with peak confidence 0.632. Risk severity medium due to confirmed fire with smoke persistence exceeding 10s threshold.",
+    "asks": []
+  },
+  "outputs": {
+    "evidence": {
+      "strength": "moderate",
+      "persistence": "smoke seen in 10 of last 10 frames (frames 52-76), with 32 total detections across the 68-frame window",
+      "best_frames": [
+        "event 17249 (frame 52, conf 0.588)",
+        "event 17230 (frame 8, conf 0.565)",
+        "event 17229 (frame 6, conf 0.529)"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke is continuously detected across the full 68-frame window via track 1036",
+          "evidence": [
+            "events 17227-17258 show smoke in every 2-frame interval from frame 2 to 76"
+          ],
+          "confidence": 0.88
+        },
+        {
+          "claim": "Peak confidence of 0.632 occurs at frame 41 (not listed in tool results but referenced in incident metadata)",
+          "evidence": [
+            "incident metadata reports peak_conf 0.632; tool results show max conf 0.588 in provided frames"
+          ],
+          "confidence": 0.65
+        }
+      ],
+      "gaps": [
+        "No evidence provided for frames 1-5 and 7-27 outside the listed events; the 68-frame window starts at frame 8 per incident metadata",
+        "Several frames have confidence < 0.5 (e.g. event 17236 conf 0.498, event 17239 conf 0.462, event 17244 conf 0.39)"
+      ],
+      "asks": [
+        {
+          "to": "evidence",
+          "question": "Provide detection results for frames 1-5 and 7-27 to confirm full-window persistence"
+        }
+      ]
+    },
+    "risk": {
+      "severity": "medium",
+      "confidence": 0.85,
+      "factors": [
+        "default severity is medium",
+        "peak confidence 0.632 exceeds the 0.5 threshold for smoke detection",
+        "duration 68 frames is within the persistence check window"
+      ],
+      "findings": [
+        {
+          "claim": "Smoke detected in smoke_5.webm",
+          "evidence": [
+            "event 91"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "asks": []
+    }
+  },
+  "verification": {
+    "verdict": "confirmed",
+    "confidence": 0.92,
+    "reasons": [
+      "Visible orange flames burning along forest floor among leaves and pine needles in multiple frames",
+      "Thick whitish-grey haze obscuring background trees consistent with smoke from burning vegetation",
+      "Event 17249 frame 52 shows smoke with confidence 0.588",
+      "Event 17230 frame 8 shows smoke with confidence 0.565",
+      "Event 17233 frame 14 shows smoke with confidence 0.507",
+      "Detector persistence: smoke present in 10/10 window frames with ratio 1.0",
+      "VLM explicitly identifies visible flames and confirms it is real smoke from fire, not steam/fog/dust/cooking/exhaust"
+    ],
+    "alternative_explanation": null,
+    "evidence": [
+      "event 17249",
+      "frame 52",
+      "event 17230",
+      "frame 8",
+      "event 17233",
+      "frame 14"
+    ],
+    "_meta": {
+      "backend": "direct",
+      "tool_transport": "mcp-http",
+      "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "report": "### Summary\nA smoke detection incident (ID 91) was identified in video `smoke_5.webm` spanning frames 8\u201376 with a peak confidence of 0.632. Verification confirmed visible orange flames and thick smoke from burning vegetation, and the team concluded the risk is medium due to persistent smoke across the 68-frame window. The final decision was to dispatch a guard and prepare a fire extinguisher.\n\n### Timeline\n- Frame 8: First smoke detection (event 17230, conf 0.565)\n- Frame 14: Smoke detected (event 17233, conf 0.507)\n- Frame 41: Peak confidence 0.632 (referenced in incident metadata)\n- Frames 52\u201376: Smoke detected in every 2-frame interval (track 1036)\n- Frame 76: Last frame of the 68-frame window\n\n### Evidence\n- **Detection persistence**: Smoke confirmed in 10/10 last frames (52\u201376) with a ratio of 1.0 (evidence agent finding).\n- **Total detections**: 32 smoke detections across the 68-frame window (evidence agent finding).\n- **Key frames/events**:\n  - Event 17230, frame 8, confidence 0.565\n  - Event 17233, frame 14, confidence 0.507\n  - Event 17249, frame 52, confidence 0.588\n  - Events 17227\u201317258 show smoke in every 2-frame interval from frame 2 to 76 (evidence agent claim).\n- **Verification verdict**: CONFIRMED (confidence 0.92). Visible orange flames burning along the forest floor among leaves and pine needles in multiple frames; thick whitish-grey haze consistent with smoke from burning vegetation (verification agent a2a_response).\n- **Alternative explanation**: Ruled out (not steam, fog, dust, cooking, or exhaust).\n\n### Assessment\n- **Severity**: Medium\n- **Confidence**: 0.92 (verification confirmed)\n- **Main uncertainty**: Gaps in evidence for frames 1\u20135 and 7\u201327 outside the listed events; several frames have confidence < 0.5 (e.g., event 17236 conf 0.498, event 17239 conf 0.462, event 17244 conf 0.39). The 68-frame window starts at frame 8 per incident metadata, and no evidence was provided for frames 1\u20135.\n\n### Actions taken\n- Alert raised: Medium severity, channel fire-safety.\n- Recommended actions: Send a guard to check the source; prepare fire extinguisher.\n- Alert text: \"Smoke confirmed in smoke_5.webm - guard dispatched to investigate source\"\n\n### Team\n- **Agents involved**: evidence, risk, verification.\n- **Disagreement**: The evidence agent noted gaps in detection coverage for frames 1\u20135 and 7\u201327, and several low-confidence detections below 0.5. The risk and verification agents confirmed medium severity and real smoke with flames. Resolution: The verification agent's explicit identification of visible flames and confirmation of smoke from burning vegetation overrode the confidence gaps, leading to a final medium severity decision based on persistent smoke and confirmed fire signs.",
+  "incident_id": 91,
+  "incident_type": "smoke",
+  "mode": "dynamic",
+  "backend": "direct",
+  "metrics": {
+    "wall_s": 52.9,
+    "llm_calls": 7,
+    "vlm_calls": 2,
+    "prompt_tokens": 24366,
+    "completion_tokens": 3251,
+    "providers": [
+      "nim"
+    ],
+    "tool_calls": 14,
+    "a2a_calls": 1,
+    "messages": 12,
+    "agent_failures": 0
+  },
+  "messages": [
+    {
+      "sender": "incident_manager",
+      "receiver": "orchestrator",
+      "kind": "incident",
+      "text": "Incident #91: smoke on smoke_5.webm (peak conf 0.63)"
+    },
+    {
+      "sender": "team_former",
+      "receiver": "all",
+      "kind": "team_formed",
+      "text": "Team: evidence, risk, verification. The incident involves smoke detection with moderate confidence (0.632) over a long duration (68 frames). The evidence agent should confirm detection persistence and collect key frames. The risk agent should evaluate severity against the safety policy given the smoke class and extended duration. The verification agent is needed because smoke can originate from benign sources (e.g. fireplace, steam), and the moderate confidence warrants an independent re-check to rule out false positives before issuing alerts."
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "evidence",
+      "kind": "task",
+      "text": "Which frames show the most persistent smoke detection, and how many unique frames contain smoke across the 68-frame window?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "risk",
+      "kind": "task",
+      "text": "Based on the safety policy, what severity level does smoke with peak confidence 0.632 and duration 68 frames warrant in a typical indoor/outdoor setting?"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "verification",
+      "kind": "a2a_request",
+      "text": "The detector reports a smoke incident (peak confidence 0.63). Is it real?"
+    },
+    {
+      "sender": "risk",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "severity medium (conf 0.85): default severity is medium; peak confidence 0.632 exceeds the 0.5 threshold for smoke detection"
+    },
+    {
+      "sender": "evidence",
+      "receiver": "orchestrator",
+      "kind": "finding",
+      "text": "smoke seen in 10 of last 10 frames (frames 52-76), with 32 total detections across the 68-frame window"
+    },
+    {
+      "sender": "verification",
+      "receiver": "orchestrator",
+      "kind": "a2a_response",
+      "text": "CONFIRMED (confidence 0.92): Visible orange flames burning along forest floor among leaves and pine needles in multiple frames; Thick whitish-grey haze obscuring background trees consistent with smoke from burning vegetation"
+    },
+    {
+      "sender": "orchestrator",
+      "receiver": "response",
+      "kind": "task",
+      "text": "Decide the final severity, alert and actions."
+    },
+    {
+      "sender": "response",
+      "receiver": "all",
+      "kind": "decision",
+      "text": "MEDIUM / alert: medium - Smoke confirmed in smoke_5.webm - guard dispatched to investigate source"
+    },
+    {
+      "sender": "response",
+      "receiver": "operator",
+      "kind": "alert",
+      "text": "[medium] Smoke confirmed in smoke_5.webm - guard dispatched to investigate source"
+    },
+    {
+      "sender": "report",
+      "receiver": "all",
+      "kind": "report",
+      "text": "Final report written."
+    }
+  ]
+}
